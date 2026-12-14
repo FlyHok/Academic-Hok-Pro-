@@ -177,7 +177,6 @@
   </style>
 </head>
 <body class="flex flex-col selection:bg-gold-500 selection:text-obsidian">
-  <!-- Background Wallpaper & Scrim -->
   <div id="wallpaper-layer"></div>
   <div id="wallpaper-scrim"></div>
 
@@ -306,10 +305,8 @@
 
   <!-- Main Shell -->
   <div id="main-app-shell" class="flex-1 flex flex-col">
-    <!-- Sticky Top Header -->
     <header class="sticky top-0 z-40 hok-panel border-b border-gold-500/30 px-3 sm:px-6 py-2.5">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
-        <!-- Left: Persistent Back Button + Brand + Player Pill -->
         <div class="flex items-center gap-2 sm:gap-3">
           <button
             id="top-back-btn"
@@ -338,7 +335,6 @@
           </div>
         </div>
 
-        <!-- Center: Level & Daily Resettable XP Progress -->
         <div class="order-3 lg:order-2 w-full lg:w-auto flex-1 max-w-md mx-auto">
           <div class="bg-slate-950/85 border border-gold-500/25 rounded-xl px-3 py-1.5">
             <div class="flex items-center justify-between text-xs mb-1">
@@ -363,7 +359,6 @@
           </div>
         </div>
 
-        <!-- Right: Profile Settings (3d Username / 5d Flag), Audio Quick Button, Locked/Unlocked Pet Button, Salvos -->
         <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
@@ -409,13 +404,11 @@
         </div>
       </div>
 
-      <!-- 10 Tabs Navigation Strip -->
-      <nav aria-label="10 Abas do Site" class="max-w-7xl mx-auto mt-2.5 pt-2 border-t border-slate-800/80 overflow-x-auto no-scrollbar">
+      <nav aria-label="Abas do Site" class="max-w-7xl mx-auto mt-2.5 pt-2 border-t border-slate-800/80 overflow-x-auto no-scrollbar">
         <div id="tabs-bar" class="flex items-center gap-1.5 min-w-max pb-1"></div>
       </nav>
     </header>
 
-    <!-- Background Audio Status Bar -->
     <div id="background-audio-bar" class="hidden bg-slate-950/95 border-b border-cyan-500/30 px-4 py-1.5 text-xs">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 truncate max-w-md">
@@ -437,11 +430,9 @@
       </div>
     </div>
 
-    <!-- Main Tab View Container -->
     <main id="active-tab-container" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 pb-24"></main>
   </div>
 
-  <!-- Daily +50 XP Study Claim Bar (Appears at 5+ reads/interactions in a tab) -->
   <div id="study-claim-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-xl hok-panel border-2 border-gold-400 rounded-2xl p-3.5 shadow-2xl">
     <div class="flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -465,7 +456,6 @@
     </div>
   </div>
 
-  <!-- Center Modal -->
   <div id="center-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="hok-panel border border-gold-500/40 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl my-auto">
       <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-slate-700/80 bg-slate-900/90">
@@ -490,10 +480,8 @@
     </div>
   </div>
 
-  <!-- Toast Banner -->
   <div id="toast-banner" class="hidden fixed top-20 right-4 z-[80] hok-panel border border-cyan-400 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold text-white shadow-2xl max-w-sm"></div>
 
-  <!-- Audio Engine -->
   <audio id="audio-engine" preload="metadata"></audio>
 
   <script>
@@ -641,13 +629,13 @@
     let heroLaneFilter = 'Aleatórios';
     let heroSearchQuery = '';
     let tierLaneFilter = 'Rota Superior';
-    let tierServerMode = 'BR'; // 'BR' | 'CN'
+    let tierServerMode = 'BR';
     let tierCompareSideBySide = false;
     let tierSearchQuery = '';
     let itemCategoryFilter = 'Aleatórios';
     let exactBuildResult = null;
     let exactBuildError = '';
-    let quizMode = null; // 'aquecer' | 'prova' | null
+    let quizMode = null;
     let aquecerQuestions = [];
     let aquecerAnswers = {};
     let aquecerResult = null;
@@ -663,7 +651,6 @@
     let catalogSearchQuery = '';
     let petBathAnimActive = false;
 
-    // 3x Back exit guard tracking
     let backPressTimestamps = [];
     let allowBrowserExitOnce = false;
 
@@ -1113,7 +1100,7 @@
     }
 
     // =========================================================================
-    // 4. DATA SETS (HEROES WITH ENTITY TYPE, TIER LIST, LANES, ITEMS, BUILDS, QUIZ, CATALOG)
+    // 4. DATA SETS (PRESERVED + EXPANDED CATALOG + JARVIS + COMP ANALISTA)
     // =========================================================================
     const TABS_LIST = [
       { id: 'inicio', label: '10. Início', icon: 'fa-compass' },
@@ -1125,10 +1112,11 @@
       { id: 'treino', label: '6. Treino', icon: 'fa-dumbbell' },
       { id: 'anotacoes', label: '7. Anotações', icon: 'fa-pen-to-square' },
       { id: 'musica', label: '8. Música', icon: 'fa-music' },
-      { id: 'papel_parede', label: '9. Papel de Parede', icon: 'fa-image' }
+      { id: 'papel_parede', label: '9. Papel de Parede', icon: 'fa-image' },
+      { id: 'jarvis', label: '10. Jarvis', icon: 'fa-robot' },
+      { id: 'comp_analista', label: '11. Comp Analista', icon: 'fa-chess-board' }
     ];
 
-    // entityType: 'humano' | 'animal' | 'robo'
     const HEROES_DATA = [
       {
         id: 'biron', name: 'Biron', cnName: '狂铁 (Kuang Tie)', route: 'Rota Superior', entityType: 'humano',
@@ -1749,7 +1737,7 @@
         howToUse: 'Combine com magos quando os adversários começarem a comprar defesa mágica.',
         whenUse: 'Contra linhas de frente ou suportes com resistência mágica.',
         whenNotUse: 'Quando você ainda não fechou seu núcleo principal de poder mágico.',
-        howToCounter: 'Evite ficar exposto ao alcance de explosão do mago.',
+        howToCounter: 'Evite ficar no alcance de explosão do mago.',
         accent: '#a855f7', icon: 'fa-wand-magic-sparkles'
       },
       {
@@ -2488,64 +2476,124 @@
 
     const CATALOG_TOPICS = [
       {
-        title: 'Comps Competitivas', category: 'Competitivo', level: 'Avançado / Competitivo',
-        summary: 'Como montar composições com iniciação, dano, controle, peel e capacidade de derrubar estruturas.',
-        detail: 'Uma boa composição competitiva define quem inicia, quem causa dano contínuo/explosivo, quem protege os carregadores e como o time responde a split-push e objetivos. Evite drafts sem linha de frente ou sem resposta a engajes pesados.'
+        title: 'Comps Competitivas',
+        category: 'Competitivo',
+        level: 'Avançado / Competitivo',
+        summary: 'O que é o cenário competitivo, qual o objetivo real dos times, como é o jeito de jogar e a diferença entre Ranqueada e Competitivo.',
+        detail: `O cenário competitivo não se resume a vencer lutas isoladas; trata-se de executar um plano coletivo do draft até o Nexus sob alta pressão tática e punição rápida de erros.
+Enquanto na Ranqueada muitos jogadores atuam de forma reativa ou priorizam jogadas individuais, no Competitivo cada escolha de herói cumpre um papel definido: iniciação (engage), proteção de carregadores (peel), dano sustentado ou explosivo, controle de área, limpeza de ondas e pressão em estruturas.
+O objetivo central de uma composição competitiva é transformar vantagem de tempo, visão e rotação em objetivos neutros (dragões, lordes e torres) sem depender de sorte ou brigas sem sentido.
+O jeito de jogar competitivo exige disciplina de economia, respeito às janelas de pico de poder e leitura constante de onde os adversários estão no mapa antes de forçar qualquer disputa.
+Na Ranqueada, são comuns lutas sem objetivo no meio do mapa e decisões impulsivas; no Competitivo, uma luta só é forçada quando há vantagem numérica, condição de ultimate/feitiço ou controle de visão sobre o objetivo.
+Exemplo prático: uma composição de engage e luta agrupada evita duelos longos em rotas laterais e força lutas em rios ou objetivos quando a ultimate do iniciador e a do suporte estão prontas, chamando o foco no alvo prioritário e recuando caso o engaje falhe.`
       },
       {
-        title: 'Comunicação (Callouts) de Alto Nível', category: 'Competitivo', level: 'Competitivo',
-        summary: 'Comunicação curta, objetiva e acionável sobre posições, recargas importantes e alvos.',
-        detail: 'Calls eficazes dizem o quê, onde e quando: "Sem ult no Mid", "Caçador no Top", "Recua da luta", "Foca o atirador". Evite frases longas durante o pico da luta.'
+        title: 'Comunicação (Callouts) de Alto Nível',
+        category: 'Competitivo',
+        level: 'Competitivo',
+        summary: 'Como falar pouco e com precisão: chamadas de posição, recargas, objetivos, foco e diferença entre call de Ranqueada e Competitivo.',
+        detail: `No competitivo, comunicação boa é rápida, curta e sem ruído emocional. Falar demais durante o pico de uma luta abafa informações críticas que o time precisa ouvir em menos de dois segundos.
+Na Ranqueada, a comunicação costuma ser tardia (avisar só depois que o gank já aconteceu) ou focada em cobrar erro de aliado. No Competitivo, a call é preventiva e acionável: informa o que está acontecendo agora e o que o time deve fazer em seguida.
+As cinco chamadas que mais ganham jogos são: (1) ausência ou posição do Caçador/Meio, (2) gasto de ultimates ou feitiços defensivos importantes, (3) timer e preparação de objetivos, (4) recuo ou troca de call quando a luta fica ruim, e (5) alvo exato a ser focado.
+Exemplo prático: em vez de dizer "cuidado que eles estão vindo aí", diga "Caçador no Top sem ult, dragão em 15 segundos, vamos controlar o arbusto e focar o atirador; se o tanque entrar, recuamos".`
       },
       {
-        title: 'Rotação & Tempo de Mapa', category: 'Rotação', level: 'Intermediário / Competitivo',
-        summary: 'Sincronize limpeza de ondas com movimentação para objetivos, emboscadas e defesa.',
-        detail: 'Rotacionar no tempo certo significa mover-se quando a onda está resolvida ou quando a janela de objetivo exige presença, evitando perder recursos gratuitos na sua rota.'
+        title: 'Rotação & Tempo de Mapa',
+        category: 'Rotação',
+        level: 'Intermediário / Competitivo',
+        summary: 'Como sincronizar limpeza de tropas, rotação, visão e objetivos sem perder farm gratuito ou chegar atrasado às lutas.',
+        detail: `Rotacionar bem não é sair correndo pelo mapa a cada dez segundos; é ler o tempo da sua onda de tropas em relação ao tempo do mapa e dos objetivos.
+No nível intermediário, um erro clássico é sair da rota deixando uma onda inteira morrer na torre ou chegar na luta atrasado sem ter impacto. No competitivo, o time calcula quem tem prioridade de limpeza para disputar espaço primeiro.
+Quando você limpa a onda rápido ou deixa a rota em condição segura, ganha uma janela de tempo para ajudar no rio, invadir com o caçador, cobrir uma torre ameaçada ou voltar à base sem prejuízo.
+Exemplo prático: no Meio, ao limpar a onda de tropas antes do oponente, você caminha em direção à rota do Atirador com visão do rio; se houver pressão, participa da jogada, e se não houver, volta antes que a próxima onda bata na sua torre.`
       },
       {
-        title: 'Como Dar Dive com Segurança', category: 'Luta em Equipe', level: 'Avançado',
-        summary: 'Coordenação de tropas, troca de foco da torre e execução limpa sem morrer de graça.',
-        detail: 'Só execute dives quando a onda de tropas entrar na torre, o alvo estiver com vida/recursos baixos ou em vantagem numérica clara, e o time souber quem entra e quem sai.'
+        title: 'Como Dar Dive com Segurança',
+        category: 'Luta em Equipe',
+        level: 'Avançado',
+        summary: 'Pré-requisitos, ordem de entrada, troca de foco da torre e saída limpa para não transformar vantagem em abate duplo inimigo.',
+        detail: `Mergulhar na torre inimiga (dive) é uma das jogadas mais decisivas do jogo, mas também uma das que mais jogam vantagem fora quando feita sem critério.
+Para dar dive com segurança, o time precisa de: (1) onda de tropas já entrando na torre para absorver disparos iniciais, (2) vantagem clara de vida, nível ou quantidade de jogadores, (3) noção de onde estão os reforços inimigos, e (4) plano claro de quem segura o foco e quem sai vivo.
+O erro mais comum na Ranqueada é todo mundo entrar ao mesmo tempo sem combinar quem tanca a torre ou ficar dentro do alcance dela após o abate.
+Exemplo prático: a onda entra na torre, o lutador/tanque avança primeiro absorvendo o dano, o assassino ou mago aplica o burst no alvo preso sob a torre, e todos saem imediatamente assim que o alvo cai ou a torre troca o foco.`
       },
       {
-        title: 'Como Não Sofrer na Rota', category: 'Luta Solo', level: 'Iniciante / Intermediário',
-        summary: 'Controle de onda, leitura de trocas e respeito ao poder do oponente.',
-        detail: 'Evite lutar dentro de ondas grandes inimigas, respeite picos de nível do adversário, use arbustos com cautela e priorize farm seguro quando estiver em desvantagem.'
+        title: 'Como Não Sofrer na Rota',
+        category: 'Luta Solo',
+        level: 'Iniciante / Intermediário',
+        summary: 'Leitura de trocas, respeito a ondas e picos de poder, e como jogar seguro quando o confronto não favorece.',
+        detail: `Sofrer na rota acontece quase sempre por tentar ganhar um duelo impossível ou lutar sem considerar o tamanho da onda de tropas e a presença do caçador inimigo.
+No nível intermediário, evoluir na rota passa por entender três coisas: (a) tropas inimigas batem e podem virar uma troca curta, (b) certos heróis têm pico de poder muito forte no nível 2, 4 ou ao fechar o primeiro item, e (c) perder alguns minions com vida é infinitamente melhor do que morrer e perder duas ondas inteiras mais a placa da torre.
+Quando o confronto for difícil, jogue perto da zona segura, controle o ritmo da onda e espere janelas de rotação do seu caçador ou suporte em vez de forçar o 1v1.
+Exemplo prático: se você está com pouca vida e a onda inimiga está grande na sua direção, não avance para bater no adversário; limpe com segurança ou recue, pegue o XP e a vida da base e volte sem entregar abate.`
       },
       {
-        title: 'Como Não Sofrer Engage', category: 'Luta em Equipe', level: 'Intermediário / Competitivo',
-        summary: 'Espaçamento, controle de visão e antecipação de janelas de iniciação.',
-        detail: 'Mantenha distância segura de áreas sem visão, evite andar agrupado em linha reta em corredores estreitos quando o inimigo tem iniciação em área e guarde ferramentas defensivas.'
+        title: 'Como Não Sofrer Engage',
+        category: 'Luta em Equipe',
+        level: 'Intermediário / Competitivo',
+        summary: 'Espaçamento, leitura de arbustos, punição de iniciação mal feita e proteção contra combos em área.',
+        detail: `Você não evita um engage apenas clicando para trás na última fração de segundo; evita principalmente pelo posicionamento antes de a luta começar.
+Times com forte iniciação procuram corredores estreitos, arbustos sem visão e jogadores alinhados ou adiantados demais. Quando o time anda espalhado com distância segura e respeita o raio de ameaça do iniciador inimigo, o adversário ou gasta a ultimate no vazio ou precisa se expor demais para acertar.
+No competitivo, os times também usam contra-engaje (interromper ou punir quem entrou sem acompanhamento) em vez de correr em pânico sem direção.
+Exemplo prático: antes de disputar um objetivo na selva, o suporte verifica o arbusto com habilidade/visão enquanto os carregadores mantêm distância da parede; se o iniciador inimigo avançar sozinho, o time pune o avanço em vez de ser pego em grupo.`
       },
       {
-        title: 'Como Não Morrer em Vão', category: 'Ranqueada', level: 'Todos os Níveis',
-        summary: 'Disciplina de sobrevivência para manter pressão e economia ativas.',
-        detail: 'A maioria das derrotas em ranqueada nasce de mortes evitáveis sem objetivo: avançar sozinho sem visão, lutar sem o time ou ficar fora de posição antes de objetivos nascerem.'
+        title: 'Como Não Morrer em Vão',
+        category: 'Ranqueada',
+        level: 'Todos os Níveis',
+        summary: 'Como eliminar mortes sem propósito que entregam objetivos, ouro e pressão gratuita ao adversário.',
+        detail: `Morte em vão é aquela em que você não ganha nada em troca e ainda entrega ouro, tempo de mapa e abertura para dragão ou torre inimiga.
+Na Ranqueada, boa parte das viradas adversárias nasce de um jogador que decide "só farmar mais uma onda" ou "tentar um 1v1" faltando 20 segundos para um objetivo importante.
+Estar vivo no tempo certo vale mais do que uma jogada arriscada sem retorno. Antes de avançar sozinho além da linha segura, pergunte-se: onde estão os inimigos que podem me matar e qual objetivo real eu ganho se ficar aqui?
+Exemplo prático: faltam 15 segundos para o objetivo e três inimigos sumiram do mapa; em vez de empurrar a rota lateral sozinho até a segunda torre, você limpa a onda em segurança, agrupa com o time e chega inteiro para a luta.`
       },
       {
-        title: 'O Que Fazer na Desvantagem', category: 'Ranqueada', level: 'Intermediário / Avançado',
-        summary: 'Defesa de estruturas, coleta inteligente de recursos e espera por erros inimigos.',
-        detail: 'Quando estiver atrás, evite lutas justas ou desfavoráveis. Defenda torres com ondas limpas, pegue recursos seguros e puna erros de posicionamento ou excesso de confiança do adversário.'
+        title: 'O Que Fazer na Desvantagem',
+        category: 'Ranqueada',
+        level: 'Intermediário / Avançado',
+        summary: 'Roteiro prático de defesa, economia, controle de visão defensiva e espera por erros quando o time está atrás.',
+        detail: `Estar atrás em ouro ou torres não significa que o jogo acabou, mas exige mudar a mentalidade de "forçar luta" para "jogar de forma calculada".
+Quando o time está em desvantagem, lutar de frente em área aberta geralmente termina em derrota maior. A estratégia correta é defender torres com limpeza de ondas, evitar morrer sozinho, colocar visão defensiva nas entradas da sua selva e punir quando o adversário erra o cerco ou divide demais o time.
+No competitivo, times atrás buscam pick-offs coordenados, defendem estruturas até nivelar itens e só disputam objetivos quando há abertura real.
+Exemplo prático: seu time está 3 mil de ouro atrás; em vez de forçar briga no dragão sem visão, vocês defendem a torre do Meio, limpam as ondas laterais com segurança e punem o inimigo que avançou sozinho sem proteção.`
       },
       {
-        title: 'Ouro de Minions & Economia', category: 'Luta Solo', level: 'Iniciante / Avançado',
-        summary: 'Consistência de farm e conversão de ouro em vantagem real de itens.',
-        detail: 'Cada onda de tropas representa ouro e experiência garantidos. Não perder tropas para a torre ou para rotações mal calculadas mantém seu ritmo de itens em dia.'
+        title: 'Ouro de Minions & Economia',
+        category: 'Luta Solo',
+        level: 'Iniciante / Avançado',
+        summary: 'Como transformar ondas de tropas, acertos finais e tempo de mapa em vantagem real de itens.',
+        detail: `Abates chamam atenção, mas a economia constante de ondas de tropas e objetivos é o que sustenta a diferença de itens ao longo da partida.
+Deixar ondas morrerem na torre, morrer com uma onda grande chegando ou ficar andando sem propósito reduz sua velocidade de fechamento de itens-chave, o que enfraquece seu dano e sua resistência nas lutas.
+No competitivo, jogadores medem o próprio desempenho também pela economia por minuto, ausência de perdas gratuitas de ondas e presença nos momentos em que o item fechado muda a luta.
+Exemplo prático: antes de voltar à base, limpe a onda de tropas para que a sua avance e a inimiga morra na torre adversária; assim você perde menos farm enquanto o oponente é pressionado pela rota.`
       },
       {
-        title: 'Como Dar Freeze Wave', category: 'Luta Solo', level: 'Intermediário / Avançado',
-        summary: 'Segurar a onda perto da sua torre para controlar o espaço da rota.',
-        detail: 'Deixe apenas o dano necessário para manter as tropas inimigas vivas perto da sua zona segura, forçando o oponente a avançar e ficar vulnerável a ganks ou perdas de farm.'
+        title: 'Como Dar Freeze Wave',
+        category: 'Luta Solo',
+        level: 'Intermediário / Avançado',
+        summary: 'Como segurar a onda perto da sua torre para negar farm, controlar a rota e preparar ganks.',
+        detail: `Freeze wave é manter a onda de tropas inimigas viva perto da sua torre (fora do alcance de disparo dela, mas perto o suficiente da sua zona segura) dando apenas os golpes finais necessários.
+Ao fazer isso, o oponente precisa avançar muito na rota para farmar, ficando exposto a emboscadas do seu caçador ou a trocas desfavoráveis caso tente se aproximar.
+O erro mais comum ao tentar congelar é usar habilidades em área sem necessidade e empurrar a onda contra a própria vontade, quebrando o controle da rota.
+Exemplo prático: sobram três tropas inimigas extras na sua direção; você segura a distância, dá o último golpe apenas quando a vida delas estiver baixa e deixa o oponente sem espaço seguro para coletar ouro.`
       },
       {
-        title: 'Gírias do Competitivo & Ranqueada', category: 'Competitivo', level: 'Todos os Níveis',
-        summary: 'Glossário prático: Split, Peel, Engage, Pick-off, Freeze, Dive, Kiting, Visão e Macro.',
-        detail: 'Peel = proteger carregador; Engage = iniciar luta; Pick-off = eliminar alvo isolado; Kiting = bater e reposicionar; Macro = decisões de mapa e objetivos; Micro = mecânica e execução.'
+        title: 'Gírias do Competitivo & Ranqueada',
+        category: 'Competitivo',
+        level: 'Todos os Níveis',
+        summary: 'Significado prático dos termos essenciais usados em partidas ranqueadas e transmissões competitivas.',
+        detail: `Dominar a linguagem do jogo acelera a compreensão de guias, replays e chamadas do time.
+Principais termos: (1) Engage = iniciar a luta; (2) Peel = proteger o carregador aliado de quem avança nele; (3) Pick-off = eliminar um alvo isolado ou fora de posição; (4) Split = pressionar uma rota lateral sozinho enquanto o time cria pressão em outro ponto; (5) Freeze = segurar a onda perto da sua torre; (6) Dive = atacar inimigo sob a torre dele; (7) Kiting = bater e reposicionar mantendo distância; (8) Macro = visão, rotações e objetivos; (9) Micro = mecânica, combos e precisão individual.
+Exemplo prático: "Vamos fazer split no Top enquanto o time faz pressão no objetivo, e no peel guardamos o controle para quem pular no atirador".`
       },
       {
-        title: 'Função do Herói: Tanque, Guerreiro & Assassino', category: 'Luta em Equipe', level: 'Todos os Níveis',
-        summary: 'Entenda o papel exato do seu arquétipo antes, durante e depois da luta.',
-        detail: 'Tanques absorvem dano, controlam e criam espaço; Guerreiros misturam resistência e dano em lutas médias/laterais; Assassinos punem alvos isolados e frágeis com precisão e timing.'
+        title: 'Função do Herói: Tanque, Guerreiro & Assassino',
+        category: 'Luta em Equipe',
+        level: 'Todos os Níveis',
+        summary: 'Como cada função atua antes, durante e depois da luta para evitar papéis invertidos.',
+        detail: `Um erro frequente na Ranqueada é cada classe agir fora do seu papel: o tanque recua e deixa o atirador na frente, o guerreiro entra sozinho sem time e o assassino entra de frente na linha de defesa inimiga.
+O Tanque absorve dano, abre espaço, controla áreas e define iniciação ou proteção. O Guerreiro combina resistência e dano para duelos laterais, lutas médias e pressão contínua. O Assassino espera a janela certa para eliminar alvos frágeis ou isolados sem ser o primeiro a receber todo o controle da luta.
+Exemplo prático: em uma luta de dragão, o Tanque segura a frente e vigia flancos, o Guerreiro pressiona a linha inimiga no meio da briga e o Assassino entra pela lateral quando os controles principais já foram gastos.`
       }
     ];
 
@@ -2834,7 +2882,6 @@
           selectTab('inicio', false);
           return;
         }
-        // Already at root home: apply 3x back exit protection rule
         registerBackAttemptForExitGuard();
       } catch (err) {
         selectTab('inicio', false);
@@ -2914,7 +2961,7 @@
     }
 
     // =========================================================================
-    // 7. TAB RENDERERS (ALL 10 TABS — CLEAN MENU WITHOUT DUMPING TAB CONTENT)
+    // 7. TAB RENDERERS (EXISTING TABS + ABA 10 JARVIS + ABA 11 COMP ANALISTA)
     // =========================================================================
     function renderCurrentTab() {
       const container = document.getElementById('active-tab-container');
@@ -2948,6 +2995,12 @@
             break;
           case 'papel_parede':
             container.innerHTML = buildWallpaperTabHTML();
+            break;
+          case 'jarvis':
+            container.innerHTML = buildJarvisTabHTML();
+            break;
+          case 'comp_analista':
+            container.innerHTML = buildCompAnalistaTabHTML();
             break;
           case 'inicio':
           default:
@@ -3648,7 +3701,7 @@
       `);
     }
 
-    // --- TAB 5: PESQUISA DE BUILDS POR NOME (EXACT FULL NAME ONLY) ---
+    // --- TAB 5: PESQUISA DE BUILDS POR NOME ---
     function buildExactSearchTabHTML() {
       const sampleNames = ['Biron', 'Dharma', 'Mayene', 'Guan Yu', 'Fuzi', 'Umbrosa', 'Augran', 'Pei', 'Lam', 'Angela', 'Mai Shiranui', 'Loong', 'Marco Polo', 'Liu Shan', 'Dolia'];
 
@@ -4215,66 +4268,59 @@
           </div>
 
           <div class="hok-card rounded-2xl p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
               <div>
-                <p class="text-[11px] uppercase font-bold text-cyan-300">Faixa Atual (${audioTracks.length}/100)</p>
-                <h3 class="font-bold text-base sm:text-lg text-white">${currentTrack ? currentTrack.name : 'Nenhuma música carregada'}</h3>
+                <p class="text-[11px] uppercase font-bold text-cyan-300">Faixa Atual (${audioTracks.length}/100 carregadas)</p>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-white mt-0.5">
+                  ${currentTrack ? currentTrack.name : 'Nenhuma música selecionada'}
+                </h3>
               </div>
-              <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-mono">
-                Segundo Plano: ${formatSecondsMMSS(bgSessionRemainingSec)}
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-xs font-mono text-emerald-300">
+                2º Plano: ${formatSecondsMMSS(bgSessionRemainingSec)}
               </span>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <button type="button" onclick="prevAudioTrack()" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center">
-                  <i class="fa-solid fa-backward-step"></i>
-                </button>
-                <button type="button" onclick="toggleAudioPlayback()" class="w-12 h-12 rounded-2xl bg-gradient-to-r from-gold-400 to-amber-500 text-obsidian flex items-center justify-center font-bold shadow-lg">
-                  <i class="fa-solid ${isPlaying ? 'fa-pause' : 'fa-play'} text-lg"></i>
-                </button>
-                <button type="button" onclick="nextAudioTrack()" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center">
-                  <i class="fa-solid fa-forward-step"></i>
-                </button>
-              </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" onclick="prevAudioTrack()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold">
+                <i class="fa-solid fa-backward-step mr-1"></i> Anterior
+              </button>
+              <button type="button" onclick="toggleAudioPlayback()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 text-obsidian text-xs sm:text-sm font-extrabold shadow-lg">
+                <i class="fa-solid ${isPlaying ? 'fa-pause' : 'fa-play'} mr-1.5"></i> ${isPlaying ? 'Pausar' : 'Tocar'}
+              </button>
+              <button type="button" onclick="nextAudioTrack()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold">
+                Próxima <i class="fa-solid fa-forward-step ml-1"></i>
+              </button>
 
-              <div class="flex items-center gap-2.5 flex-1 max-w-xs">
-                <i class="fa-solid fa-volume-high text-gold-300 text-sm"></i>
+              <div class="flex items-center gap-2 ml-auto">
+                <i class="fa-solid fa-volume-high text-gold-300 text-xs"></i>
                 <input
                   type="range"
                   min="0"
                   max="1"
-                  step="0.02"
+                  step="0.01"
                   value="${audioVolume}"
                   oninput="setAudioVolume(this.value)"
-                  class="w-full accent-gold-400"
+                  class="w-24 sm:w-32 accent-gold-400"
                 />
-                <span class="text-xs font-mono text-slate-300 w-10 text-right">${Math.round(audioVolume * 100)}%</span>
               </div>
             </div>
 
-            <div class="border-t border-slate-800 pt-3 max-h-72 overflow-y-auto space-y-1.5">
+            <div class="max-h-72 overflow-y-auto divide-y divide-slate-800/80 border border-slate-800 rounded-xl bg-slate-950/70">
               ${audioTracks.length === 0 ? `
-                <p class="text-xs sm:text-sm text-slate-400 text-center py-6">
-                  Nenhuma música selecionada ainda. Escolha uma pasta ou arquivos de áudio acima.
+                <p class="p-6 text-center text-xs sm:text-sm text-slate-400">
+                  Nenhuma música carregada ainda. Use "Selecionar Pasta" ou "Selecionar Músicas" acima (até 100 faixas).
                 </p>
-              ` : audioTracks.map((tr, idx) => {
-                const active = idx === currentTrackIndex;
-                return `
-                  <button
-                    type="button"
-                    onclick="playTrackAtIndex(${idx})"
-                    class="w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs sm:text-sm transition ${
-                      active
-                        ? 'bg-gold-500/20 border border-gold-400 text-gold-200 font-bold'
-                        : 'bg-slate-950/75 hover:bg-slate-900 border border-slate-800 text-slate-200'
-                    }"
-                  >
-                    <span class="truncate pr-2">${idx + 1}. ${tr.name}</span>
-                    <i class="fa-solid ${active ? 'fa-volume-high text-gold-300' : 'fa-play text-slate-500'}"></i>
-                  </button>
-                `;
-              }).join('')}
+              ` : audioTracks.map((tr, idx) => `
+                <div
+                  onclick="playTrackAtIndex(${idx})"
+                  class="px-4 py-2.5 flex items-center justify-between gap-3 cursor-pointer text-xs sm:text-sm transition ${
+                    idx === currentTrackIndex ? 'bg-gold-500/15 text-gold-300 font-bold' : 'hover:bg-slate-900 text-slate-200'
+                  }"
+                >
+                  <span class="truncate"><strong>${idx + 1}.</strong> ${tr.name}</span>
+                  <span class="text-[11px] text-cyan-300 shrink-0">${idx === currentTrackIndex && isPlaying ? 'Tocando' : 'Ouvir'}</span>
+                </div>
+              `).join('')}
             </div>
           </div>
         </section>
@@ -4282,80 +4328,75 @@
     }
 
     function onAudioFolderSelected(event) {
-      try {
-        const files = Array.from(event.target.files || []).filter(f => f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(f.name));
-        if (files.length === 0) {
-          showToast('Nenhum arquivo de áudio encontrado na seleção.');
-          return;
-        }
-        if (files.length > 100) {
-          showToast(`Limite máximo de 100 músicas excedido (${files.length} detectadas). Reduza para até 100 músicas.`);
-          event.target.value = '';
-          return;
-        }
-
-        audioTracks.forEach(t => {
-          try { URL.revokeObjectURL(t.url); } catch (e) {}
-        });
-
-        audioTracks = files.map(file => ({
-          name: file.name.replace(/\.[^/.]+$/, ''),
-          url: URL.createObjectURL(file)
-        }));
-        currentTrackIndex = 0;
-        bgSessionRemainingSec = 600;
-        startBackgroundAudioCountdown();
-        trackTabStudy('musica', `folder_${audioTracks.length}`);
-        playTrackAtIndex(0);
-      } catch (err) {
-        surfaceRuntimeError('seleção de pasta de músicas');
+      const files = Array.from((event && event.target && event.target.files) || []);
+      const audioFiles = files.filter(f => f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i.test(f.name));
+      if (audioFiles.length === 0) {
+        showToast('Nenhum arquivo de áudio válido foi encontrado.');
+        return;
       }
+
+      audioTracks.forEach(t => {
+        try { URL.revokeObjectURL(t.url); } catch (e) {}
+      });
+
+      const limited = audioFiles.slice(0, 100);
+      audioTracks = limited.map(f => ({
+        name: f.name.replace(/\.[^/.]+$/, ''),
+        url: URL.createObjectURL(f)
+      }));
+
+      if (audioFiles.length > 100) {
+        showToast(`Foram carregadas as primeiras 100 músicas (limite máximo de 100 faixas).`);
+      } else {
+        showToast(`${audioTracks.length} música(s) carregada(s)!`);
+      }
+
+      currentTrackIndex = 0;
+      trackTabStudy('musica', `loaded_${audioTracks.length}`);
+      playTrackAtIndex(0);
     }
 
-    function playTrackAtIndex(index) {
-      try {
-        if (!audioTracks.length) return;
-        currentTrackIndex = ((index % audioTracks.length) + audioTracks.length) % audioTracks.length;
-        const track = audioTracks[currentTrackIndex];
-        const audio = document.getElementById('audio-engine');
-        if (audio && track) {
-          audio.src = track.url;
-          audio.volume = audioVolume;
-          const p = audio.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        }
-        refreshAudioBars();
+    function playTrackAtIndex(idx) {
+      if (!audioTracks.length) return;
+      currentTrackIndex = ((idx % audioTracks.length) + audioTracks.length) % audioTracks.length;
+      const track = audioTracks[currentTrackIndex];
+      const audioEl = document.getElementById('audio-engine');
+      if (!audioEl || !track) return;
+
+      audioEl.src = track.url;
+      audioEl.volume = audioVolume;
+      audioEl.play().then(() => {
+        startBackground10MinTimer();
+        updateAudioMiniBar();
         if (state.activeTab === 'musica') renderCurrentTab();
-      } catch (err) {}
+      }).catch(() => {
+        updateAudioMiniBar();
+        if (state.activeTab === 'musica') renderCurrentTab();
+      });
     }
 
     function toggleAudioPlayback() {
-      try {
-        const audio = document.getElementById('audio-engine');
-        if (!audio || !audioTracks.length) {
-          showToast('Selecione uma pasta ou músicas primeiro.');
-          return;
-        }
-        if (!audio.src) {
-          playTrackAtIndex(currentTrackIndex);
-          return;
-        }
-        if (audio.paused) {
-          bgSessionRemainingSec = 600;
-          startBackgroundAudioCountdown();
-          const p = audio.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        } else {
-          audio.pause();
-        }
-        refreshAudioBars();
+      const audioEl = document.getElementById('audio-engine');
+      if (!audioEl) return;
+      if (!audioTracks.length) {
+        showToast('Selecione uma pasta ou músicas primeiro.');
+        return;
+      }
+      if (!audioEl.src) {
+        playTrackAtIndex(currentTrackIndex);
+        return;
+      }
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          startBackground10MinTimer();
+          updateAudioMiniBar();
+          if (state.activeTab === 'musica') renderCurrentTab();
+        }).catch(() => {});
+      } else {
+        audioEl.pause();
+        updateAudioMiniBar();
         if (state.activeTab === 'musica') renderCurrentTab();
-      } catch (err) {}
-    }
-
-    function nextAudioTrack() {
-      if (!audioTracks.length) return;
-      playTrackAtIndex(currentTrackIndex + 1);
+      }
     }
 
     function prevAudioTrack() {
@@ -4363,266 +4404,253 @@
       playTrackAtIndex(currentTrackIndex - 1);
     }
 
+    function nextAudioTrack() {
+      if (!audioTracks.length) return;
+      playTrackAtIndex(currentTrackIndex + 1);
+    }
+
     function setAudioVolume(val) {
-      try {
-        audioVolume = Math.min(1, Math.max(0, Number(val) || 0));
-        const audio = document.getElementById('audio-engine');
-        if (audio) audio.volume = audioVolume;
-        if (state.activeTab === 'musica') renderCurrentTab();
-      } catch (err) {}
+      audioVolume = Math.min(1, Math.max(0, Number(val) || 0));
+      const audioEl = document.getElementById('audio-engine');
+      if (audioEl) audioEl.volume = audioVolume;
     }
 
-    function startBackgroundAudioCountdown() {
-      try {
-        if (bgSessionInterval) clearInterval(bgSessionInterval);
-        bgSessionInterval = setInterval(() => {
-          try {
-            const audio = document.getElementById('audio-engine');
-            if (!audio || audio.paused) return;
-            bgSessionRemainingSec = Math.max(0, bgSessionRemainingSec - 1);
-            setText('mini-audio-bg-timer', `2º Plano: ${formatSecondsMMSS(bgSessionRemainingSec)}`);
-            if (bgSessionRemainingSec <= 0) {
-              audio.pause();
-              clearInterval(bgSessionInterval);
-              showToast('Limite de 10 minutos de reprodução contínua em segundo plano atingido.');
-              refreshAudioBars();
-            }
-          } catch (e) {}
-        }, 1000);
-      } catch (err) {}
+    function startBackground10MinTimer() {
+      if (bgSessionInterval) clearInterval(bgSessionInterval);
+      if (bgSessionRemainingSec <= 0) bgSessionRemainingSec = 600;
+      bgSessionInterval = setInterval(() => {
+        const audioEl = document.getElementById('audio-engine');
+        if (audioEl && !audioEl.paused) {
+          bgSessionRemainingSec = Math.max(0, bgSessionRemainingSec - 1);
+          updateAudioMiniBar();
+          if (bgSessionRemainingSec === 0) {
+            audioEl.pause();
+            clearInterval(bgSessionInterval);
+            bgSessionInterval = null;
+            updateAudioMiniBar();
+            showToast('Tempo limite de 10 minutos em segundo plano atingido.');
+          }
+        }
+      }, 1000);
     }
 
-    function refreshAudioBars() {
-      try {
-        const bar = document.getElementById('background-audio-bar');
-        const audio = document.getElementById('audio-engine');
-        const track = audioTracks[currentTrackIndex];
+    function updateAudioMiniBar() {
+      const bar = document.getElementById('background-audio-bar');
+      const track = audioTracks[currentTrackIndex];
+      const audioEl = document.getElementById('audio-engine');
+      if (!bar) return;
 
-        if (!track || !audio || !audio.src) {
-          if (bar) bar.classList.add('hidden');
-          return;
-        }
+      if (!track) {
+        bar.classList.add('hidden');
+        return;
+      }
 
-        if (bar && state.activeTab !== 'musica') {
-          bar.classList.remove('hidden');
-        } else if (bar && state.activeTab === 'musica') {
-          bar.classList.add('hidden');
-        }
-
-        setText('mini-audio-track', track.name);
-        setText('mini-audio-bg-timer', `2º Plano: ${formatSecondsMMSS(bgSessionRemainingSec)}`);
-        const miniBtn = document.getElementById('mini-audio-play-btn');
-        if (miniBtn) {
-          miniBtn.innerHTML = audio.paused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>';
-        }
-      } catch (err) {}
+      bar.classList.remove('hidden');
+      setText('mini-audio-track', track.name);
+      setText('mini-audio-bg-timer', `2º Plano: ${formatSecondsMMSS(bgSessionRemainingSec)}`);
+      const playBtn = document.getElementById('mini-audio-play-btn');
+      if (playBtn) {
+        playBtn.innerHTML = audioEl && !audioEl.paused
+          ? '<i class="fa-solid fa-pause"></i>'
+          : '<i class="fa-solid fa-play"></i>';
+      }
     }
 
     // --- TAB 9: PAPEL DE PAREDE ---
     function buildWallpaperTabHTML() {
       const wp = state.wallpaper;
+      const isInspecting = document.body.classList.contains('inspect-wallpaper');
+
       return `
         <section class="space-y-5">
-          <div class="hok-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="hok-panel rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h2 class="font-display font-bold text-xl sm:text-2xl gold-title">Papel de Parede &amp; Nitidez da Tela</h2>
+              <h2 class="font-display font-bold text-xl sm:text-2xl gold-title">Papel de Parede (PC &amp; Celular)</h2>
               <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                Defina imagens para <strong>PC/Desktop</strong> e <strong>Celular/Mobile</strong>, ajuste opacidade/desfoque e use <strong>Ver Papel de Parede</strong> para inspecionar a imagem limpa.
+                Envie imagens do seu dispositivo para PC e Celular, ajuste transparência e desfoque e use <strong>Ver Papel de Parede</strong> para inspecionar a arte limpa em tela cheia.
               </p>
             </div>
             <button
               type="button"
               onclick="toggleWallpaperInspection()"
-              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-obsidian font-extrabold text-xs sm:text-sm shadow-lg"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-obsidian font-extrabold text-xs sm:text-sm shadow-lg self-start md:self-auto"
             >
-              <i class="fa-solid fa-eye mr-1.5"></i> Ver Papel de Parede
+              <i class="fa-solid ${isInspecting ? 'fa-eye-slash' : 'fa-eye'} mr-1.5"></i>
+              ${isInspecting ? 'Mostrar Site' : 'Ver Papel de Parede'}
             </button>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="hok-card rounded-2xl p-5 space-y-3">
               <h3 class="font-bold text-base text-gold-300"><i class="fa-solid fa-desktop mr-1.5"></i> Papel de Parede — PC / Desktop</h3>
-              <input
-                type="url"
-                value="${wp.desktop || ''}"
-                onchange="setWallpaperUrl('desktop', this.value)"
-                placeholder="Cole URL da imagem para PC..."
-                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:border-gold-400 focus:outline-none"
-              />
-              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-200 cursor-pointer">
-                <i class="fa-solid fa-upload"></i> Enviar Arquivo (PC)
-                <input type="file" accept="image/*" onchange="onWallpaperFileUpload(event, 'desktop')" class="hidden" />
-              </label>
+              <p class="text-xs text-slate-300">Usado em telas largas (computador/tablet horizontal).</p>
+              <div class="flex flex-wrap gap-2">
+                <label class="px-4 py-2 rounded-xl bg-gold-500 text-obsidian font-extrabold text-xs sm:text-sm cursor-pointer">
+                  Escolher Imagem PC
+                  <input type="file" accept="image/*" onchange="onWallpaperFileChange(event, 'desktop')" class="hidden" />
+                </label>
+                <button type="button" onclick="clearWallpaperSlot('desktop')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-rose-200 text-xs font-bold">
+                  Limpar PC
+                </button>
+              </div>
+              <p class="text-[11px] text-emerald-300">${wp.desktop ? 'Imagem personalizada do PC ativa.' : 'Usando fundo padrão.'}</p>
             </div>
 
             <div class="hok-card rounded-2xl p-5 space-y-3">
-              <h3 class="font-bold text-base text-cyan-300"><i class="fa-solid fa-mobile-screen-button mr-1.5"></i> Papel de Parede — Celular / Mobile</h3>
-              <input
-                type="url"
-                value="${wp.mobile || ''}"
-                onchange="setWallpaperUrl('mobile', this.value)"
-                placeholder="Cole URL da imagem para Celular..."
-                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:border-cyan-400 focus:outline-none"
-              />
-              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-200 cursor-pointer">
-                <i class="fa-solid fa-upload"></i> Enviar Arquivo (Celular)
-                <input type="file" accept="image/*" onchange="onWallpaperFileUpload(event, 'mobile')" class="hidden" />
-              </label>
+              <h3 class="font-bold text-base text-cyan-300"><i class="fa-solid fa-mobile-screen-button mr-1.5"></i> Papel de Parede — Celular</h3>
+              <p class="text-xs text-slate-300">Usado em telas de celular (largura até 768px).</p>
+              <div class="flex flex-wrap gap-2">
+                <label class="px-4 py-2 rounded-xl bg-cyan-500 text-obsidian font-extrabold text-xs sm:text-sm cursor-pointer">
+                  Escolher Imagem Celular
+                  <input type="file" accept="image/*" onchange="onWallpaperFileChange(event, 'mobile')" class="hidden" />
+                </label>
+                <button type="button" onclick="clearWallpaperSlot('mobile')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-rose-200 text-xs font-bold">
+                  Limpar Celular
+                </button>
+              </div>
+              <p class="text-[11px] text-emerald-300">${wp.mobile ? 'Imagem personalizada do Celular ativa.' : 'Usando fundo padrão.'}</p>
             </div>
           </div>
 
           <div class="hok-card rounded-2xl p-5 space-y-4">
-            <h3 class="font-bold text-base text-white">Ajustes Visuais &amp; Transparência</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <div>
-                <label class="block text-slate-300 font-semibold mb-1">Escurecimento do Fundo (${Math.round(wp.overlay * 100)}%)</label>
-                <input type="range" min="0.1" max="0.95" step="0.02" value="${wp.overlay}" oninput="updateWallpaperVisual('overlay', this.value)" class="w-full accent-gold-400" />
+            <h3 class="font-bold text-base text-white">Ajustes de Visibilidade &amp; Transparência</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+              <div class="space-y-1.5">
+                <div class="flex justify-between">
+                  <span class="text-slate-300">Escurecimento do Fundo</span>
+                  <span class="font-mono text-gold-300">${Math.round(wp.overlay * 100)}%</span>
+                </div>
+                <input type="range" min="0" max="0.92" step="0.02" value="${wp.overlay}" oninput="updateWallpaperSetting('overlay', this.value)" class="w-full accent-gold-400" />
               </div>
-              <div>
-                <label class="block text-slate-300 font-semibold mb-1">Transparência dos Painéis (${Math.round(wp.panel * 100)}%)</label>
-                <input type="range" min="0.2" max="0.96" step="0.02" value="${wp.panel}" oninput="updateWallpaperVisual('panel', this.value)" class="w-full accent-cyan-400" />
-              </div>
-              <div>
-                <label class="block text-slate-300 font-semibold mb-1">Desfoque Vidro (${wp.blur}px)</label>
-                <input type="range" min="0" max="16" step="1" value="${wp.blur}" oninput="updateWallpaperVisual('blur', this.value)" class="w-full accent-gold-400" />
-              </div>
-            </div>
 
-            <div class="flex flex-wrap gap-2 pt-2">
-              <button type="button" onclick="clearWallpapers()" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-bold">
-                Limpar Papéis de Parede
-              </button>
+              <div class="space-y-1.5">
+                <div class="flex justify-between">
+                  <span class="text-slate-300">Transparência dos Painéis</span>
+                  <span class="font-mono text-cyan-300">${Math.round((1 - wp.panel) * 100)}%</span>
+                </div>
+                <input type="range" min="0.25" max="0.96" step="0.02" value="${wp.panel}" oninput="updateWallpaperSetting('panel', this.value)" class="w-full accent-cyan-400" />
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between">
+                  <span class="text-slate-300">Desfoque (Blur)</span>
+                  <span class="font-mono text-amber-300">${wp.blur}px</span>
+                </div>
+                <input type="range" min="0" max="16" step="1" value="${wp.blur}" oninput="updateWallpaperSetting('blur', this.value)" class="w-full accent-amber-400" />
+              </div>
             </div>
           </div>
         </section>
       `;
     }
 
-    function applyWallpaperStyles() {
-      try {
-        const wp = state.wallpaper;
-        const isMobileViewport = window.innerWidth < 768;
-        const chosenUrl = isMobileViewport ? (wp.mobile || wp.desktop) : (wp.desktop || wp.mobile);
-        const layer = document.getElementById('wallpaper-layer');
-
-        if (layer) {
-          if (chosenUrl) {
-            layer.style.backgroundImage = `url("${chosenUrl}")`;
-            layer.style.backgroundPosition = isMobileViewport ? 'center center' : 'center top';
-          } else {
-            layer.style.backgroundImage = `
-              radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.16), transparent 40%),
-              radial-gradient(circle at 80% 30%, rgba(6, 182, 212, 0.16), transparent 45%),
-              linear-gradient(160deg, #07090f 0%, #0d1526 55%, #07090f 100%)
-            `;
-          }
-        }
-
-        const root = document.documentElement;
-        root.style.setProperty('--bg-overlay', `rgba(7, 9, 15, ${wp.overlay})`);
-        root.style.setProperty('--panel-opacity', String(wp.panel));
-        root.style.setProperty('--card-opacity', String(Math.min(0.98, Number(wp.panel) + 0.06)));
-        root.style.setProperty('--bg-blur', `${wp.blur}px`);
-      } catch (err) {}
-    }
-
-    function setWallpaperUrl(target, url) {
-      state.wallpaper[target] = (url || '').trim();
-      trackTabStudy('papel_parede', `url_${target}`);
-      saveState();
-      applyWallpaperStyles();
-      showToast(`Papel de parede (${target === 'desktop' ? 'PC' : 'Celular'}) atualizado!`);
-    }
-
-    function onWallpaperFileUpload(event, target) {
-      const file = event.target.files && event.target.files[0];
+    function onWallpaperFileChange(event, slot) {
+      const file = event && event.target && event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        state.wallpaper[target] = String(reader.result || '');
-        trackTabStudy('papel_parede', `file_${target}`);
+        state.wallpaper[slot] = String(reader.result || '');
         saveState();
         applyWallpaperStyles();
-        if (state.activeTab === 'papel_parede') renderCurrentTab();
-        showToast(`Imagem aplicada ao papel de parede (${target === 'desktop' ? 'PC' : 'Celular'})!`);
+        trackTabStudy('papel_parede', `set_${slot}_${Date.now()}`);
+        showToast(`Papel de parede (${slot === 'mobile' ? 'Celular' : 'PC'}) aplicado!`);
+        renderCurrentTab();
       };
       reader.readAsDataURL(file);
     }
 
-    function updateWallpaperVisual(prop, val) {
-      state.wallpaper[prop] = Number(val);
+    function clearWallpaperSlot(slot) {
+      state.wallpaper[slot] = '';
+      saveState();
+      applyWallpaperStyles();
+      showToast(`Papel de parede (${slot === 'mobile' ? 'Celular' : 'PC'}) redefinido.`);
+      renderCurrentTab();
+    }
+
+    function updateWallpaperSetting(key, val) {
+      const num = Number(val);
+      if (Number.isNaN(num)) return;
+      if (key === 'overlay') state.wallpaper.overlay = num;
+      if (key === 'panel') {
+        state.wallpaper.panel = num;
+        state.wallpaper.card = Math.min(0.98, num + 0.06);
+      }
+      if (key === 'blur') state.wallpaper.blur = num;
       saveState();
       applyWallpaperStyles();
       if (state.activeTab === 'papel_parede') renderCurrentTab();
     }
 
-    function clearWallpapers() {
-      state.wallpaper.desktop = '';
-      state.wallpaper.mobile = '';
-      saveState();
-      applyWallpaperStyles();
-      renderCurrentTab();
-      showToast('Papéis de parede removidos.');
+    function applyWallpaperStyles() {
+      const layer = document.getElementById('wallpaper-layer');
+      const root = document.documentElement;
+      const wp = state.wallpaper;
+
+      root.style.setProperty('--bg-overlay', `rgba(7, 9, 15, ${wp.overlay})`);
+      root.style.setProperty('--panel-opacity', String(wp.panel));
+      root.style.setProperty('--card-opacity', String(Math.min(0.98, wp.panel + 0.06)));
+      root.style.setProperty('--bg-blur', `${wp.blur}px`);
+
+      if (!layer) return;
+      const isMobile = window.innerWidth <= 768;
+      const chosen = isMobile ? (wp.mobile || wp.desktop) : (wp.desktop || wp.mobile);
+
+      if (chosen) {
+        layer.style.backgroundImage = `url("${chosen}")`;
+        layer.style.backgroundPosition = isMobile ? 'center top' : 'center center';
+      } else {
+        layer.style.backgroundImage = `
+          radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.14), transparent 42%),
+          radial-gradient(circle at 80% 18%, rgba(212, 175, 55, 0.16), transparent 45%),
+          linear-gradient(160deg, #07090f 0%, #0d1424 55%, #07090f 100%)
+        `;
+      }
     }
 
     function toggleWallpaperInspection(forceState) {
-      try {
-        const nextInspect = typeof forceState === 'boolean'
-          ? forceState
-          : !document.body.classList.contains('inspect-wallpaper');
-        document.body.classList.toggle('inspect-wallpaper', nextInspect);
+      const next = typeof forceState === 'boolean'
+        ? forceState
+        : !document.body.classList.contains('inspect-wallpaper');
 
-        const icon = document.getElementById('quick-wallpaper-icon');
-        const label = document.getElementById('quick-wallpaper-label');
-        if (nextInspect) {
-          if (icon) icon.className = 'fa-solid fa-eye-slash';
-          if (label) label.textContent = 'Mostrar Site';
-        } else {
-          if (icon) icon.className = 'fa-solid fa-eye';
-          if (label) label.textContent = 'Ver Papel de Parede';
-        }
-      } catch (err) {}
+      document.body.classList.toggle('inspect-wallpaper', next);
+      const icon = document.getElementById('quick-wallpaper-icon');
+      const label = document.getElementById('quick-wallpaper-label');
+      if (icon) icon.className = next ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+      if (label) label.textContent = next ? 'Mostrar Site' : 'Ver Papel de Parede';
+      if (state.activeTab === 'papel_parede') renderCurrentTab();
     }
 
-    // --- TAB 10: INÍCIO (CLEAN MENU + KOALA PIMPOLHO EXPLAINING HOW THE SITE WORKS) ---
-    function getKoalaGreetingPhrase() {
-      const g = (state.profile && state.profile.gender) || 'Não informado';
-      const prefix = g === 'Feminino'
-        ? 'Olá minha jogadora,'
-        : (g === 'Masculino' ? 'Olá meu jogador,' : 'Olá,');
-      return `${prefix} sou o Koala Pimpolho, e estou aqui para te orientar e ajudar.`;
-    }
-
-    function speakKoalaWelcome() {
-      try {
-        if (!state.koalaVoiceEnabled || typeof window.speechSynthesis === 'undefined') return;
-        const phrase = getKoalaGreetingPhrase();
-        window.speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(phrase);
-        utt.lang = 'pt-BR';
-        utt.rate = 1.0;
-        window.speechSynthesis.speak(utt);
-      } catch (err) {}
-    }
-
-    function toggleKoalaVoice() {
-      state.koalaVoiceEnabled = !state.koalaVoiceEnabled;
-      saveState();
-      if (state.koalaVoiceEnabled) {
-        speakKoalaWelcome();
-        showToast('Voz do Koala Pimpolho ativada.');
-      } else {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-        showToast('Voz do Koala Pimpolho silenciada.');
-      }
-      renderCurrentTab();
+    // --- TAB 10: INÍCIO (KOALA PIMPOLHO + EXPANDED CATALOG) ---
+    function buildKoalaSvg(width = 112, height = 112) {
+      return `
+        <svg width="${width}" height="${height}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Koala Pimpolho">
+          <circle cx="26" cy="44" r="20" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="26" cy="44" r="12" fill="#cbd5e1"/>
+          <circle cx="94" cy="44" r="20" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="94" cy="44" r="12" fill="#cbd5e1"/>
+          <ellipse cx="60" cy="64" rx="34" ry="30" fill="#64748b" stroke="#0f172a" stroke-width="3"/>
+          <ellipse cx="60" cy="72" rx="22" ry="17" fill="#e2e8f0"/>
+          <circle cx="47" cy="58" r="5" fill="#0f172a"/>
+          <circle cx="73" cy="58" r="5" fill="#0f172a"/>
+          <circle cx="48.5" cy="56.5" r="1.8" fill="#ffffff"/>
+          <circle cx="74.5" cy="56.5" r="1.8" fill="#ffffff"/>
+          <ellipse cx="60" cy="67" rx="7" ry="9" fill="#1e293b"/>
+          <path d="M51 77 Q60 84 69 77" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M36 92 Q60 106 84 92 L88 114 L32 114 Z" fill="#1e293b" stroke="#d4af37" stroke-width="2.5"/>
+          <polygon points="60,96 54,105 60,113 66,105" fill="#f5d061"/>
+        </svg>
+      `;
     }
 
     function getFilteredCatalogTopics() {
+      const q = normalizeText(catalogSearchQuery);
       return CATALOG_TOPICS.filter(t => {
         const catOk = catalogCategoryFilter === 'Todos' || t.category === catalogCategoryFilter;
-        const q = normalizeText(catalogSearchQuery);
-        const qOk = !q || normalizeText(t.title).includes(q) || normalizeText(t.summary).includes(q) || normalizeText(t.detail).includes(q);
+        const qOk = !q ||
+          normalizeText(t.title).includes(q) ||
+          normalizeText(t.summary).includes(q) ||
+          normalizeText(t.detail).includes(q) ||
+          normalizeText(t.category).includes(q);
         return catOk && qOk;
       });
     }
@@ -4630,104 +4658,73 @@
     function buildInicioTabHTML() {
       const categories = ['Todos', 'Competitivo', 'Rotação', 'Luta em Equipe', 'Luta Solo', 'Ranqueada'];
       const topics = getFilteredCatalogTopics();
-      const greetingPhrase = getKoalaGreetingPhrase();
-      const p = state.profile || DEFAULT_STATE.profile;
-      const cInfo = COUNTRY_CATALOG[p.country] || COUNTRY_CATALOG.BR;
+      const voiceLabel = state.koalaVoiceEnabled ? 'Voz do Koala: Ligada' : 'Voz do Koala: Desligada';
 
       return `
         <section class="space-y-6">
-          <!-- Koala Pimpolho in the Main Menu Explaining How the Site Works -->
-          <div class="hok-panel rounded-2xl p-5 sm:p-6 border border-gold-400/40 flex flex-col md:flex-row items-center gap-5">
-            <div class="koala-float shrink-0">
-              ${buildKoalaSvg(112, 112)}
+          <div class="hok-panel rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-center gap-5">
+            <div onclick="speakKoalaWelcome()" class="koala-float cursor-pointer shrink-0" title="Clique para ouvir o Koala Pimpolho">
+              ${buildKoalaSvg(116, 116)}
             </div>
             <div class="flex-1 space-y-2 text-center md:text-left">
               <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                <h2 class="font-display font-bold text-xl sm:text-2xl gold-title">Koala Pimpolho • Guia do Menu Principal</h2>
                 <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/40 text-[11px] font-extrabold text-gold-300">
-                  Koala Pimpolho • Guia do Menu Principal
-                </span>
-                <span class="text-xs text-cyan-300 font-semibold">
-                  ${cInfo.flag} ${p.username || 'Jogador'} (${p.gender || '—'})
+                  Guia do Site
                 </span>
               </div>
-              <p class="text-sm sm:text-base font-bold text-white">
-                "${greetingPhrase}"
-              </p>
-              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                <strong>Como o site funciona:</strong> use as abas no topo para estudar <strong>1. Heróis</strong>, <strong>2. Tier List</strong>, <strong>3. Rotas</strong>, <strong>4. Builds</strong> (itens), <strong>5. Pesquisa de Builds por Nome</strong>, <strong>6. Treino</strong> (Aquecer e Prova), <strong>7. Anotações</strong>, <strong>8. Música</strong> e <strong>9. Papel de Parede</strong>. Estude 5+ itens por aba para resgatar <strong>+50 XP diários</strong> e alcançar o <strong>Nível 20</strong> para liberar o <strong>Companheiro (Pet)</strong>.
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Olá! Eu sou o <strong>Koala Pimpolho</strong>. Explore os guias detalhados de <strong>Competitivo</strong>, <strong>Intermediário</strong>, <strong>Rotação</strong>, <strong>Luta em Equipe</strong> e <strong>Ranqueada</strong> abaixo, ou use as abas no topo — incluindo o <strong>Jarvis</strong> (aba 10) e a <strong>Comp Analista</strong> (aba 11).
               </p>
               <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1">
-                <button
-                  type="button"
-                  onclick="speakKoalaWelcome()"
-                  class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold"
-                >
-                  <i class="fa-solid fa-volume-high mr-1"></i> Ouvir Apresentação
+                <button type="button" onclick="speakKoalaWelcome()" class="px-3.5 py-1.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/50 text-gold-200 text-xs font-bold">
+                  <i class="fa-solid fa-volume-high mr-1"></i> Ouvir Saudação
                 </button>
-                <button
-                  type="button"
-                  onclick="toggleKoalaVoice()"
-                  class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold"
-                >
-                  ${state.koalaVoiceEnabled ? 'Silenciar Voz' : 'Ativar Voz'}
-                </button>
-                <button
-                  type="button"
-                  onclick="openProfileSettingsModal()"
-                  class="px-3.5 py-1.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/40 text-gold-300 text-xs font-bold"
-                >
-                  <i class="fa-solid fa-user-gear mr-1"></i> Configurações do Perfil
+                <button type="button" onclick="toggleKoalaVoice()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold">
+                  ${voiceLabel}
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Competitive & Progression Guide Catalog (Kept Clean in Cards) -->
-          <div class="hok-panel rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <h2 class="font-display font-bold text-lg sm:text-xl gold-title">Guia Competitivo &amp; Evolução Tática</h2>
-              <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                Clique em qualquer cartão para ler o guia completo sem poluir o menu principal.
-              </p>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              ${categories.map(c => `
+                <button
+                  type="button"
+                  onclick="setCatalogCategory('${c}')"
+                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                    catalogCategoryFilter === c
+                      ? 'bg-gradient-to-r from-gold-400 to-amber-500 text-obsidian border-gold-300'
+                      : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-gold-400'
+                  }"
+                >
+                  ${c}
+                </button>
+              `).join('')}
             </div>
             <input
               type="text"
               value="${catalogSearchQuery}"
               oninput="onCatalogSearchInput(this.value)"
-              placeholder="Filtrar guia tático..."
-              class="px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-gold-400 text-xs sm:text-sm text-white focus:outline-none w-full md:w-64"
+              placeholder="Buscar tópico..."
+              class="px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-gold-400 text-xs sm:text-sm text-white focus:outline-none w-full sm:w-60"
             />
           </div>
 
-          <div class="flex flex-wrap gap-2">
-            ${categories.map(c => `
-              <button
-                type="button"
-                onclick="setCatalogCategory('${c}')"
-                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
-                  catalogCategoryFilter === c
-                    ? 'bg-gradient-to-r from-gold-400 to-amber-500 text-obsidian border-gold-300'
-                    : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-gold-400'
-                }"
-              >
-                ${c}
-              </button>
-            `).join('')}
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${topics.map(t => `
-              <article onclick="openCatalogTopicModal('${encodeURIComponent(t.title)}')" class="hok-card rounded-2xl p-5 cursor-pointer flex flex-col justify-between gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${topics.map((t, idx) => `
+              <article onclick="openCatalogTopicModal(${idx})" class="hok-card rounded-2xl p-5 cursor-pointer flex flex-col justify-between gap-3">
                 <div class="space-y-2">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 text-[10px] font-extrabold">${t.category}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[11px] font-bold text-cyan-300">${t.category}</span>
                     <span class="text-[11px] text-amber-300 font-semibold">${t.level}</span>
                   </div>
                   <h3 class="font-display font-bold text-base sm:text-lg text-white">${t.title}</h3>
-                  <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${t.summary}</p>
+                  <p class="text-xs text-slate-300 leading-relaxed">${t.summary}</p>
                 </div>
-                <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs font-bold text-gold-300">
-                  <span>Ler guia completo</span>
+                <div class="pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs font-bold text-gold-300">
+                  <span>Ler explicação completa</span>
                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </div>
               </article>
@@ -4748,32 +4745,503 @@
       renderCurrentTab();
     }
 
-    function openCatalogTopicModal(encodedTitle) {
-      const title = decodeURIComponent(encodedTitle);
-      const topic = CATALOG_TOPICS.find(t => t.title === title);
+    function openCatalogTopicModal(index) {
+      const topic = CATALOG_TOPICS[index];
       if (!topic) return;
-      trackTabStudy('inicio', topic.title);
+      trackTabStudy('inicio', `topic_${index}`);
+
+      const paragraphsHtml = String(topic.detail || '')
+        .split('\n')
+        .filter(line => line.trim().length > 0)
+        .map(line => `<p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${line}</p>`)
+        .join('');
 
       openCenterModal(topic.title, `
         <div class="space-y-4">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold">${topic.category}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">${topic.level}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">${topic.level}</span>
           </div>
-          <p class="text-xs sm:text-sm font-semibold text-gold-200 leading-relaxed">${topic.summary}</p>
-          <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
-            ${topic.detail}
+          <p class="text-xs sm:text-sm text-amber-200 font-semibold">${topic.summary}</p>
+          <div class="p-4 rounded-xl bg-slate-950/90 border border-gold-500/30 space-y-2.5">
+            ${paragraphsHtml}
           </div>
         </div>
       `);
     }
 
+    function speakKoalaWelcome() {
+      if (!state.koalaVoiceEnabled) return;
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const namePart = state.profile && state.profile.username ? `, ${state.profile.username}` : '';
+        const utter = new SpeechSynthesisUtterance(
+          `Olá${namePart}! Eu sou o Koala Pimpolho. Bem-vindo ao HoK Academy Pro. Escolha uma rota, revise os itens, treine ou use o Jarvis e a Comp Analista!`
+        );
+        utter.lang = 'pt-BR';
+        utter.rate = 1.02;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function toggleKoalaVoice() {
+      state.koalaVoiceEnabled = !state.koalaVoiceEnabled;
+      saveState();
+      if (!state.koalaVoiceEnabled && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      renderCurrentTab();
+    }
+
     // =========================================================================
-    // 8. LEVEL 20 COMPANION PET SYSTEM
+    // 7B. ABA 10: JARVIS & ABA 11: COMP ANALISTA (COM O KOALA)
+    // =========================================================================
+    let jarvisQuestionInput = '';
+    let jarvisMessages = [
+      {
+        role: 'jarvis',
+        text: `Olá! Sou o Jarvis, seu assistente tático dedicado exclusivamente a este jogo.
+Aqui eu respondo dúvidas sobre rotas, matchups, controle de onda, visão, objetivos, builds, postura em luta em equipe e diferença entre Ranqueada e Competitivo.
+Sempre que você fizer uma pergunta, vou estruturar a resposta com mais de 10 linhas, explicando o conceito de forma objetiva, detalhando como aplicar na partida e mostrando um exemplo prático de execução.
+Se você perguntar algo fora do jogo, eu vou avisar que meu foco é exclusivamente o jogo e direcionar a conversa para a sua evolução in-game.
+Como funciona na prática: em vez de apenas dizer "faça o objetivo", eu explico quando o objetivo é seguro, o que o time precisa fazer antes (limpar onda e ganhar visão) e o que fazer se o adversário contestar em vantagem.
+No cenário competitivo, cada decisão passa por leitura de tempo, economia e coordenação entre cinco jogadores, enquanto na Ranqueada você também precisa adaptar o plano ao ritmo real da sua equipe.
+Use o campo abaixo para mandar sua dúvida — pode ser sobre uma rota específica, como virar jogo atrás, como evitar engage ou como melhorar sua tomada de decisão.
+Exemplo inicial de rotina: antes de qualquer luta grande, confira o minimapa, veja se há onda empurrando contra suas torres e combine com o time qual alvo será focado.
+Estou pronto para te orientar com clareza e profundidade. Qual é a sua dúvida sobre o jogo hoje?`
+      }
+    ];
+
+    function isGameRelatedQuestion(text) {
+      const q = normalizeText(text);
+      if (!q) return false;
+      const offTopicPatterns = [
+        'receita', 'bolo', 'futebol', 'brasileirao', 'copa do mundo', 'eleicao', 'presidente',
+        'imposto de renda', 'bitcoin', 'acao na bolsa', 'clima hoje', 'previsao do tempo',
+        'filme na netflix', 'serie', 'novela', 'codigo python', 'html', 'css', 'javascript',
+        'matematica financeira', 'traduza este texto', 'escreva um email', 'redacao do enem'
+      ];
+      if (offTopicPatterns.some(term => q.includes(term))) {
+        return false;
+      }
+      const gameKeywords = [
+        'rota', 'superior', 'selva', 'jungle', 'meio', 'mid', 'atirador', 'adc', 'suporte',
+        'heroi', 'heróis', 'item', 'itens', 'build', 'comp', 'composicao', 'composição',
+        'engage', 'iniciar', 'iniciacao', 'iniciação', 'peel', 'split', 'freeze', 'wave',
+        'onda', 'dragao', 'dragão', 'overlord', 'lorde', 'torre', 'dive', 'gank', 'visao',
+        'visão', 'arbusto', 'mapa', 'rotacao', 'rotação', 'rank', 'ranqueada', 'competitivo',
+        'kpl', 'biron', 'dharma', 'mayene', 'guan yu', 'fuzi', 'umbrosa', 'augran', 'pei',
+        'lam', 'angela', 'mai', 'loong', 'marco polo', 'liu shan', 'dol ia', 'dolia',
+        'dano', 'tanque', 'guerreiro', 'assassino', 'mago', 'ultimate', 'ult', 'farm',
+        'ouro', 'desvantagem', 'virar', 'luta', 'tf', 'team fight', 'call', 'comunicacao',
+        'comunicação', 'jogo', 'partida', 'bota', 'botas', 'cura', 'anti-cura', 'penetracao',
+        'penetração', 'recarga', 'cooldown', 'kiting', 'pick-off', 'recuar', 'avancar', 'avançar'
+      ];
+      return gameKeywords.some(k => q.includes(k));
+    }
+
+    function generateJarvisGameResponse(rawQuestion) {
+      const q = String(rawQuestion || '').trim();
+      const nq = normalizeText(q);
+
+      if (!isGameRelatedQuestion(q)) {
+        return `Atenção: eu respondo exclusivamente sobre o jogo (estratégia, rotas, heróis, itens, composições, objetivos, Ranqueada e Competitivo).
+Não consigo responder assuntos fora do universo do jogo, como tarefas escolares, programação, finanças, notícias ou entretenimento externo.
+Para aproveitar o Jarvis ao máximo, envie uma dúvida prática sobre a sua gameplay ou sobre o cenário competitivo do jogo.
+Você pode perguntar, por exemplo: como jogar quando o time está atrás em ouro, como rotacionar do Meio sem perder tropas, como lidar com composições de engage ou como melhorar a comunicação do time.
+Em cada resposta, eu explico o motivo estratégico por trás da jogada, aponto os erros que costumam custar partidas e mostro um exemplo aplicado em situação real.
+No competitivo, pequenas decisões de tempo e posicionamento definem quem controla o mapa; na Ranqueada, aplicar esses mesmos fundamentos reduz mortes evitáveis e aumenta sua consistência.
+Escolha um tema do jogo que você quer dominar hoje e escreva sua pergunta no campo abaixo.
+Por exemplo: "Como não perder a rota superior contra lutadores agressivos?" ou "Como jogar com uma composição de controle em lutas de objetivo?".
+Assim que você enviar, eu monto um guia completo, objetivo e acima de 10 linhas para o seu treino.`;
+      }
+
+      let focusTitle = 'Leitura Tática, Tempo de Mapa & Execução';
+      let specificPointA = 'Avalie sempre a relação entre a onda de tropas, a visão disponível e a posição dos jogadores no minimapa antes de comprometer recursos.';
+      let specificPointB = 'No cenário competitivo, o time sincroniza janelas de pico de poder e objetivos; na Ranqueada, priorize decisões que reduzam risco desnecessário.';
+      let exampleBlock = 'Exemplo prático: antes de iniciar um objetivo neutro, limpe as ondas próximas para ter prioridade de rota, garanta visão nos arbustos de acesso e só force a luta se tiver vantagem real de vida, ultimates ou número de jogadores.';
+
+      if (nq.includes('desvantagem') || nq.includes('atras') || nq.includes('atrás') || nq.includes('virar')) {
+        focusTitle = 'Como Jogar na Desvantagem e Buscar a Virada';
+        specificPointA = 'Quando o time está atrás em ouro ou torres, evite lutas frontais sem vantagem numérica ou sem proteção de estrutura.';
+        specificPointB = 'Priorize limpar ondas com segurança, manter visão defensiva na sua selva e punir adversários que avançarem sozinhos ou errarem a iniciação.';
+        exampleBlock = 'Exemplo prático: seu time perdeu duas torres e está atrás em ouro; em vez de forçar briga no objetivo sem visão, vocês defendem a torre sob cobertura, coletam farm seguro e encaixam um pick-off quando um inimigo tentar avançar isolado.';
+      } else if (nq.includes('rotac') || nq.includes('mapa') || nq.includes('wave') || nq.includes('onda') || nq.includes('freeze')) {
+        focusTitle = 'Controle de Onda, Rotação e Tempo de Mapa';
+        specificPointA = 'A limpeza rápida abre janela para rotacionar ou voltar à base; o freeze mantém o inimigo longe da zona segura e exposto a pressões.';
+        specificPointB = 'Nunca saia da rota deixando uma onda inteira morrer sem ganho claro no mapa, pois perder recursos gratuitos atrasa seus itens.';
+        exampleBlock = 'Exemplo prático: você empurra a onda até a torre inimiga no Meio e caminha com o suporte para o lado do objetivo; se a luta não acontecer, retorna antes que a próxima onda bata na sua torre.';
+      } else if (nq.includes('engage') || nq.includes('iniciar') || nq.includes('iniciacao') || nq.includes('iniciação') || nq.includes('peel')) {
+        focusTitle = 'Iniciação (Engage), Espaçamento e Proteção (Peel)';
+        specificPointA = 'Engage eficiente exige ângulo limpo, visão prévia e acompanhamento imediato do time; peel exige manter distância segura dos carregadores e guardar controle para quem mergulhar neles.';
+        specificPointB = 'Evite andar agrupado em corredores estreitos sem visão quando o adversário tiver iniciação em área.';
+        exampleBlock = 'Exemplo prático: o tanque avança pelo flanco ou aguarda o inimigo gastar a principal ferramenta de defesa, enquanto o suporte guarda seu controle para empurrar ou atordoar o assassino que tentar pular no atirador.';
+      } else if (nq.includes('item') || nq.includes('build') || nq.includes('cura') || nq.includes('tanque') || nq.includes('dano')) {
+        focusTitle = 'Adaptação de Builds e Resposta ao Contexto da Partida';
+        specificPointA = 'Build fixa ignora o que está acontecendo no jogo: ajuste defesa física, resistência mágica, redução de cura ou penetração conforme a ameaça real.';
+        specificPointB = 'Feche primeiro o núcleo que define o ritmo do seu herói e adapte os slots seguintes ao jogador inimigo que está mais forte.';
+        exampleBlock = 'Exemplo prático: se o time inimigo tem dois heróis com cura forte ou sustentação alta na luta, encaixar redução de cura no momento certo impede que eles recuperem vida no meio do combate.';
+      } else if (nq.includes('competitivo') || nq.includes('rank') || nq.includes('ranqueada') || nq.includes('call') || nq.includes('comunicacao') || nq.includes('comunicação')) {
+        focusTitle = 'Diferença Entre Ranqueada e Competitivo & Comunicação';
+        specificPointA = 'No competitivo, há preparo de draft, chamadas objetivas de visão/timers e foco coletivo em objetivos; na Ranqueada, há mais improviso e erros individuais que podem ser punidos.';
+        specificPointB = 'Calls curtas e claras (posição, recargas importantes, objetivo e alvo) evitam confusão na hora da luta.';
+        exampleBlock = 'Exemplo prático: em vez de falar várias frases confusas durante o engaje, chame "Sem ult no suporte inimigo, vamos no atirador" ou "Recua da luta, objetivo não compensa agora".';
+      }
+
+      return `Dúvida analisada: "${q}"
+Foco principal: ${focusTitle}.
+1. Diagnóstico objetivo: ${specificPointA}
+2. Contexto Ranqueada x Competitivo: ${specificPointB}
+3. O que fazer na prática: antes de agir, confirme onde está a ameaça principal do time adversário e se o seu time tem condições reais de vencer a troca.
+4. O que evitar: não gaste habilidades-chave ou mobilidade sem visão e não force luta sem acompanhamento da sua linha de frente ou carregadores.
+5. Leitura de risco e recompensa: só assuma risco quando o retorno possível (abate limpo, torre, dragão/overlord ou ganho de pressão) compensar o custo caso dê errado.
+6. Adaptação à rota e função: ajuste seu posicionamento conforme você seja linha de frente (absorver e controlar espaço), lutador (duelo e pressão lateral) ou carregador (sobrevivência e dano constante).
+7. Comunicação durante a execução: avise intenção antes de entrar e chame recuo imediato se o plano original falhar.
+8. ${exampleBlock}
+9. Critério de revisão após a partida: se a jogada deu errado, veja se o erro foi mecânico (execução) ou estratégico (falta de visão, tempo ou número).
+10. Próximo passo de treino: repita esse princípio em 3 partidas seguidas focando apenas nessa leitura até virar hábito automático.
+11. Dica do Jarvis: consistência simples e bem executada vence jogadas forçadas em qualquer elo ou nível competitivo.`;
+    }
+
+    function buildJarvisTabHTML() {
+      return `
+        <section class="space-y-5">
+          <div class="hok-panel rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-display font-bold text-xl sm:text-2xl gold-title">10. Jarvis — Assistente Exclusivo do Jogo</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[11px] font-bold text-cyan-300">
+                  Somente Jogo • Respostas +10 Linhas
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                Tire dúvidas sobre rotas, builds, comps, engage, rotação, desvantagem, Ranqueada e Competitivo com explicações objetivas e exemplos práticos.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="clearJarvisChat()"
+              class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 self-start md:self-auto"
+            >
+              Reiniciar Conversa
+            </button>
+          </div>
+
+          <div class="hok-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="space-y-3 max-h-[520px] overflow-y-auto pr-1">
+              ${jarvisMessages.map(msg => {
+                const isUser = msg.role === 'user';
+                const linesHtml = String(msg.text || '')
+                  .split('\n')
+                  .map(line => `<p class="leading-relaxed">${line}</p>`)
+                  .join('');
+                return `
+                  <div class="p-4 rounded-2xl border ${
+                    isUser
+                      ? 'bg-gold-500/15 border-gold-400/40 ml-0 sm:ml-10 text-white'
+                      : 'bg-slate-950/90 border-cyan-500/30 mr-0 sm:mr-6 text-slate-200'
+                  }">
+                    <div class="text-[11px] font-extrabold uppercase mb-1.5 ${isUser ? 'text-gold-300' : 'text-cyan-300'}">
+                      ${isUser ? 'Você' : 'Jarvis • Assistente do Jogo'}
+                    </div>
+                    <div class="space-y-1 text-xs sm:text-sm">${linesHtml}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <form onsubmit="submitJarvisQuestion(event)" class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-slate-800">
+              <input
+                type="text"
+                value="${jarvisQuestionInput}"
+                oninput="jarvisQuestionInput = this.value"
+                placeholder="Pergunte algo sobre o jogo (ex.: como jogar na desvantagem, rotação, engage, competitivos)..."
+                class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 text-xs sm:text-sm text-white focus:outline-none"
+              />
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-obsidian font-extrabold text-xs sm:text-sm shadow-lg"
+              >
+                Perguntar ao Jarvis
+              </button>
+            </form>
+          </div>
+        </section>
+      `;
+    }
+
+    function submitJarvisQuestion(event) {
+      if (event) event.preventDefault();
+      const q = String(jarvisQuestionInput || '').trim();
+      if (!q) {
+        showToast('Digite uma dúvida sobre o jogo antes de enviar.');
+        return;
+      }
+      jarvisMessages.push({ role: 'user', text: q });
+      jarvisMessages.push({ role: 'jarvis', text: generateJarvisGameResponse(q) });
+      jarvisQuestionInput = '';
+      trackTabStudy('jarvis', `q_${Date.now()}`);
+      renderCurrentTab();
+    }
+
+    function clearJarvisChat() {
+      jarvisMessages = [jarvisMessages[0]];
+      renderCurrentTab();
+    }
+
+    let compPromptInput = '';
+    let compAnalysisResult = null;
+
+    function analyzeCompWithKoala(rawPrompt) {
+      const promptText = String(rawPrompt || '').trim();
+      const np = normalizeText(promptText);
+
+      let styleLabel = 'Composição Híbrida / Equilibrada';
+      let positives = [
+        'Permite adaptar o ritmo da partida entre controle de rota, disputa de objetivos e lutas em equipe.',
+        'Reduz dependência de um único plano de jogo caso o adversário responda bem à primeira estratégia.',
+        'Facilita manter presença em rotas e objetivos quando cada jogador cumpre sua função.'
+      ];
+      let negatives = [
+        'Se não houver clareza de quem inicia e quem protege os carregadores, a execução pode ficar dividida no meio da luta.',
+        'Composições sem foco extremo podem perder trocas diretas contra times especialistas (ex.: engajes pesados muito coordenados ou pick-offs rápidos).',
+        'Exige boa comunicação de tempo e visão para não desperdiçar o potencial de cada herói.'
+      ];
+      let howNotToLose = [
+        'Não force lutas sem visão ou em desvantagem numérica: jogue pelos timers de onda e objetivos.',
+        'Evite que cada jogador lute sozinho em cantos diferentes do mapa sem cobertura.',
+        'Em caso de desvantagem, defenda torres com limpeza segura e espere erros de posicionamento do inimigo.'
+      ];
+      let commsList = [
+        'Avise antes de iniciar: "Vou engajar agora" ou "Esperem visão antes de entrar".',
+        'Chame alvos e recargas: "Sem ult/defesa no alvo X, foco nele" ou "Recua, não temos janela".',
+        'Coordene objetivos e ondas: "Limpa a onda e vamos no objetivo" ou "Defende a torre e não luta".'
+      ];
+      let roleGuide = [
+        'Rota Superior: controla a lateral, gerencia a onda e define se entra como flanco ou linha de frente/duelo.',
+        'Selva: dita o ritmo da limpeza, controla objetivos neutros e pune rotas adiantadas ou sem visão.',
+        'Meio: limpa a onda com eficiência, conecta rotações e entrega dano/controle em áreas disputadas.',
+        'Atirador: foca farm consistente, sobrevive às ameaças de entrada e causa dano contínuo em lutas e torres.',
+        'Suporte: garante visão de arbustos/rios, organiza o ritmo do time e alterna entre iniciar e proteger carregadores.'
+      ];
+
+      if (np.includes('controle')) {
+        styleLabel = 'Comp de Controle';
+        positives = [
+          'Excelente para ditar o espaço da luta, travar avanços inimigos e punir quem entra sem cuidado.',
+          'Muito forte em disputas de objetivos e corredores estreitos onde o controle em área impede a reação adversária.',
+          'Facilita preparar pick-offs e proteger carregadores contra investidas diretas.'
+        ];
+        negatives = [
+          'Se errar os controles principais ou gastá-los fora de hora, o time fica vulnerável a contra-ataques.',
+          'Pode sofrer contra composições muito móveis ou com muita resistência a controle/limpeza de efeitos.',
+          'Exige acompanhamento rápido do dano do time logo após o controle acertar.'
+        ];
+        howNotToLose = [
+          'Não gaste controles em alvos sem chance de abate ou em áreas sem visão.',
+          'Lute em espaços estreitos, rios e objetivos, evitando perseguir sozinho em campo aberto sem cobertura.',
+          'Mantenha os carregadores protegidos para converter cada controle em dano real.'
+        ];
+      } else if (np.includes('engage') || np.includes('iniciacao') || np.includes('iniciação')) {
+        styleLabel = 'Comp de Engage (Iniciação)';
+        positives = [
+          'Forte capacidade de forçar lutas no momento escolhido pelo seu time e quebrar a formação inimiga.',
+          'Gera pressão alta em objetivos quando o time está alinhado e com ultimates disponíveis.',
+          'Punindo inimigos fora de posição, transforma uma única iniciação limpa em vantagem de objetivo.'
+        ];
+        negatives = [
+          'Se o iniciador entrar sozinho sem o time acompanhar, a luta vira abate fácil para o adversário.',
+          'Pode ter dificuldade se o time ficar muito atrás em ouro e não aguentar o contra-ataque após entrar.',
+          'Exige paciência para esperar a janela certa em vez de forçar engaje ruim.'
+        ];
+        howNotToLose = [
+          'Só inicie quando o time estiver perto, com onda limpa e visão mínima do que está à frente.',
+          'Se o engaje não pegar alvo prioritário ou o time perder a troca inicial, recuem em vez de insistir no prejuízo.',
+          'Evite iniciar direto na cara de um time com forte contra-engaje sem antes filtrar recursos.'
+        ];
+      } else if (np.includes('rotac') || np.includes('rotação')) {
+        styleLabel = 'Comp de Rotação & Ritmo de Mapa';
+        positives = [
+          'Alta velocidade para criar superioridade numérica em lutas pequenas, rios e invasões.',
+          'Excelente para responder rápido a movimentações inimigas e construir vantagem de mapa no início/meio do jogo.',
+          'Mantém o time ativo e conectado em várias partes do mapa.'
+        ];
+        negatives = [
+          'Se rotacionar sem limpar a onda, o time perde ouro e torres enquanto corre pelo mapa.',
+          'Pode perder força em lutas frontais prolongadas no fim do jogo se não converter a vantagem cedo.',
+          'Exige leitura constante de minimapa para não cair em emboscadas durante a rotação.'
+        ];
+        howNotToLose = [
+          'Limpe as ondas nos tempos certos antes de sair para rotacionar e evite rotações vazias sem objetivo.',
+          'Converta lutas ganhas em torres ou objetivos neutros em vez de apenas perseguir abates.',
+          'Não deixe rotas laterais abertas sem resposta quando o jogo passar para o meio/fim.'
+        ];
+      } else if (np.includes('mobilidade')) {
+        styleLabel = 'Comp de Mobilidade';
+        positives = [
+          'Grande facilidade para reposicionar, flanquear, escapar de pressões e punir erros de espaçamento.',
+          'Permite entrar e sair de lutas com mais flexibilidade e disputar espaços em vários pontos do mapa.',
+          'Dificulta que composições lentas acertem alvos estáticos.'
+        ];
+        negatives = [
+          'Excesso de mobilidade sem disciplina pode levar a entradas apressadas ou jogadores isolados.',
+          'Pode sofrer contra controles pontuais bem encaixados ou explosão rápida quando o jogador erra o tempo.',
+          'Exige precisão mecânica e noção de distância para não errar o reposicionamento.'
+        ];
+        howNotToLose = [
+          'Use a mobilidade com propósito (flanco, kiting ou recuo seguro), nunca para entrar sozinho sem saída.',
+          'Agrupe nos momentos decisivos de objetivo em vez de ficar espalhado sem coordenação.',
+          'Guarde uma ferramenta de fuga ou reposicionamento para quando a luta virar.'
+        ];
+      }
+
+      return {
+        promptText,
+        styleLabel,
+        positives,
+        negatives,
+        howNotToLose,
+        commsList,
+        roleGuide
+      };
+    }
+
+    function buildCompAnalistaTabHTML() {
+      return `
+        <section class="space-y-5">
+          <div class="hok-panel rounded-2xl p-5 flex flex-col md:flex-row items-center gap-5">
+            <div class="koala-float shrink-0">
+              ${buildKoalaSvg(104, 104)}
+            </div>
+            <div class="space-y-1.5 text-center md:text-left">
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                <h2 class="font-display font-bold text-xl sm:text-2xl gold-title">11. Comp Analista com o Koala</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/40 text-[11px] font-extrabold text-gold-300">
+                  Análise Completa de Composição
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Escreva o estilo de Comp que você quer (ex.: <strong>controle</strong>, <strong>engage</strong>, <strong>rotação</strong>, <strong>mobilidade</strong>) ou pergunte no estilo <em>"vou usar essa comp com tais personagens, ela é boa ou não?"</em>. O Koala analisa os pontos positivos, negativos, como jogar para não perder, comunicação e o papel de cada rota.
+              </p>
+            </div>
+          </div>
+
+          <form onsubmit="submitCompAnalysis(event)" class="hok-card rounded-2xl p-5 space-y-3">
+            <label for="comp-analyst-input" class="block text-xs font-extrabold uppercase text-gold-300">
+              Digite o Estilo da Comp ou Sua Pergunta com os Personagens
+            </label>
+            <textarea
+              id="comp-analyst-input"
+              rows="3"
+              oninput="compPromptInput = this.value"
+              placeholder="Ex.: Quero uma comp de controle / Ou: Vou usar essa comp com tais personagens [cite seus heróis], ela é boa ou não?"
+              class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-gold-400 text-xs sm:text-sm text-white focus:outline-none"
+            >${compPromptInput}</textarea>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="quickFillCompExample('Quero uma comp de controle para lutas de objetivo e proteção')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-cyan-200 font-semibold">
+                Exemplo: Controle
+              </button>
+              <button type="button" onclick="quickFillCompExample('Quero uma comp de engage para forçar lutas coordenadas')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-cyan-200 font-semibold">
+                Exemplo: Engage
+              </button>
+              <button type="button" onclick="quickFillCompExample('Quero uma comp de rotação rápida no mapa')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-cyan-200 font-semibold">
+                Exemplo: Rotação
+              </button>
+              <button type="button" onclick="quickFillCompExample('Quero uma comp de mobilidade para flancos e reposicionamento')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-cyan-200 font-semibold">
+                Exemplo: Mobilidade
+              </button>
+            </div>
+            <div class="flex justify-end pt-1">
+              <button
+                type="submit"
+                class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-300 hover:to-amber-400 text-obsidian font-extrabold text-xs sm:text-sm shadow-lg"
+              >
+                Analisar Comp com o Koala
+              </button>
+            </div>
+          </form>
+
+          ${compAnalysisResult ? `
+            <div class="hok-card rounded-2xl p-5 sm:p-6 border-2 border-gold-400/50 space-y-5">
+              <div class="border-b border-slate-800 pb-3 space-y-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[11px] font-bold text-cyan-300">
+                  ${compAnalysisResult.styleLabel}
+                </span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-white">
+                  Análise do Koala: "${compAnalysisResult.promptText}"
+                </h3>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/30 space-y-2">
+                  <h4 class="text-xs font-extrabold uppercase text-emerald-300">Pontos Positivos</h4>
+                  <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
+                    ${compAnalysisResult.positives.map(p => `<li>${p}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-rose-950/30 border border-rose-500/30 space-y-2">
+                  <h4 class="text-xs font-extrabold uppercase text-rose-300">Pontos Negativos</h4>
+                  <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
+                    ${compAnalysisResult.negatives.map(n => `<li>${n}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-amber-950/25 border border-amber-500/30 space-y-2">
+                <h4 class="text-xs font-extrabold uppercase text-amber-300">Como Jogar Para Não Perder com Essa Comp</h4>
+                <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
+                  ${compAnalysisResult.howNotToLose.map(w => `<li>${w}</li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-purple-950/30 border border-purple-500/30 space-y-2">
+                  <h4 class="text-xs font-extrabold uppercase text-purple-300">Comunicação &amp; Calls do Time</h4>
+                  <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
+                    ${compAnalysisResult.commsList.map(c => `<li>${c}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-cyan-500/30 space-y-2">
+                  <h4 class="text-xs font-extrabold uppercase text-cyan-300">Como Cada Um Deve Jogar (Por Rota)</h4>
+                  <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
+                    ${compAnalysisResult.roleGuide.map(r => `<li>${r}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function quickFillCompExample(sample) {
+      compPromptInput = sample;
+      compAnalysisResult = analyzeCompWithKoala(sample);
+      trackTabStudy('comp_analista', `sample_${Date.now()}`);
+      renderCurrentTab();
+    }
+
+    function submitCompAnalysis(event) {
+      if (event) event.preventDefault();
+      const txt = String(compPromptInput || '').trim();
+      if (!txt) {
+        showToast('Escreva a Comp ou os personagens que você quer analisar.');
+        return;
+      }
+      compAnalysisResult = analyzeCompWithKoala(txt);
+      trackTabStudy('comp_analista', `comp_${Date.now()}`);
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 8. COMPANHIEIRO (PET) — UNLOCKS AT LEVEL 20
     // =========================================================================
     function onPetButtonClick() {
-      if (state.level < 20 && !state.pet.unlocked) {
-        showToast(`Companheiro bloqueado! Alcance o Nível 20 para desbloquear (Atual: Nível ${state.level}).`, 4200);
+      if (state.level < 20) {
+        showToast(`Companheiro bloqueado! Alcance o Nível 20 para desbloquear (Atual: Nível ${state.level}).`, 4000);
         return;
       }
       state.pet.unlocked = true;
@@ -4784,101 +5252,105 @@
     function openPetModal() {
       const pet = state.pet;
       if (!pet.name) {
-        openCenterModal('Escolha Seu Companheiro (Nível 20)', `
+        openCenterModal('Escolha o Nome do Seu Companheiro (Nível 20)', `
           <div class="space-y-4 text-center">
-            <div class="koala-float inline-block">${buildKoalaSvg(120, 120)}</div>
-            <h4 class="font-display font-bold text-xl gold-title">Parabéns pelo Nível 20!</h4>
-            <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
-              Seu companheiro está pronto para acompanhar sua jornada. Dê um nome a ele para começar!
+            <div class="koala-float inline-block">${buildKoalaSvg(92, 92)}</div>
+            <p class="text-xs sm:text-sm text-slate-200">
+              Você alcançou o <strong>Nível 20</strong>! Dê um nome ao seu companheiro para iniciar sua jornada com ele.
             </p>
-            <div class="max-w-sm mx-auto flex gap-2 pt-2">
-              <input
-                id="pet-name-input"
-                type="text"
-                maxlength="24"
-                placeholder="Nome do companheiro..."
-                class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-gold-400/50 text-sm text-white focus:outline-none"
-              />
-              <button
-                type="button"
-                onclick="confirmPetName()"
-                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 text-obsidian font-extrabold text-sm"
-              >
-                Confirmar
-              </button>
-            </div>
+            <input
+              id="pet-name-input"
+              type="text"
+              maxlength="24"
+              placeholder="Ex.: Guardião, Kael, Pipoca..."
+              class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-gold-400 text-sm text-white focus:outline-none"
+            />
+            <button
+              type="button"
+              onclick="confirmPetName()"
+              class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 text-obsidian font-extrabold text-sm"
+            >
+              Confirmar Nome do Companheiro
+            </button>
           </div>
         `);
         return;
       }
 
-      const equippedObj = PET_ACCESSORIES.find(a => a.id === pet.equippedAccessory);
+      const equippedObj = PET_ACCESSORIES.find(a => a.id === pet.equippedAccessory) || null;
+      const statusText = pet.hp <= 0
+        ? '<span class="text-rose-400 font-bold">Desmaiado / Sem Vida (0 HP) — Alimente com Carne para reviver e upar!</span>'
+        : `<span class="text-emerald-300 font-bold">Ativo e Saudável (${pet.hp} HP)</span>`;
 
-      openCenterModal(`${pet.name} • Companheiro Nv.${pet.level}`, `
+      openCenterModal(`Companheiro: ${pet.name} (Nv. ${pet.level})`, `
         <div class="space-y-5">
-          <div class="p-4 rounded-2xl bg-slate-950/90 border border-gold-500/30 flex flex-col sm:flex-row items-center gap-5">
-            <div class="relative w-32 h-32 flex items-center justify-center rounded-2xl bg-slate-900/90 border border-cyan-500/30 overflow-hidden shrink-0">
-              <div class="${petBathAnimActive ? 'koala-float' : ''}">${buildKoalaSvg(108, 108)}</div>
+          <div class="p-4 rounded-2xl bg-slate-950/90 border border-gold-500/35 flex flex-col sm:flex-row items-center gap-4">
+            <div class="relative w-28 h-28 rounded-2xl bg-slate-900 border border-cyan-500/30 flex items-center justify-center overflow-hidden shrink-0">
+              <div class="${petBathAnimActive ? 'koala-float' : ''}">${buildKoalaSvg(88, 88)}</div>
+              ${equippedObj ? `<span class="absolute top-1.5 right-1.5 text-lg" title="${equippedObj.name}">${equippedObj.badge}</span>` : ''}
               ${petBathAnimActive ? `
-                <div class="pointer-events-none absolute inset-0">
-                  <span class="soap-anim absolute top-3 left-4 text-base">🫧</span>
-                  <span class="soap-anim absolute top-6 right-4 text-sm" style="animation-delay:0.3s">🫧</span>
-                  <span class="water-anim absolute top-1 left-1/2 text-cyan-300 text-xs">💧</span>
-                </div>
+                <span class="soap-anim absolute top-2 left-3 text-cyan-300 text-sm">🫧</span>
+                <span class="soap-anim absolute bottom-3 right-3 text-sky-200 text-xs">🫧</span>
+                <span class="water-anim absolute top-1 left-1/2 text-cyan-400 text-xs">💧</span>
               ` : ''}
             </div>
 
-            <div class="flex-1 space-y-2 w-full">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="font-display font-bold text-lg text-white">
-                  ${pet.name} ${equippedObj ? `<span class="text-xs px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 ml-1">${equippedObj.badge} ${equippedObj.name}</span>` : ''}
-                </h4>
-                <span class="text-xs font-bold text-cyan-300">Nível do Pet: ${pet.level}</span>
+            <div class="flex-1 space-y-1.5 text-center sm:text-left">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <h4 class="font-display font-bold text-lg text-white">${pet.name}</h4>
+                <span class="px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 text-xs font-bold">Nv. ${pet.level}</span>
+                ${equippedObj ? `<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs font-bold">${equippedObj.badge} ${equippedObj.name}</span>` : ''}
               </div>
-
-              <div class="grid grid-cols-3 gap-2 text-center text-xs">
-                <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div class="text-[10px] text-slate-400">HP do Pet</div>
-                  <div class="font-bold text-emerald-300 text-sm">${pet.hp}</div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div class="text-[10px] text-slate-400">Carnes</div>
-                  <div class="font-bold text-amber-300 text-sm">🍖 ${pet.meat}</div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div class="text-[10px] text-slate-400">Higiene</div>
-                  <div class="font-bold text-cyan-300 text-sm">🧼 ${pet.cleanliness}%</div>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap gap-2 pt-2">
-                <button type="button" onclick="feedPetMeat()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-extrabold">
-                  🍖 Dar Carne (+25 HP)
-                </button>
-                <button type="button" onclick="bathePet()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold">
-                  🚿 Dar Banho (Água &amp; Sabão)
-                </button>
+              <p class="text-xs text-slate-300">Estado: ${statusText}</p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-3 text-xs pt-1">
+                <span>🍖 Carne: <strong class="text-amber-300">${pet.meat}</strong></span>
+                <span>✨ Seu XP Total: <strong class="text-cyan-300">${state.totalXp}</strong></span>
+                <span>🧼 Higiene: <strong class="text-emerald-300">${pet.cleanliness}%</strong></span>
               </div>
             </div>
           </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onclick="feedPetMeat()"
+              class="p-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-left space-y-1 transition"
+            >
+              <p class="font-bold text-sm text-amber-300"><i class="fa-solid fa-drumstick-bite mr-1.5"></i> Dar Carne (+1 Nível do Pet)</p>
+              <p class="text-[11px] text-slate-300">Consome 1 Carne, restaura HP e sobe +1 nível do companheiro (ganhe Carne subindo seu nível do site).</p>
+            </button>
+
+            <button
+              type="button"
+              onclick="bathPetWithAnimation()"
+              class="p-3.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-left space-y-1 transition"
+            >
+              <p class="font-bold text-sm text-cyan-300"><i class="fa-solid fa-shower mr-1.5"></i> Dar Banho (Água &amp; Sabão)</p>
+              <p class="text-[11px] text-slate-300">Ativa animação de água e bolhas de sabão e restaura a higiene do companheiro para 100%.</p>
+            </button>
+          </div>
+
           <div class="space-y-2.5">
-            <h5 class="text-xs font-extrabold uppercase text-gold-300">Loja de Acessórios (Usa Seu XP Atual: ${state.xp} XP)</h5>
+            <h5 class="text-xs font-extrabold uppercase text-gold-300">Acessórios (Compre com Seu XP Acumulado)</h5>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${PET_ACCESSORIES.map(acc => {
                 const owned = pet.ownedAccessories.includes(acc.id);
                 const equipped = pet.equippedAccessory === acc.id;
                 return `
-                  <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
+                  <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
                     <div class="text-xs">
-                      <div class="font-bold text-white">${acc.badge} ${acc.name}</div>
-                      <div class="text-[11px] text-cyan-300">${acc.cost} XP</div>
+                      <p class="font-bold text-white">${acc.badge} ${acc.name}</p>
+                      <p class="text-[11px] text-cyan-300">Custo: ${acc.cost} XP</p>
                     </div>
                     ${owned ? `
                       <button
                         type="button"
                         onclick="toggleEquipAccessory('${acc.id}')"
-                        class="px-3 py-1.5 rounded-lg text-xs font-bold ${equipped ? 'bg-gold-500 text-obsidian' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'}"
+                        class="px-3 py-1.5 rounded-lg text-xs font-bold ${
+                          equipped
+                            ? 'bg-emerald-500 text-obsidian'
+                            : 'bg-slate-800 hover:bg-gold-500/20 text-gold-300 border border-gold-500/40'
+                        }"
                       >
                         ${equipped ? 'Equipado' : 'Equipar'}
                       </button>
@@ -4886,7 +5358,7 @@
                       <button
                         type="button"
                         onclick="buyPetAccessory('${acc.id}')"
-                        class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold"
+                        class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian text-xs font-extrabold"
                       >
                         Comprar
                       </button>
@@ -4902,44 +5374,39 @@
 
     function confirmPetName() {
       const inp = document.getElementById('pet-name-input');
-      const val = (inp ? inp.value : '').trim();
-      if (!val) {
+      const name = (inp ? inp.value : '').trim();
+      if (!name) {
         showToast('Digite um nome para o companheiro.');
         return;
       }
-      state.pet.name = val;
-      state.pet.hp = Math.max(50, state.pet.hp || 100);
-      state.pet.meat = Math.max(2, state.pet.meat || 2);
-      state.pet.cleanliness = 100;
+      state.pet.name = name;
+      state.pet.level = Math.max(1, state.pet.level || 1);
+      state.pet.hp = Math.max(100, state.pet.hp || 100);
+      state.pet.meat = Math.max(1, state.pet.meat || 1);
       saveState();
-      showToast(`Companheiro "${val}" ativado!`);
+      showToast(`Companheiro "${name}" pronto!`);
       openPetModal();
     }
 
     function feedPetMeat() {
       if (state.pet.meat <= 0) {
-        showToast('Sem carnes no momento! Ganhe +1 carne cada vez que subir de nível.');
+        showToast('Você não tem Carne disponível. Suba seu nível no site para ganhar mais Carne!');
         return;
       }
       state.pet.meat -= 1;
-      state.pet.hp += 25;
-      if (state.pet.hp >= state.pet.level * 100) {
-        state.pet.level += 1;
-        showToast(`${state.pet.name} subiu para o Nível ${state.pet.level} do Pet!`);
-      } else {
-        showToast(`${state.pet.name} recebeu carne (+25 HP)!`);
-      }
+      state.pet.level += 1;
+      state.pet.hp = 100 + (state.pet.level - 1) * 20;
       saveState();
+      showToast(`${state.pet.name} comeu Carne e subiu para o Nível ${state.pet.level}!`);
       openPetModal();
     }
 
-    function bathePet() {
+    function bathPetWithAnimation() {
       petBathAnimActive = true;
       state.pet.cleanliness = 100;
-      state.pet.hp += 10;
       saveState();
+      showToast(`Dando banho em ${state.pet.name} com água e sabão...`);
       openPetModal();
-      showToast(`Dando banho com água e sabão em ${state.pet.name}!`);
       setTimeout(() => {
         petBathAnimActive = false;
         const modal = document.getElementById('center-modal');
@@ -4952,14 +5419,17 @@
     function buyPetAccessory(accId) {
       const acc = PET_ACCESSORIES.find(a => a.id === accId);
       if (!acc) return;
-      if (state.pet.ownedAccessories.includes(acc.id)) return;
-      if (state.xp < acc.cost) {
-        showToast(`XP insuficiente! Você tem ${state.xp} XP e precisa de ${acc.cost} XP.`);
+      if (state.pet.ownedAccessories.includes(accId)) {
+        toggleEquipAccessory(accId);
         return;
       }
-      state.xp -= acc.cost;
-      state.pet.ownedAccessories.push(acc.id);
-      state.pet.equippedAccessory = acc.id;
+      if (state.totalXp < acc.cost) {
+        showToast(`XP insuficiente! Você tem ${state.totalXp} XP e precisa de ${acc.cost} XP.`);
+        return;
+      }
+      state.totalXp -= acc.cost;
+      state.pet.ownedAccessories.push(accId);
+      state.pet.equippedAccessory = accId;
       saveState();
       showToast(`Acessório "${acc.name}" comprado e equipado!`);
       openPetModal();
@@ -4976,57 +5446,32 @@
     }
 
     // =========================================================================
-    // 9. KOALA PIMPOLHO SVG, MODAL, TOAST & UTILITIES
+    // 9. MODAL, TOAST & UTILITIES
     // =========================================================================
-    function buildKoalaSvg(w = 96, h = 96) {
-      return `
-        <svg width="${w}" height="${h}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Koala Pimpolho">
-          <circle cx="24" cy="42" r="18" fill="#64748b" stroke="#0f172a" stroke-width="3"/>
-          <circle cx="24" cy="42" r="10" fill="#cbd5e1"/>
-          <circle cx="96" cy="42" r="18" fill="#64748b" stroke="#0f172a" stroke-width="3"/>
-          <circle cx="96" cy="42" r="10" fill="#cbd5e1"/>
-          <ellipse cx="60" cy="62" rx="34" ry="30" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/>
-          <circle cx="47" cy="58" r="4.5" fill="#0f172a"/>
-          <circle cx="73" cy="58" r="4.5" fill="#0f172a"/>
-          <circle cx="45.5" cy="56.5" r="1.5" fill="#ffffff"/>
-          <circle cx="71.5" cy="56.5" r="1.5" fill="#ffffff"/>
-          <ellipse cx="60" cy="67" rx="7" ry="9" fill="#334155" stroke="#0f172a" stroke-width="2"/>
-          <path d="M 52 76 Q 60 83 68 76" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M 34 92 Q 60 84 86 92 L 90 112 L 30 112 Z" fill="#1e293b" stroke="#d4af37" stroke-width="2.5"/>
-          <polygon points="60,92 54,102 60,111 66,102" fill="#f5d061"/>
-        </svg>
-      `;
-    }
-
-    function openCenterModal(title, htmlContent) {
-      try {
-        setText('center-modal-title', title);
-        const body = document.getElementById('center-modal-body');
-        if (body) body.innerHTML = htmlContent;
-        const modal = document.getElementById('center-modal');
-        if (modal) modal.classList.remove('hidden');
-      } catch (err) {}
+    function openCenterModal(title, bodyHtml) {
+      const modal = document.getElementById('center-modal');
+      const titleEl = document.getElementById('center-modal-title');
+      const bodyEl = document.getElementById('center-modal-body');
+      if (titleEl) titleEl.textContent = title;
+      if (bodyEl) bodyEl.innerHTML = bodyHtml;
+      if (modal) modal.classList.remove('hidden');
     }
 
     function closeCenterModal() {
-      try {
-        const modal = document.getElementById('center-modal');
-        if (modal) modal.classList.add('hidden');
-      } catch (err) {}
+      const modal = document.getElementById('center-modal');
+      if (modal) modal.classList.add('hidden');
     }
 
     let toastTimeout = null;
-    function showToast(msg, duration = 3200) {
-      try {
-        const el = document.getElementById('toast-banner');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          el.classList.add('hidden');
-        }, duration);
-      } catch (err) {}
+    function showToast(message, durationMs = 2800) {
+      const banner = document.getElementById('toast-banner');
+      if (!banner) return;
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, durationMs);
     }
 
     function normalizeText(str) {
@@ -5037,50 +5482,57 @@
         .trim();
     }
 
-    function setText(id, val) {
-      try {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-      } catch (err) {}
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
     }
 
-    function formatSecondsMMSS(sec) {
-      const s = Math.max(0, Math.floor(Number(sec) || 0));
-      const m = String(Math.floor(s / 60)).padStart(2, '0');
-      const r = String(s % 60).padStart(2, '0');
-      return `${m}:${r}`;
+    function formatSecondsMMSS(totalSec) {
+      const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
     }
 
     // =========================================================================
     // 10. INITIALIZATION
     // =========================================================================
-    (function initApp() {
+    document.addEventListener('DOMContentLoaded', () => {
       try {
         checkDailyResetIfNeeded();
-        installTripleBackExitGuard();
         applyWallpaperStyles();
         renderTabsBar();
-        renderCurrentTab();
         refreshHUD();
         refreshStudyClaimBar();
         updateDailyCountdown();
+        installTripleBackExitGuard();
 
-        const audio = document.getElementById('audio-engine');
-        if (audio) {
-          audio.addEventListener('ended', () => nextAudioTrack());
-          audio.addEventListener('play', () => refreshAudioBars());
-          audio.addEventListener('pause', () => refreshAudioBars());
+        setInterval(updateDailyCountdown, 1000);
+        window.addEventListener('resize', applyWallpaperStyles);
+
+        const audioEl = document.getElementById('audio-engine');
+        if (audioEl) {
+          audioEl.addEventListener('ended', () => nextAudioTrack());
+          audioEl.addEventListener('play', () => updateAudioMiniBar());
+          audioEl.addEventListener('pause', () => updateAudioMiniBar());
         }
 
-        window.addEventListener('resize', () => applyWallpaperStyles());
-        setInterval(updateDailyCountdown, 1000);
-        setInterval(refreshAudioBars, 1500);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (document.body.classList.contains('inspect-wallpaper')) {
+              toggleWallpaperInspection(false);
+            } else {
+              closeCenterModal();
+            }
+          }
+        });
 
         startStartupFlow();
       } catch (err) {
-        surfaceRuntimeError('inicialização');
+        surfaceRuntimeError('inicialização geral');
+        renderCurrentTab();
       }
-    })();
+    });
   </script>
 </body>
 </html>
