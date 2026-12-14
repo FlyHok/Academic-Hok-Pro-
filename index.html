@@ -155,9 +155,17 @@
       100% { transform: translateY(38px); opacity: 0; }
     }
 
+    @keyframes vignetteCycle5s {
+      0% { opacity: 0; transform: scale(0.95); }
+      20% { opacity: 1; transform: scale(1); }
+      75% { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1.04); }
+    }
+
     .koala-float { animation: floatBob 3s ease-in-out infinite; }
     .soap-anim { animation: bubbleFloat 1.5s ease-out infinite; }
     .water-anim { animation: waterFall 0.85s linear infinite; }
+    .vignette-5s { animation: vignetteCycle5s 5s ease-in-out forwards; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -172,6 +180,106 @@
   <!-- Background Wallpaper & Scrim -->
   <div id="wallpaper-layer"></div>
   <div id="wallpaper-scrim"></div>
+
+  <!-- 1. Vinheta Inicial de 5 Segundos (Surgindo -> Desaparecendo) -->
+  <div id="startup-vignette-overlay" class="hidden fixed inset-0 z-[70] bg-obsidian flex items-center justify-center p-6 select-none">
+    <div id="startup-vignette-box" class="vignette-5s text-center max-w-md space-y-4">
+      <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-gold-400 via-amber-500 to-cyan-500 p-[2px] shadow-2xl">
+        <div class="w-full h-full rounded-2xl bg-slate-950 flex items-center justify-center font-display font-black text-3xl gold-title">
+          HK
+        </div>
+      </div>
+      <div class="space-y-1">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-cyan-300 font-bold">Inicialização do Sistema</p>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl gold-title">HoK ACADEMY PRO</h2>
+        <p class="text-xs text-slate-400">2026 Meta Edition • Servidor Brasileiro</p>
+      </div>
+      <div class="w-48 h-1.5 bg-slate-800 rounded-full mx-auto overflow-hidden">
+        <div id="vignette-progress-bar" class="h-full w-full bg-gradient-to-r from-cyan-400 to-gold-400 transition-transform duration-100 origin-left"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Cadastro Inicial Obrigatório (Após Vinheta de 5s) -->
+  <div id="onboarding-overlay" class="hidden fixed inset-0 z-[65] bg-obsidian/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="hok-panel border border-gold-400/50 rounded-3xl p-5 sm:p-7 max-w-md w-full space-y-5 shadow-2xl my-auto">
+      <div class="text-center space-y-1">
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[11px] font-bold text-cyan-300">
+          Cadastro Inicial
+        </span>
+        <h2 class="font-display font-bold text-xl sm:text-2xl gold-title">Perfil do Jogador</h2>
+        <p class="text-xs text-slate-300">
+          Preencha seus dados para liberar o menu principal e o guia do Koala Pimpolho.
+        </p>
+      </div>
+
+      <form onsubmit="submitInitialOnboarding(event)" class="space-y-3.5 text-xs sm:text-sm">
+        <div>
+          <label for="onboard-username" class="block text-xs font-bold text-gold-300 mb-1">Nome de Usuário</label>
+          <input
+            id="onboard-username"
+            type="text"
+            required
+            placeholder="Ex.: JogadorProBR"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-gold-400 text-white focus:outline-none"
+          />
+          <p class="text-[11px] text-slate-400 mt-1">Depois de salvo, poderá ser alterado nas configurações a cada 3 dias.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="onboard-age" class="block text-xs font-bold text-gold-300 mb-1">Idade</label>
+            <input
+              id="onboard-age"
+              type="number"
+              min="8"
+              max="110"
+              required
+              placeholder="Ex.: 18"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-gold-400 text-white focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="onboard-gender" class="block text-xs font-bold text-gold-300 mb-1">Gênero</label>
+            <select
+              id="onboard-gender"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-gold-400 text-white focus:outline-none"
+            >
+              <option value="Masculino">Masculino</option>
+              <option value="Feminino">Feminino</option>
+              <option value="Não informado">Não informado</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="onboard-country" class="block text-xs font-bold text-gold-300 mb-1">País / Bandeira</label>
+          <select
+            id="onboard-country"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-gold-400 text-white focus:outline-none"
+          >
+            <option value="BR">🇧🇷 Brasil</option>
+            <option value="PT">🇵🇹 Portugal</option>
+            <option value="AR">🇦🇷 Argentina</option>
+            <option value="CL">🇨🇱 Chile</option>
+            <option value="CO">🇨🇴 Colômbia</option>
+            <option value="MX">🇲🇽 México</option>
+            <option value="US">🇺🇸 Estados Unidos</option>
+            <option value="CN">🇨🇳 China</option>
+          </select>
+          <p class="text-[11px] text-slate-400 mt-1">Depois de salvo, a bandeira poderá ser alterada a cada 5 dias.</p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-300 hover:to-amber-400 text-obsidian font-extrabold text-sm shadow-xl transition active:scale-95"
+        >
+          Entrar no Menu Principal
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- Non-blocking Runtime Recovery Banner -->
   <div id="runtime-error-banner" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-2xl hok-panel border border-rose-500/60 rounded-2xl px-4 py-2.5 text-xs text-rose-100 shadow-2xl flex items-center justify-between gap-3">
@@ -201,7 +309,7 @@
     <!-- Sticky Top Header -->
     <header class="sticky top-0 z-40 hok-panel border-b border-gold-500/30 px-3 sm:px-6 py-2.5">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
-        <!-- Left: Persistent Back Button + Brand -->
+        <!-- Left: Persistent Back Button + Brand + Player Pill -->
         <div class="flex items-center gap-2 sm:gap-3">
           <button
             id="top-back-btn"
@@ -222,8 +330,9 @@
               <h1 class="font-display font-bold text-sm sm:text-base tracking-wide gold-title leading-tight">
                 HoK ACADEMY PRO
               </h1>
-              <p class="text-[10px] sm:text-xs text-cyan-300 font-medium">
-                2026 Meta Edition • BR &amp; KPL
+              <p class="text-[10px] sm:text-xs text-cyan-300 font-medium flex items-center gap-1.5">
+                <span>2026 Meta Edition</span>
+                <span id="hud-player-badge" class="text-gold-300 font-bold"></span>
               </p>
             </div>
           </div>
@@ -254,8 +363,18 @@
           </div>
         </div>
 
-        <!-- Right: Audio Quick Button, Locked/Unlocked Pet Button, Salvos -->
+        <!-- Right: Profile Settings (3d Username / 5d Flag), Audio Quick Button, Locked/Unlocked Pet Button, Salvos -->
         <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onclick="openProfileSettingsModal()"
+            class="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-800/90 hover:bg-gold-500/20 border border-slate-600 hover:border-gold-400 text-slate-100 hover:text-gold-300 text-xs font-bold flex items-center gap-1.5 transition"
+            title="Configurações de Perfil (Nome: 3 dias / Bandeira: 5 dias)"
+          >
+            <i class="fa-solid fa-user-gear text-gold-300"></i>
+            <span class="hidden md:inline">Perfil</span>
+          </button>
+
           <button
             type="button"
             onclick="selectTab('musica')"
@@ -371,93 +490,34 @@
     </div>
   </div>
 
-  <!-- Coala Gamer Guide Modal -->
-  <div id="koala-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="hok-panel border-2 border-cyan-400/70 rounded-3xl p-5 sm:p-6 max-w-lg w-full shadow-2xl space-y-4">
-      <div class="flex items-center justify-between bg-cyan-950/60 border border-cyan-400/40 rounded-2xl px-3.5 py-2 text-xs text-cyan-200">
-        <span class="font-semibold flex items-center gap-2">
-          <i class="fa-solid fa-hand-point-up text-gold-400 text-base animate-bounce"></i>
-          <span>Apontando para <strong>3. Rotas</strong>: rotação, farm, callouts e foco em TF!</span>
-        </span>
-        <button type="button" onclick="jumpToRotasFromKoala()" class="px-2.5 py-1 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-300/40 text-cyan-100 font-bold whitespace-nowrap">
-          Ir p/ Rotas
-        </button>
-      </div>
-
-      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
-        <div class="w-28 h-28 shrink-0 koala-float">
-          <svg viewBox="0 0 150 150" class="w-full h-full drop-shadow-xl">
-            <circle cx="34" cy="52" r="23" fill="#64748b" stroke="#1e293b" stroke-width="3" />
-            <circle cx="34" cy="52" r="13" fill="#cbd5e1" />
-            <circle cx="116" cy="52" r="23" fill="#64748b" stroke="#1e293b" stroke-width="3" />
-            <circle cx="116" cy="52" r="13" fill="#cbd5e1" />
-            <ellipse cx="75" cy="70" rx="42" ry="36" fill="#94a3b8" stroke="#1e293b" stroke-width="3" />
-            <path d="M 30 62 C 30 20, 120 20, 120 62" fill="none" stroke="#22d3ee" stroke-width="7" stroke-linecap="round" />
-            <rect x="21" y="50" width="13" height="25" rx="5" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5" />
-            <rect x="116" y="50" width="13" height="25" rx="5" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5" />
-            <path d="M 28 73 Q 40 89 57 86" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="59" cy="86" r="3.5" fill="#f5d061" />
-            <circle cx="58" cy="64" r="6" fill="#0f172a" />
-            <circle cx="60" cy="62" r="2" fill="#ffffff" />
-            <circle cx="92" cy="64" r="6" fill="#0f172a" />
-            <circle cx="94" cy="62" r="2" fill="#ffffff" />
-            <ellipse cx="75" cy="75" rx="8.5" ry="11" fill="#1e293b" />
-            <path d="M 67 89 Q 75 96 83 89" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
-            <path d="M 48 104 Q 75 98 102 104 L 110 140 L 40 140 Z" fill="#64748b" stroke="#1e293b" stroke-width="2.5" />
-            <rect x="57" y="109" width="36" height="24" rx="6" fill="#0f172a" />
-            <text x="75" y="125" text-anchor="middle" fill="#f5d061" font-size="11" font-weight="bold" font-family="Inter, sans-serif">PRO</text>
-          </svg>
-        </div>
-
-        <div class="flex-1 text-center sm:text-left">
-          <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-1">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
-              Coala Gamer • Guia <span id="koala-step-counter">1</span>/6
-            </span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="speakKoalaCurrent()" class="px-2.5 py-1 rounded-lg bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/50 text-gold-200 text-xs font-bold flex items-center gap-1">
-                <i class="fa-solid fa-volume-high"></i> Ouvir
-              </button>
-              <button type="button" onclick="toggleKoalaVoiceMode()" id="koala-voice-toggle" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold">
-                Voz: Ligada
-              </button>
-            </div>
-          </div>
-          <h4 id="koala-step-heading" class="font-display font-bold text-base sm:text-lg text-gold-300 mb-1"></h4>
-          <p id="koala-step-body" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
-        </div>
-      </div>
-
-      <div class="pt-3 border-t border-slate-700/80 flex items-center justify-between gap-2">
-        <button type="button" onclick="skipKoalaTutorial()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">
-          Pular Tutorial
-        </button>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="prevKoalaGuideStep()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">
-            Anterior
-          </button>
-          <button type="button" onclick="nextKoalaGuideStep()" id="koala-next-step-btn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-extrabold shadow-lg transition">
-            Próximo
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Banner -->
-  <div id="toast-banner" class="hidden fixed top-20 right-4 z-50 hok-panel border border-cyan-400 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold text-white shadow-2xl max-w-sm"></div>
+  <div id="toast-banner" class="hidden fixed top-20 right-4 z-[80] hok-panel border border-cyan-400 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold text-white shadow-2xl max-w-sm"></div>
 
   <!-- Audio Engine -->
   <audio id="audio-engine" preload="metadata"></audio>
 
   <script>
     // =========================================================================
-    // 1. GLOBAL ERROR RESILIENCE & SAFE STORAGE
+    // 1. GLOBAL ERROR RESILIENCE, SAFE STORAGE & 3x BACK EXIT GUARD
     // =========================================================================
     const STORAGE_KEY = 'hok_academy_pro_2026_resilient_v1';
     const ADMIN_HERO_PHOTOS_KEY = 'hok_admin_hero_photos_v1';
     const ADMIN_ITEM_PHOTOS_KEY = 'hok_admin_item_photos_v1';
     const PHOTO_ADMIN_PASS = 'gemini@2026';
+
+    const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+    const FIVE_DAYS_MS = 5 * 24 * 60 * 60 * 1000;
+
+    const COUNTRY_CATALOG = {
+      BR: { flag: '🇧🇷', name: 'Brasil' },
+      PT: { flag: '🇵🇹', name: 'Portugal' },
+      AR: { flag: '🇦🇷', name: 'Argentina' },
+      CL: { flag: '🇨🇱', name: 'Chile' },
+      CO: { flag: '🇨🇴', name: 'Colômbia' },
+      MX: { flag: '🇲🇽', name: 'México' },
+      US: { flag: '🇺🇸', name: 'Estados Unidos' },
+      CN: { flag: '🇨🇳', name: 'China' }
+    };
 
     function surfaceRuntimeError(msg) {
       try {
@@ -486,6 +546,16 @@
     });
 
     const DEFAULT_STATE = {
+      vignetteSeen: false,
+      profile: {
+        completed: false,
+        username: '',
+        age: '',
+        gender: 'Masculino',
+        country: 'BR',
+        lastUsernameChangeAt: 0,
+        lastCountryChangeAt: 0
+      },
       activeTab: 'inicio',
       history: ['inicio'],
       xp: 0,
@@ -512,7 +582,7 @@
         ownedAccessories: [],
         equippedAccessory: null
       },
-      koalaDismissed: false
+      koalaVoiceEnabled: true
     };
 
     function structuredCloneSafe(obj) {
@@ -531,6 +601,7 @@
         return {
           ...structuredCloneSafe(DEFAULT_STATE),
           ...parsed,
+          profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
           wallpaper: { ...DEFAULT_STATE.wallpaper, ...(parsed.wallpaper || {}) },
           pet: { ...DEFAULT_STATE.pet, ...(parsed.pet || {}) },
           readByTab: parsed.readByTab || {},
@@ -588,11 +659,51 @@
     let audioVolume = 0.75;
     let bgSessionRemainingSec = 600;
     let bgSessionInterval = null;
-    let koalaStepIndex = 0;
-    let koalaVoiceEnabled = true;
     let catalogCategoryFilter = 'Todos';
     let catalogSearchQuery = '';
     let petBathAnimActive = false;
+
+    // 3x Back exit guard tracking
+    let backPressTimestamps = [];
+    let allowBrowserExitOnce = false;
+
+    function registerBackAttemptForExitGuard() {
+      const now = Date.now();
+      backPressTimestamps = backPressTimestamps.filter(ts => now - ts <= 5000);
+      backPressTimestamps.push(now);
+      const count = backPressTimestamps.length;
+
+      if (count >= 3) {
+        allowBrowserExitOnce = true;
+        backPressTimestamps = [];
+        showToast('3 ações de voltar confirmadas: saída liberada se desejar fechar.');
+        return true;
+      }
+
+      const remaining = 3 - count;
+      showToast(`Proteção contra saída acidental: arraste/aperte voltar mais ${remaining}x para sair totalmente do site.`, 3600);
+      return false;
+    }
+
+    function installTripleBackExitGuard() {
+      try {
+        if (window.history && typeof window.history.pushState === 'function') {
+          window.history.pushState({ hokExitGuard: true }, '', window.location.href);
+        }
+        window.addEventListener('popstate', () => {
+          try {
+            if (allowBrowserExitOnce) {
+              allowBrowserExitOnce = false;
+              return;
+            }
+            if (window.history && typeof window.history.pushState === 'function') {
+              window.history.pushState({ hokExitGuard: true }, '', window.location.href);
+            }
+            registerBackAttemptForExitGuard();
+          } catch (err) {}
+        });
+      } catch (err) {}
+    }
 
     function saveState() {
       try {
@@ -620,7 +731,260 @@
     }
 
     // =========================================================================
-    // 2. PASSWORD-PROTECTED HERO & ITEM PHOTO SYSTEM (PASSWORD: gemini@2026)
+    // 2. VINHETA 5s + CADASTRO INICIAL + COOLDOWN (3 DIAS NOME / 5 DIAS BANDEIRA)
+    // =========================================================================
+    function startStartupFlow() {
+      try {
+        const vignetteEl = document.getElementById('startup-vignette-overlay');
+        const vignetteBox = document.getElementById('startup-vignette-box');
+        const progressBar = document.getElementById('vignette-progress-bar');
+
+        if (!vignetteEl) {
+          showOnboardingOrMainApp();
+          return;
+        }
+
+        vignetteEl.classList.remove('hidden');
+        if (vignetteBox) {
+          vignetteBox.classList.remove('vignette-5s');
+          void vignetteBox.offsetWidth;
+          vignetteBox.classList.add('vignette-5s');
+        }
+
+        const totalMs = 5000;
+        const startedAt = Date.now();
+        const timer = setInterval(() => {
+          const elapsed = Date.now() - startedAt;
+          const pct = Math.max(0, Math.min(100, (1 - elapsed / totalMs) * 100));
+          if (progressBar) {
+            progressBar.style.transform = `scaleX(${(pct / 100).toFixed(3)})`;
+          }
+          if (elapsed >= totalMs) {
+            clearInterval(timer);
+            vignetteEl.classList.add('hidden');
+            state.vignetteSeen = true;
+            saveState();
+            showOnboardingOrMainApp();
+          }
+        }, 50);
+      } catch (err) {
+        showOnboardingOrMainApp();
+      }
+    }
+
+    function showOnboardingOrMainApp() {
+      try {
+        const onboardEl = document.getElementById('onboarding-overlay');
+        if (!state.profile || !state.profile.completed) {
+          if (onboardEl) onboardEl.classList.remove('hidden');
+        } else {
+          if (onboardEl) onboardEl.classList.add('hidden');
+          renderCurrentTab();
+          if (state.activeTab === 'inicio' && state.koalaVoiceEnabled) {
+            setTimeout(() => speakKoalaWelcome(), 300);
+          }
+        }
+      } catch (err) {}
+    }
+
+    function submitInitialOnboarding(event) {
+      if (event) event.preventDefault();
+      try {
+        const nameEl = document.getElementById('onboard-username');
+        const ageEl = document.getElementById('onboard-age');
+        const genderEl = document.getElementById('onboard-gender');
+        const countryEl = document.getElementById('onboard-country');
+
+        const username = (nameEl ? nameEl.value : '').trim();
+        const age = Number(ageEl ? ageEl.value : 0);
+        const gender = genderEl ? genderEl.value : 'Não informado';
+        const country = countryEl ? countryEl.value : 'BR';
+
+        if (!username) {
+          showToast('Digite um nome de usuário válido.');
+          return;
+        }
+        if (!age || age < 8 || age > 110) {
+          showToast('Informe uma idade válida.');
+          return;
+        }
+
+        const now = Date.now();
+        state.profile = {
+          completed: true,
+          username,
+          age,
+          gender,
+          country,
+          lastUsernameChangeAt: now,
+          lastCountryChangeAt: now
+        };
+        saveState();
+
+        const onboardEl = document.getElementById('onboarding-overlay');
+        if (onboardEl) onboardEl.classList.add('hidden');
+
+        selectTab('inicio');
+        showToast(`Bem-vindo, ${username}!`);
+        if (state.koalaVoiceEnabled) {
+          setTimeout(() => speakKoalaWelcome(), 350);
+        }
+      } catch (err) {
+        surfaceRuntimeError('cadastro inicial');
+      }
+    }
+
+    function formatRemainingCooldown(lastChangedAt, cooldownMs) {
+      const elapsed = Date.now() - Number(lastChangedAt || 0);
+      const remaining = Math.max(0, cooldownMs - elapsed);
+      const totalHours = Math.ceil(remaining / (1000 * 60 * 60));
+      const days = Math.floor(totalHours / 24);
+      const hours = totalHours % 24;
+      if (days > 0) return `${days}d ${hours}h restantes`;
+      return `${Math.max(1, hours)}h restantes`;
+    }
+
+    function openProfileSettingsModal() {
+      const p = state.profile || DEFAULT_STATE.profile;
+      const canChangeName = (Date.now() - Number(p.lastUsernameChangeAt || 0)) >= THREE_DAYS_MS;
+      const canChangeCountry = (Date.now() - Number(p.lastCountryChangeAt || 0)) >= FIVE_DAYS_MS;
+      const cInfo = COUNTRY_CATALOG[p.country] || COUNTRY_CATALOG.BR;
+
+      openCenterModal('Configurações do Perfil', `
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-slate-950/90 border border-gold-500/30 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs text-slate-400">Jogador Atual</p>
+              <p class="font-bold text-base text-white">${cInfo.flag} ${p.username || 'Sem nome'} <span class="text-xs text-cyan-300 font-normal">(${p.gender || '—'} • ${p.age || '—'} anos)</span></p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-400/40 text-[11px] font-bold text-gold-300">
+              ${cInfo.flag} ${cInfo.name}
+            </span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="settings-username-input" class="text-xs font-extrabold uppercase text-gold-300">
+                Nome de Usuário (Bloqueio: 3 dias)
+              </label>
+              <span class="text-[11px] font-mono ${canChangeName ? 'text-emerald-300' : 'text-amber-300'}">
+                ${canChangeName ? 'Disponível agora' : formatRemainingCooldown(p.lastUsernameChangeAt, THREE_DAYS_MS)}
+              </span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="settings-username-input"
+                type="text"
+                value="${p.username || ''}"
+                ${canChangeName ? '' : 'disabled'}
+                class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white disabled:opacity-50 focus:border-gold-400 focus:outline-none"
+              />
+              <button
+                type="button"
+                onclick="saveProfileUsernameWithCooldown()"
+                ${canChangeName ? '' : 'disabled'}
+                class="px-4 py-2 rounded-xl bg-gold-500 text-obsidian font-extrabold text-xs sm:text-sm disabled:opacity-40"
+              >
+                Salvar Nome
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="settings-country-select" class="text-xs font-extrabold uppercase text-cyan-300">
+                Bandeira / País (Bloqueio: 5 dias)
+              </label>
+              <span class="text-[11px] font-mono ${canChangeCountry ? 'text-emerald-300' : 'text-amber-300'}">
+                ${canChangeCountry ? 'Disponível agora' : formatRemainingCooldown(p.lastCountryChangeAt, FIVE_DAYS_MS)}
+              </span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select
+                id="settings-country-select"
+                ${canChangeCountry ? '' : 'disabled'}
+                class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white disabled:opacity-50 focus:border-cyan-400 focus:outline-none"
+              >
+                ${Object.entries(COUNTRY_CATALOG).map(([code, info]) => `
+                  <option value="${code}" ${p.country === code ? 'selected' : ''}>${info.flag} ${info.name}</option>
+                `).join('')}
+              </select>
+              <button
+                type="button"
+                onclick="saveProfileCountryWithCooldown()"
+                ${canChangeCountry ? '' : 'disabled'}
+                class="px-4 py-2 rounded-xl bg-cyan-500 text-obsidian font-extrabold text-xs sm:text-sm disabled:opacity-40"
+              >
+                Salvar Bandeira
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <label for="settings-gender-select" class="text-slate-400 mr-2">Gênero:</label>
+              <select id="settings-gender-select" onchange="updateProfileGender(this.value)" class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                <option value="Masculino" ${p.gender === 'Masculino' ? 'selected' : ''}>Masculino</option>
+                <option value="Feminino" ${p.gender === 'Feminino' ? 'selected' : ''}>Feminino</option>
+                <option value="Não informado" ${p.gender === 'Não informado' ? 'selected' : ''}>Não informado</option>
+              </select>
+            </div>
+            <span class="text-[11px] text-slate-400">Idade cadastrada: ${p.age || '—'} anos</span>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveProfileUsernameWithCooldown() {
+      const p = state.profile;
+      if ((Date.now() - Number(p.lastUsernameChangeAt || 0)) < THREE_DAYS_MS) {
+        showToast(`Nome de usuário bloqueado por 3 dias (${formatRemainingCooldown(p.lastUsernameChangeAt, THREE_DAYS_MS)}).`, 4200);
+        return;
+      }
+      const inp = document.getElementById('settings-username-input');
+      const nextName = (inp ? inp.value : '').trim();
+      if (!nextName) {
+        showToast('Digite um nome de usuário válido.');
+        return;
+      }
+      if (nextName === p.username) {
+        showToast('O nome informado já é o atual.');
+        return;
+      }
+      p.username = nextName;
+      p.lastUsernameChangeAt = Date.now();
+      saveState();
+      showToast('Nome de usuário atualizado! Próxima troca em 3 dias.');
+      openProfileSettingsModal();
+    }
+
+    function saveProfileCountryWithCooldown() {
+      const p = state.profile;
+      if ((Date.now() - Number(p.lastCountryChangeAt || 0)) < FIVE_DAYS_MS) {
+        showToast(`Bandeira bloqueada por 5 dias (${formatRemainingCooldown(p.lastCountryChangeAt, FIVE_DAYS_MS)}).`, 4200);
+        return;
+      }
+      const sel = document.getElementById('settings-country-select');
+      const nextCountry = sel ? sel.value : p.country;
+      if (nextCountry === p.country) {
+        showToast('A bandeira selecionada já é a atual.');
+        return;
+      }
+      p.country = nextCountry;
+      p.lastCountryChangeAt = Date.now();
+      saveState();
+      showToast('Bandeira atualizada! Próxima troca em 5 dias.');
+      openProfileSettingsModal();
+    }
+
+    function updateProfileGender(nextGender) {
+      state.profile.gender = nextGender || 'Não informado';
+      saveState();
+      showToast('Gênero atualizado.');
+    }
+
+    // =========================================================================
+    // 3. PASSWORD-PROTECTED HERO & ITEM PHOTO SYSTEM (PASSWORD: gemini@2026)
     // =========================================================================
     function checkPhotoAdminPassword(passwordInput) {
       try {
@@ -749,7 +1113,7 @@
     }
 
     // =========================================================================
-    // 3. DATA SETS (HEROES, TIER LIST, LANES, ITEMS, BUILDS, QUIZ, CATALOG)
+    // 4. DATA SETS (HEROES WITH ENTITY TYPE, TIER LIST, LANES, ITEMS, BUILDS, QUIZ, CATALOG)
     // =========================================================================
     const TABS_LIST = [
       { id: 'inicio', label: '10. Início', icon: 'fa-compass' },
@@ -764,10 +1128,10 @@
       { id: 'papel_parede', label: '9. Papel de Parede', icon: 'fa-image' }
     ];
 
+    // entityType: 'humano' | 'animal' | 'robo'
     const HEROES_DATA = [
-      // Rota Superior (Clash Lane)
       {
-        id: 'biron', name: 'Biron', cnName: '狂铁 (Kuang Tie)', route: 'Rota Superior',
+        id: 'biron', name: 'Biron', cnName: '狂铁 (Kuang Tie)', route: 'Rota Superior', entityType: 'humano',
         role: 'Guerreiro / Tanque de Linha de Frente',
         style: 'Lutador de alto impacto em lutas fechadas, com escudos, cura e pressão constante de rota.',
         lore: 'Engenheiro-combatente de energia intensa que avança contra linhas de frente inimigas sem recuar facilmente.',
@@ -781,7 +1145,7 @@
         whenPick: 'Excelente quando o time precisa de iniciador/lutador resistente para lutas de objetivo e dragões.'
       },
       {
-        id: 'dharma', name: 'Dharma', cnName: '达摩 (Damo)', route: 'Rota Superior',
+        id: 'dharma', name: 'Dharma', cnName: '达摩 (Damo)', route: 'Rota Superior', entityType: 'humano',
         role: 'Guerreiro / Iniciação Contra Parede',
         style: 'Lutador explosivo em corredores e selva, capaz de lançar ao ar e atordoar alvos contra paredes.',
         lore: 'Monge marcial disciplinado que transforma paredes e obstáculos do terreno em punições decisivas.',
@@ -795,7 +1159,7 @@
         whenPick: 'Muito forte em lutas na selva, rio e áreas cheias de paredes para encaixar atordoamentos múltiplos.'
       },
       {
-        id: 'mayene', name: 'Mayene', cnName: '姬小满 (Ji Xiaoman)', route: 'Rota Superior',
+        id: 'mayene', name: 'Mayene', cnName: '姬小满 (Ji Xiaoman)', route: 'Rota Superior', entityType: 'humano',
         role: 'Guerreira / Combos & Versatilidade',
         style: 'Lutadora ágil que combina habilidades para puxar, atordoar, curar-se ou executar alvos.',
         lore: 'Praticante criativa de artes marciais que adapta sequências de golpes a cada situação.',
@@ -809,7 +1173,7 @@
         whenPick: 'Ótima em duelos e lutas médias onde controle de grupo e mobilidade fazem a diferença.'
       },
       {
-        id: 'guan_yu', name: 'Guan Yu', cnName: '关羽 (Guan Yu)', route: 'Rota Superior',
+        id: 'guan_yu', name: 'Guan Yu', cnName: '关羽 (Guan Yu)', route: 'Rota Superior', entityType: 'animal',
         role: 'Guerreiro / Engajamento em Velocidade',
         style: 'Guerreiro montado que acumula carga ao correr para empurrar, atordoar e quebrar formações.',
         lore: 'General lendário de postura imponente que domina o mapa com velocidade e impacto.',
@@ -823,7 +1187,7 @@
         whenPick: 'Forte quando você mantém movimento constante, controla visão e flanca lutas.'
       },
       {
-        id: 'fuzi', name: 'Fuzi', cnName: '老夫子 (Lao Fuzi)', route: 'Rota Superior',
+        id: 'fuzi', name: 'Fuzi', cnName: '老夫子 (Lao Fuzi)', route: 'Rota Superior', entityType: 'humano',
         role: 'Guerreiro / Split-Push & Duelo 1v1',
         style: 'Duelista persistente com redução de dano e prisão em área que isola alvos prioritários.',
         lore: 'Mestre excêntrico de combate que testa adversários em duelos implacáveis e pressão lateral.',
@@ -837,7 +1201,7 @@
         whenPick: 'Excelente para pressionar rotas laterais e prender um carry ou lutador sem mobilidade.'
       },
       {
-        id: 'umbrosa', name: 'Umbrosa', cnName: '芈月 (Mi Yue)', route: 'Rota Superior',
+        id: 'umbrosa', name: 'Umbrosa', cnName: '芈月 (Mi Yue)', route: 'Rota Superior', entityType: 'animal',
         role: 'Maga / Guerreira de Pressão Lateral',
         style: 'Controladora de sombras com invulnerabilidade temporária, drenagem de vida e forte pressão 1v1.',
         lore: 'Figura enigmática ligada às sombras que drena energia vital e domina duelos prolongados.',
@@ -850,10 +1214,8 @@
         priority: 'Maximize a Habilidade 1 ou 2 conforme a troca e use a Ultimate para desviar de bursts.',
         whenPick: 'Forte contra lutadores sem cura/escudo excessivo e para manter pressão constante nas rotas.'
       },
-
-      // Selva (Jungle - Augran accurately placed here)
       {
-        id: 'augran', name: 'Augran', cnName: '大司命 (Da Siming)', route: 'Selva',
+        id: 'augran', name: 'Augran', cnName: '大司命 (Da Siming)', route: 'Selva', entityType: 'humano',
         role: 'Guerreiro / Assassino da Selva',
         style: 'Caçador de ritmo acelerado com criação de pontes sobre paredes, dano verdadeiro e sustentação em lutas.',
         lore: 'Guardião de almas que atravessa barreiras e colhe energia em combates intensos.',
@@ -867,7 +1229,7 @@
         whenPick: 'Escolha de alto impacto na Selva para controlar objetivos, atravessar paredes e pressionar lutas.'
       },
       {
-        id: 'pei', name: 'Pei', cnName: '裴擒虎 (Pei Qinhu)', route: 'Selva',
+        id: 'pei', name: 'Pei', cnName: '裴擒虎 (Pei Qinhu)', route: 'Selva', entityType: 'animal',
         role: 'Assassino / Lutador de Early Game',
         style: 'Caçador agressivo de início de jogo que alterna entre forma humana à distância e forma de tigre corpo a corpo.',
         lore: 'Guerreiro ágil de instinto predador que dita o ritmo das invasões e objetivos iniciais.',
@@ -881,7 +1243,7 @@
         whenPick: 'Ideal quando você quer agressividade cedo, controle de selva inimiga e tomadas rápidas de dragão/torres.'
       },
       {
-        id: 'lam', name: 'Lam', cnName: '澜 (Lan)', route: 'Selva',
+        id: 'lam', name: 'Lam', cnName: '澜 (Lan)', route: 'Selva', entityType: 'animal',
         role: 'Assassino / Caçador de Alvos Marcados',
         style: 'Predador de alta mobilidade que pune alvos com pouca vida e reposiciona inimigos em lutas.',
         lore: 'Caçador silencioso que persegue alvos feridos com precisão letal.',
@@ -894,10 +1256,8 @@
         priority: 'Maximize a Habilidade 2 para dano e limpeza, seguida da Habilidade 1.',
         whenPick: 'Forte para punir erros de posicionamento, limpar lutas e controlar objetivos.'
       },
-
-      // Meio (Mid Lane)
       {
-        id: 'angela', name: 'Angela', cnName: '安琪拉 (Anqila)', route: 'Meio',
+        id: 'angela', name: 'Angela', cnName: '安琪拉 (Anqila)', route: 'Meio', entityType: 'humano',
         role: 'Maga / Burst & Controle de Corredor',
         style: 'Maga de explosão mágica com atordoamento em área e raio contínuo de altíssimo dano.',
         lore: 'Maga de energia arcana intensa que transforma arbustos e corredores estreitos em armadilhas.',
@@ -911,7 +1271,7 @@
         whenPick: 'Excelente em composições de emboscada, controle de arbustos e defesa/ataque de objetivos.'
       },
       {
-        id: 'mai_shiranui', name: 'Mai Shiranui', cnName: '不知火舞 (Buzhihuowu)', route: 'Meio',
+        id: 'mai_shiranui', name: 'Mai Shiranui', cnName: '不知火舞 (Buzhihuowu)', route: 'Meio', entityType: 'humano',
         role: 'Maga Assassina / Mobilidade & Iniciação',
         style: 'Assassina mágica de alta mobilidade com rolamentos, empurrões e forte iniciação de luta.',
         lore: 'Lutadora veloz de leques flamejantes que entra e sai de combates com fluidez.',
@@ -924,10 +1284,8 @@
         priority: 'Maximize a Habilidade 2 para pressão à distância e redução de resistência, depois a Habilidade 1.',
         whenPick: 'Ótima para rotações rápidas, flancos e pick-offs em alvos frágeis.'
       },
-
-      // Atirador (Farm Lane)
       {
-        id: 'loong', name: 'Loong', cnName: '敖隐 (Ao Yin)', route: 'Atirador',
+        id: 'loong', name: 'Loong', cnName: '敖隐 (Ao Yin)', route: 'Atirador', entityType: 'animal',
         role: 'Atirador / Versatilidade Elemental & Céu',
         style: 'Atirador adaptável com múltiplos efeitos elementais e ultimate aérea que reposiciona e cura.',
         lore: 'Dragão soberano em forma mortal que domina os céus e adapta ataques a cada situação.',
@@ -941,7 +1299,7 @@
         whenPick: 'Versátil em quase qualquer composição, oferecendo dano constante, cura e fuga/reposicionamento aéreo.'
       },
       {
-        id: 'marco_polo', name: 'Marco Polo', cnName: '马可波罗 (Ma Ke Boluo)', route: 'Atirador',
+        id: 'marco_polo', name: 'Marco Polo', cnName: '马可波罗 (Ma Ke Boluo)', route: 'Atirador', entityType: 'humano',
         role: 'Atirador / Mobilidade & Dano Verdadeiro',
         style: 'Atirador ágil de tiros rápidos que aplica dano verdadeiro após múltiplos acertos e entra com ultimate em área.',
         lore: 'Viajante destemido de pistolas gêmeas que combina mobilidade evasiva com rajadas precisas.',
@@ -954,13 +1312,11 @@
         priority: 'Maximize a Habilidade 1 para pressão e acúmulo de marcas, seguida da Habilidade 2.',
         whenPick: 'Forte contra linhas de frente resistentes quando você consegue manter precisão e tempo de entrada.'
       },
-
-      // Suporte (Roam)
       {
-        id: 'liu_shan', name: 'Liu Shan', cnName: '刘禅 (Liu Shan)', route: 'Suporte',
+        id: 'liu_shan', name: 'Liu Shan', cnName: '刘禅 (Liu Shan)', route: 'Suporte', entityType: 'robo',
         role: 'Tanque / Controle & Pressão em Torres',
         style: 'Guardião mecânico de duplo controle com levantamento/atordoamento e interferência em torres.',
-        lore: 'Piloto audacioso que combina controle de grupo com pressão agressiva sobre objetivos.',
+        lore: 'Piloto audacioso de mecha que combina controle de grupo com pressão agressiva sobre objetivos.',
         passive: 'Engrenagem de Cerco: Habilidades podem causar dano e desabilitar temporariamente torres.',
         skills: [
           'Habilidade 1 — Avanço Blindado: Ganha escudo e velocidade; próximo ataque básico lança ao ar.',
@@ -971,7 +1327,7 @@
         whenPick: 'Ótimo para composições de pressão de torre, mergulhos coordenados e proteção com controle.'
       },
       {
-        id: 'dol_ia', name: 'Dolia', cnName: '朵莉亚 (Duoliya)', route: 'Suporte',
+        id: 'dol_ia', name: 'Dolia', cnName: '朵莉亚 (Duoliya)', route: 'Suporte', entityType: 'humano',
         role: 'Suporte / Reset de Ultimate & Ritmo',
         style: 'Suporte de ondas e ritmo que redefine o tempo de cooldown da ultimate de um aliado chave.',
         lore: 'Sereia de marés harmoniosas que amplifica combos decisivos da equipe.',
@@ -1089,6 +1445,7 @@
         name: 'Rota Superior',
         code: 'CLASH LANE',
         objective: 'Controlar a rota lateral, ganhar duelos ou manter estabilidade sob pressão, rotacionar em janelas limpas e garantir pressão de split ou flanco nas lutas.',
+        waveAndDamageRules: 'Limpeza de wave: empurre rápido quando precisar rotacionar primeiro ou bater na torre; use freeze perto da sua torre para negar farm ao rival. Regra ilustrativa de troca/dano: bater dentro de uma wave grande inimiga ou em alvo com retaliação/escudo pode gerar perda de troca imediata (ex.: tomar algo como 20 de dano ilustrativo de retorno ou de minions) além da perda de vida no duelo.',
         whyFail: 'Muitos jogadores forçam lutas sem visão do caçador inimigo, perdem ondas inteiras de tropas por trocas ruins ou ficam isolados sem avisar o time.',
         coreRole: 'Servir de linha de frente, flanco ou duelista lateral conforme o herói escolhido, absorvendo pressão e criando espaço para os carregadores.',
         tfBehavior: 'Flanqueie pelas laterais ou proteja os carregadores quando o time precisar de peel; entre quando o inimigo já gastou controles principais.',
@@ -1110,6 +1467,7 @@
         name: 'Selva',
         code: 'JUNGLE',
         objective: 'Maximizar a eficiência da rota de monstros, controlar Dragão/Overlord, punir rotas avançadas e ditar o ritmo das lutas no mapa.',
+        waveAndDamageRules: 'Limpeza e ritmo: encadeie habilidades de área nos campos para acelerar a limpeza e chegar antes nos objetivos. Regra ilustrativa de troca/dano: invadir ou forçar troca sem visão de rota pode custar vida e tempo (ex.: perder 20 de dano ilustrativo por vacilo de posicionamento contra monstro/inimigo antes de disputar o objetivo).',
         whyFail: 'Caçadores iniciantes perdem tempo andando sem objetivo claro, forçam ganks em rotas sem onda preparada ou disputam objetivos sem vantagem numérica.',
         coreRole: 'Ser o motor de tempo e pressão do mapa, conectando rotas, garantindo objetivos neutros e eliminando alvos fora de posição.',
         tfBehavior: 'Espere a janela certa para entrar (após o engaje inicial ou quando alvos prioritários estiverem isolados), evitando ser o primeiro alvo de todos os controles.',
@@ -1131,6 +1489,7 @@
         name: 'Meio',
         code: 'MID LANE',
         objective: 'Limpar as ondas de tropas rapidamente, ter prioridade para rotacionar às laterais e rios, e entregar dano mágico/controle decisivo nas lutas.',
+        waveAndDamageRules: 'Limpeza de wave: use suas habilidades em área para limpar a onda inteira rápido e ganhar tempo livre para rotacionar. Regra ilustrativa de troca/dano: avançar no meio sem visão lateral ou trocar dentro de tropas/habilidades rivais gera punição rápida (ex.: sofrer 20 de dano ilustrativo por troca mal espaçada no corredor).',
         whyFail: 'Jogadores ficam estáticos no meio após limpar a onda, erram habilidades por falta de ritmo ou usam habilidades de fuga ofensivamente sem visão.',
         coreRole: 'Conectar o centro do mapa às rotas Superior, Atirador e Selva, controlando o ritmo de lutas pequenas e médias.',
         tfBehavior: 'Mantenha distância segura da linha de frente inimiga, acerte dano em área/controle e guarde sua mobilidade/defesa para ameaças de flanco.',
@@ -1152,6 +1511,7 @@
         name: 'Atirador',
         code: 'FARM LANE',
         objective: 'Acumular ouro com consistência, sobreviver às fases iniciais, derrubar torres e entregar o maior dano sustentado nas lutas médias e tardias.',
+        waveAndDamageRules: 'Limpeza e espaçamento: limpe a onda com segurança sem perder o último golpe e empurre rápido quando tiver cobertura para bater na torre. Regra ilustrativa de troca/dano: aceitar trocas curtas no alcance do suporte/inimigo ou de minions sem apoio custa caro (ex.: perder 20 de dano ilustrativo por falta de kiting/espaçamento).',
         whyFail: 'Atiradores avançam sozinhos sem visão, entram na frente do Tanque na luta ou trocam dano sem considerar o poder do adversário.',
         coreRole: 'Ser a fonte principal de dano contínuo contra torres, objetivos e alvos na luta, mantendo sobrevivência até o fim do combate.',
         tfBehavior: 'Ataque o alvo mais seguro e próximo que você puder atingir sem se expor a assassinos/iniciadores; reposicione-se continuamente.',
@@ -1173,6 +1533,7 @@
         name: 'Suporte',
         code: 'ROAM',
         objective: 'Gerar visão, acompanhar o ritmo do time ou proteger o Atirador, iniciar/contra-iniciar lutas e coordenar objetivos.',
+        waveAndDamageRules: 'Ritmo de limpeza e visão: ajude a limpar ondas críticas quando o carregador precisar rotacionar ou resetar, sem roubar recursos desnecessários. Regra ilustrativa de troca/dano: checar arbustos ou absorver pressão sem cobertura exige leitura (ex.: receber 20 de dano ilustrativo de sondagem para garantir visão antes do time passar).',
         whyFail: 'Suportes ficam parados atrás do Atirador sem gerar visão, iniciam lutas sem o time acompanhar ou gastam controles em alvos errados.',
         coreRole: 'Ser os olhos, o escudo ou o gatilho de iniciação da equipe, facilitando rotações, lutas e segurança dos carregadores.',
         tfBehavior: 'Leia se a luta pede iniciação (engajar) ou proteção (peel para Atirador/Mago) e use seu corpo/controle no momento exato.',
@@ -1302,6 +1663,622 @@
         whenNotUse: 'Em carregadores solo de dano puro.',
         howToCounter: 'Evite lutar em áreas dominadas por visão inimiga e puna suportes adiantados sem cobertura.',
         accent: '#60a5fa', icon: 'fa-hands-holding-child'
+      },
+      {
+        id: 'sombra_carmesim_esplendor', name: 'Sombra carmesim – Esplendor', category: 'Suporte',
+        lanes: ['Suporte'],
+        summary: 'Encanto de suporte com vida máxima, velocidade de movimento e ativa Dimensão do espelho para visão, lentidão e dano em área.',
+        purpose: 'Expor unidades furtivas, aplicar lentidão e dano em raio de 1.200 e dar mobilidade/vida extra.',
+        howToUse: 'Ative Dimensão do espelho em áreas contestadas, rios ou arbustos para revelar alvos e desacelerar inimigos.',
+        whenUse: 'Em suportes com foco em controle de visão, caça a alvos furtivos e ritmo em equipe.',
+        whenNotUse: 'Quando você não precisar de utilidade ativa de visão/lentidão do encantamento.',
+        howToCounter: 'Evite emboscadas em corredores estreitos após o pulso de reconhecimento e avance quando a ativa estiver em recarga.',
+        accent: '#f43f5e', icon: 'fa-eye'
+      },
+      {
+        id: 'abraco_gelido', name: 'Abraço gélido', category: 'Defesa',
+        lanes: ['Rota Superior', 'Selva', 'Suporte'],
+        summary: 'Item avançado defensivo com ataque físico, redução de recarga e defesa física.',
+        purpose: 'Unir resistência física e cadência de habilidades em lutas prolongadas.',
+        howToUse: 'Equipe em guerreiros ou tanques de linha de frente que precisam de defesa e rotação de habilidades.',
+        whenUse: 'Contra composições físicas que exigem resistência constante.',
+        whenNotUse: 'Em carregadores frágeis que priorizam dano puro máximo.',
+        howToCounter: 'Use penetração física, dano mágico ou controle de distância.',
+        accent: '#38bdf8', icon: 'fa-snowflake'
+      },
+      {
+        id: 'adaga_relampago', name: 'Adaga relâmpago', category: 'Ataque',
+        lanes: ['Atirador', 'Selva'],
+        summary: 'Item avançado ofensivo com velocidade de ataque, ataque físico e velocidade de movimento.',
+        purpose: 'Aumentar cadência de ataques básicos e mobilidade em trocas e kiting.',
+        howToUse: 'Combine com atiradores e caçadores que dependem de ataques básicos rápidos.',
+        whenUse: 'Quando você precisa de mobilidade extra e ritmo de ataque contínuo.',
+        whenNotUse: 'Em personagens focados apenas em conjuração de habilidades.',
+        howToCounter: 'Reduza a velocidade de ataque do alvo e mantenha controle de grupo.',
+        accent: '#facc15', icon: 'fa-bolt'
+      },
+      {
+        id: 'alvorada', name: 'Alvorada', category: 'Ataque',
+        lanes: ['Atirador'],
+        summary: 'Item avançado de alto custo voltado a dano físico, velocidade de ataque e chance crítica.',
+        purpose: 'Escalar o dano tardio de atiradores contra linhas de frente e estruturas.',
+        howToUse: 'Priorize em fases avançadas da partida para maximizar o impacto em lutas 5v5.',
+        whenUse: 'Quando a partida se estende e você precisa furar armaduras e definir lutas.',
+        whenNotUse: 'No início da partida em vez de fechar itens básicos/intermediários mais baratos.',
+        howToCounter: 'Foque o atirador com iniciação coordenada ou puna posicionamento adiantado.',
+        accent: '#fde047', icon: 'fa-sun'
+      },
+      {
+        id: 'apocalipse', name: 'Apocalipse', category: 'Ataque',
+        lanes: ['Rota Superior', 'Selva', 'Atirador'],
+        summary: 'Item avançado de ataque físico, velocidade de ataque, chance crítica e roubo de vida físico.',
+        purpose: 'Combinar dano ofensivo com sustentação em duelos e lutas longas.',
+        howToUse: 'Use em lutadores ou carregadores que misturam ataques básicos e sustentação.',
+        whenUse: 'Quando você precisa manter a vida em trocas estendidas.',
+        whenNotUse: 'Quando precisar de anti-cura ou defesa pura imediata.',
+        howToCounter: 'Aplique redução de cura e evite trocas prolongadas mano a mano.',
+        accent: '#fb923c', icon: 'fa-skull'
+      },
+      {
+        id: 'arco_solar', name: 'Arco solar', category: 'Ataque',
+        lanes: ['Atirador'],
+        summary: 'Item avançado voltado a ataque físico, velocidade de ataque e chance crítica.',
+        purpose: 'Aumentar o dano constante de ataques básicos à distância.',
+        howToUse: 'Integre à construção de críticos de atiradores.',
+        whenUse: 'Quando você busca consistência de dano em lutas e torres.',
+        whenNotUse: 'Em builds puras de habilidade ou tanque.',
+        howToCounter: 'Use armadura física e reduza o espaço de tiro do atirador.',
+        accent: '#f59e0b', icon: 'fa-crosshairs'
+      },
+      {
+        id: 'armadura_do_gigante', name: 'Armadura do gigante', category: 'Defesa',
+        lanes: ['Rota Superior', 'Selva', 'Suporte'],
+        summary: 'Item avançado defensivo focado em vida máxima, regeneração e resistência.',
+        purpose: 'Aumentar a barra de vida e a capacidade de absorver dano na linha de frente.',
+        howToUse: 'Priorize em tanques que precisam sobreviver a longas disputas de objetivos.',
+        whenUse: 'Quando você precisa de grande reserva de vida e sustentação.',
+        whenNotUse: 'Em carregadores de linha de trás sem função de tanque.',
+        howToCounter: 'Use dano percentual/verdadeiro ou penetração.',
+        accent: '#34d399', icon: 'fa-shield-halved'
+      },
+      {
+        id: 'baculo_do_vacuo', name: 'Báculo do vácuo', category: 'Mágico',
+        lanes: ['Meio'],
+        summary: 'Item avançado mágico voltado a poder mágico e penetração/eficácia em alvos resistentes.',
+        purpose: 'Manter o dano mágico relevante contra inimigos com resistência mágica.',
+        howToUse: 'Combine com magos quando os adversários começarem a comprar defesa mágica.',
+        whenUse: 'Contra linhas de frente ou suportes com resistência mágica.',
+        whenNotUse: 'Quando você ainda não fechou seu núcleo principal de poder mágico.',
+        howToCounter: 'Evite ficar exposto ao alcance de explosão do mago.',
+        accent: '#a855f7', icon: 'fa-wand-magic-sparkles'
+      },
+      {
+        id: 'besta_de_pulso_do_assassino', name: 'Besta de Pulso do Assassino', category: 'Ataque',
+        lanes: ['Atirador', 'Selva'],
+        summary: 'Item avançado ofensivo com ataque físico, velocidade de ataque e chance crítica.',
+        purpose: 'Aumentar explosão e cadência de ataques críticos.',
+        howToUse: 'Use em heróis de crítico que buscam ritmo rápido de eliminação.',
+        whenUse: 'Quando o foco é ampliar dano crítico e velocidade de ataque.',
+        whenNotUse: 'Em tanques ou magos.',
+        howToCounter: 'Use controle de grupo e defesa física.',
+        accent: '#facc15', icon: 'fa-location-crosshairs'
+      },
+      {
+        id: 'broquel_glacial', name: 'Broquel glacial', category: 'Defesa',
+        lanes: ['Rota Superior', 'Suporte', 'Selva'],
+        summary: 'Item avançado defensivo de foco físico e controle de ritmo.',
+        purpose: 'Reforçar a resistência física e dificultar trocas rápidas de inimigos próximos.',
+        howToUse: 'Posicione-se na frente para absorver dano e atrapalhar o ritmo adversário.',
+        whenUse: 'Contra times com forte presença física.',
+        whenNotUse: 'Contra composições quase totalmente mágicas.',
+        howToCounter: 'Mantenha distância e use dano mágico.',
+        accent: '#67e8f9', icon: 'fa-shield-virus'
+      },
+      {
+        id: 'cajados_de_feiticaria', name: 'Cajados de feitiçaria', category: 'Mágico',
+        lanes: ['Meio'],
+        summary: 'Item avançado mágico focado em alto poder mágico e impacto de habilidades.',
+        purpose: 'Elevar o dano mágico em lutas e limpeza de ondas.',
+        howToUse: 'Use em magos de dano/controle para aumentar o peso de cada habilidade.',
+        whenUse: 'Quando você busca alto potencial de dano mágico.',
+        whenNotUse: 'Em heróis físicos ou tanques puros.',
+        howToCounter: 'Acumule resistência mágica e evite lutas agrupadas sem visão.',
+        accent: '#c084fc', icon: 'fa-hat-wizard'
+      },
+      {
+        id: 'capa_do_sucubo', name: 'Capa do súcubo', category: 'Defesa',
+        lanes: ['Rota Superior', 'Selva', 'Suporte'],
+        summary: 'Item avançado de defesa mágica e vida máxima com proteção contra dano mágico.',
+        purpose: 'Reduzir o dano de magos e absorver explosões mágicas na linha de frente.',
+        howToUse: 'Equipe ao enfrentar magos de explosão ou dano contínuo.',
+        whenUse: 'Quando o dano mágico inimigo estiver pressionando seu time.',
+        whenNotUse: 'Quando o time inimigo tiver pouco ou nenhum dano mágico.',
+        howToCounter: 'Use penetração mágica e dano físico.',
+        accent: '#818cf8', icon: 'fa-user-shield'
+      },
+      {
+        id: 'centro_de_reverberacao', name: 'Centro de reverberação', category: 'Mágico',
+        lanes: ['Meio'],
+        summary: 'Item avançado mágico com impacto em área e mobilidade/ritmo de mago.',
+        purpose: 'Aumentar o dano mágico em área e a agilidade de rotação.',
+        howToUse: 'Acerte habilidades em ondas e lutas para espalhar dano mágico.',
+        whenUse: 'Em magos que precisam de limpeza rápida e impacto em área.',
+        whenNotUse: 'Em heróis sem escalonamento mágico.',
+        howToCounter: 'Espalhe o posicionamento do time e use resistência mágica.',
+        accent: '#e879f9', icon: 'fa-circle-nodes'
+      },
+      {
+        id: 'cerco_gelido', name: 'Cerco gélido', category: 'Defesa',
+        lanes: ['Rota Superior', 'Suporte', 'Selva'],
+        summary: 'Item avançado defensivo com resistência e controle de aproximação.',
+        purpose: 'Segurar a linha de frente e dificultar avanços inimigos.',
+        howToUse: 'Fique na linha de frente controlando o espaço da luta.',
+        whenUse: 'Contra investidas inimigas constantes.',
+        whenNotUse: 'Em carregadores de linha de trás.',
+        howToCounter: 'Use mobilidade e dano à distância.',
+        accent: '#22d3ee', icon: 'fa-icicles'
+      },
+      {
+        id: 'couraca_da_selvageria', name: 'Couraça da selvageria', category: 'Defesa',
+        lanes: ['Rota Superior', 'Selva', 'Suporte'],
+        summary: 'Item avançado defensivo que recompensa permanecer em combate com mobilidade e resistência.',
+        purpose: 'Ganhar ritmo e resistência durante lutas prolongadas.',
+        howToUse: 'Mantenha-se ativo nas trocas para acumular o benefício do item.',
+        whenUse: 'Em guerreiros e tanques que lutam por mais tempo.',
+        whenNotUse: 'Em personagens de poke rápido que entram e saem sem lutar perto.',
+        howToCounter: 'Use controle de grupo e desengaje.',
+        accent: '#f59e0b', icon: 'fa-paw'
+      },
+      {
+        id: 'destino', name: 'Destino', category: 'Mágico',
+        lanes: ['Meio', 'Suporte'],
+        summary: 'Item avançado mágico com foco em poder mágico, vida/resistência e utilidade.',
+        purpose: 'Dar consistência de dano mágico e sobrevida para magos/suportes mágicos.',
+        howToUse: 'Use em magos que ficam próximos ao combate ou precisam de estabilidade.',
+        whenUse: 'Quando você quer equilibrar dano mágico e resistência.',
+        whenNotUse: 'Em builds puramente físicas.',
+        howToCounter: 'Aplique pressão antes dos picos de item e use resistência mágica.',
+        accent: '#a78bfa', icon: 'fa-star'
+      },
+      {
+        id: 'devastar_fantasma', name: 'Devastar - Fantasma', category: 'Ataque',
+        lanes: ['Atirador', 'Selva'],
+        summary: 'Item avançado evoluído voltado a dano crítico, velocidade de ataque e impacto em lutas.',
+        purpose: 'Maximizar o dano de ataques básicos em fases avançadas.',
+        howToUse: 'Integre em builds avançadas de ataque básico.',
+        whenUse: 'Quando você precisa de alto DPS tardio.',
+        whenNotUse: 'Em heróis sem foco em ataques básicos.',
+        howToCounter: 'Use redução de velocidade de ataque e armadura.',
+        accent: '#facc15', icon: 'fa-ghost'
+      },
+      {
+        id: 'dominio_ardente', name: 'Dominio ardente', category: 'Mágico',
+        lanes: ['Meio', 'Rota Superior'],
+        summary: 'Item avançado mágico com dano contínuo/ardente e poder mágico.',
+        purpose: 'Manter pressão de dano mágico constante em lutas e objetivos.',
+        howToUse: 'Aplique habilidades sobre os inimigos para manter o efeito ativo.',
+        whenUse: 'Contra composições que resistem a explosão instantânea.',
+        whenNotUse: 'Em heróis físicos.',
+        howToCounter: 'Use resistência mágica e cura/escudo.',
+        accent: '#fb7185', icon: 'fa-flame'
+      },
+      {
+        id: 'enigma_deusa_da_luz', name: 'Enigma - Deusa da lua', category: 'Mágico',
+        lanes: ['Meio'],
+        summary: 'Item avançado evoluído com poder mágico e utilidade/proteção em lutas.',
+        purpose: 'Ampliar o potencial mágico e a sobrevivência em confrontos decisivos.',
+        howToUse: 'Use no núcleo de itens mágicos em partidas mais longas.',
+        whenUse: 'Quando a partida avança e você precisa de máximo impacto mágico.',
+        whenNotUse: 'Em builds físicas.',
+        howToCounter: 'Use resistência mágica e iniciação rápida.',
+        accent: '#e879f9', icon: 'fa-moon'
+      },
+      {
+        id: 'espada_de_runas', name: 'Espada de runas', category: 'Ataque',
+        lanes: ['Rota Superior', 'Selva'],
+        summary: 'Item avançado de ataque físico com efeito rúnico adicional.',
+        purpose: 'Reforçar o dano físico em duelos e combos.',
+        howToUse: 'Combine com guerreiros e assassinos físicos.',
+        whenUse: 'Quando você busca dano físico extra em lutas.',
+        whenNotUse: 'Em magos ou suportes puros.',
+        howToCounter: 'Acumule armadura física.',
+        accent: '#f97316', icon: 'fa-sword'
+      },
+      {
+        id: 'espada_mestra', name: 'Espada mestra', category: 'Ataque',
+        lanes: ['Atirador', 'Rota Superior', 'Selva'],
+        summary: 'Item avançado de alto ataque físico clássico para potencializar dano.',
+        purpose: 'Elevar fortemente o ataque físico e o peso de golpes/críticos.',
+        howToUse: 'Use em heróis de alto escalonamento de ataque físico.',
+        whenUse: 'Quando você quer maximizar o dano físico.',
+        whenNotUse: 'Em builds de poder mágico.',
+        howToCounter: 'Compre armadura física e evite trocas diretas.',
+        accent: '#fbbf24', icon: 'fa-khanda'
+      },
+      {
+        id: 'fluxo_crepuscular', name: 'Fluxo crepuscular', category: 'Ataque',
+        lanes: ['Atirador', 'Selva'],
+        summary: 'Item avançado ofensivo com mobilidade, cadência e dano.',
+        purpose: 'Ajudar no ritmo de ataques e reposicionamento em lutas.',
+        howToUse: 'Combine com atiradores e caçadores ágeis.',
+        whenUse: 'Quando você precisa de mobilidade e dano contínuo.',
+        whenNotUse: 'Em heróis sem uso de ataque básico.',
+        howToCounter: 'Use controle de grupo.',
+        accent: '#38bdf8', icon: 'fa-wind'
+      },
+      {
+        id: 'foice_das_sombras', name: 'Foice das sombras', category: 'Mágico',
+        lanes: ['Meio', 'Rota Superior'],
+        summary: 'Item avançado mágico com foco em dano e execução/pressão.',
+        purpose: 'Aumentar o dano mágico em alvos vulneráveis.',
+        howToUse: 'Use em magos ou híbridos que punem alvos de vida baixa.',
+        whenUse: 'Quando você precisa de dano mágico decisivo.',
+        whenNotUse: 'Em builds físicas.',
+        howToCounter: 'Use resistência mágica e escudos.',
+        accent: '#a855f7', icon: 'fa-scythe'
+      },
+      {
+        id: 'furia_do_dragao', name: 'Fúria do dragão', category: 'Ataque',
+        lanes: ['Rota Superior', 'Selva'],
+        summary: 'Item avançado ofensivo com foco em dano físico e agressividade.',
+        purpose: 'Potencializar duelos e pressão em lutas.',
+        howToUse: 'Use em lutadores agressivos.',
+        whenUse: 'Quando você está à frente ou quer pressão ofensiva.',
+        whenNotUse: 'Quando precisar de defesa pura imediata.',
+        howToCounter: 'Use armadura e controle.',
+        accent: '#ef4444', icon: 'fa-dragon'
+      },
+      {
+        id: 'furia_do_sabio', name: 'Fúria do sábio', category: 'Mágico',
+        lanes: ['Meio'],
+        summary: 'Item avançado mágico de alto poder mágico para maximizar dano.',
+        purpose: 'Aumentar drasticamente o poder mágico em fases avançadas.',
+        howToUse: 'Compre quando já tiver itens base de poder mágico.',
+        whenUse: 'Quando você quer escalar o dano mágico ao máximo.',
+        whenNotUse: 'Em heróis físicos ou tanques.',
+        howToCounter: 'Use resistência mágica e foca o mago.',
+        accent: '#c084fc', icon: 'fa-book-sparkles'
+      },
+      {
+        id: 'guardiao', name: 'Guardião', category: 'Defesa',
+        lanes: ['Rota Superior', 'Suporte', 'Selva'],
+        summary: 'Item defensivo focado em proteção e resistência na linha de frente.',
+        purpose: 'Ajudar a segurar dano e proteger aliados.',
+        howToUse: 'Posicione-se entre o inimigo e seus carregadores.',
+        whenUse: 'Quando o time precisa de resistência e proteção.',
+        whenNotUse: 'Em carregadores de dano puro.',
+        howToCounter: 'Use penetração e flanco.',
+        accent: '#38bdf8', icon: 'fa-shield-cat'
+      },
+      {
+        id: 'halito_gelado', name: 'Hálito gelado', category: 'Defesa',
+        lanes: ['Rota Superior', 'Suporte', 'Selva'],
+        summary: 'Item avançado defensivo com resistência e efeito gélido de controle/ritmo.',
+        purpose: 'Dificultar a movimentação e o ritmo de inimigos próximos.',
+        howToUse: 'Fique perto dos inimigos durante lutas e perseguições.',
+        whenUse: 'Contra composições de alta mobilidade ou investida.',
+        whenNotUse: 'Em heróis de longo alcance.',
+        howToCounter: 'Use habilidades à distância e desengaje.',
+        accent: '#22d3ee', icon: 'fa-temperature-low'
+      },
+      {
+        id: 'investida_glacial', name: 'Investida glacial', category: 'Defesa',
+        lanes: ['Rota Superior', 'Suporte', 'Selva'],
+        summary: 'Item avançado defensivo com redução de recarga, defesa física e vida máxima.',
+        purpose: 'Entregar resistência física, vida e cadência de habilidades.',
+        howToUse: 'Use em tanques e guerreiros que precisam de defesa e habilidades frequentes.',
+        whenUse: 'Contra dano físico e lutas contínuas.',
+        whenNotUse: 'Contra dano quase totalmente mágico.',
+        howToCounter: 'Use dano mágico e penetração.',
+        accent: '#67e8f9', icon: 'fa-shield-halved'
+      },
+      {
+        id: 'lamina_dourada', name: 'Lâmina dourada', category: 'Ataque',
+        lanes: ['Atirador', 'Selva'],
+        summary: 'Item avançado ofensivo com foco em ataque básico e velocidade/cadência.',
+        purpose: 'Acelerar o ritmo de ataques básicos em lutas.',
+        howToUse: 'Combine com heróis que dependem de ataques básicos constantes.',
+        whenUse: 'Em builds focadas em ataques básicos.',
+        whenNotUse: 'Em magos puros.',
+        howToCounter: 'Reduza velocidade de ataque.',
+        accent: '#f59e0b', icon: 'fa-sparkles'
+      },
+      {
+        id: 'lamina_eterna', name: 'Lâmina eterna', category: 'Ataque',
+        lanes: ['Rota Superior', 'Selva', 'Atirador'],
+        summary: 'Item avançado de dano físico e sobrevida/persistência em lutas.',
+        purpose: 'Manter presença ofensiva e resistência em lutas decisivas.',
+        howToUse: 'Use em lutadores ou carregadores de ataque físico.',
+        whenUse: 'Em fases médias e avançadas da partida.',
+        whenNotUse: 'Em builds mágicas.',
+        howToCounter: 'Use armadura física e controle.',
+        accent: '#fde047', icon: 'fa-infinity'
+      },
+      {
+        id: 'lamina_mortal', name: 'Lâmina mortal', category: 'Ataque',
+        lanes: ['Rota Superior', 'Selva', 'Atirador'],
+        summary: 'Item avançado ofensivo com redução de cura/regeneração inimiga.',
+        purpose: 'Cortar a cura e sustentação de alvos físicos/gerais.',
+        howToUse: 'Acerte ataques ou habilidades em inimigos com forte cura.',
+        whenUse: 'Contra lutadores, tanques ou suportes com muita cura.',
+        whenNotUse: 'Quando o time inimigo não tiver cura relevante.',
+        howToCounter: 'Evite trocas longas e mantenha distância.',
+        accent: '#f43f5e', icon: 'fa-droplet-slash'
+      },
+      {
+        id: 'lamina_sangrenta', name: 'Lâmina sangrenta', category: 'Ataque',
+        lanes: ['Atirador', 'Rota Superior', 'Selva'],
+        summary: 'Item avançado de ataque físico e roubo de vida.',
+        purpose: 'Recuperar vida ao causar dano físico em lutas e tropas.',
+        howToUse: 'Ataque alvos continuamente para sustentar sua barra de vida.',
+        whenUse: 'Quando você precisa de roubo de vida em lutas.',
+        whenNotUse: 'Quando precisar de anti-cura ou defesa pura.',
+        howToCounter: 'Compre anti-cura e aplique controle.',
+        accent: '#dc2626', icon: 'fa-droplet'
+      },
+      {
+        id: 'luz_da_aurora', name: 'Luz da aurora', category: 'Mágico',
+        lanes: ['Meio', 'Suporte'],
+        summary: 'Item avançado mágico com foco em dano e utilidade luminosa.',
+        purpose: 'Apoiar o dano mágico e o ritmo da equipe.',
+        howToUse: 'Use em magos ou suportes de dano mágico.',
+        whenUse: 'Em lutas agrupadas e controle de objetivos.',
+        whenNotUse: 'Em builds físicas.',
+        howToCounter: 'Use resistência mágica.',
+        accent: '#fde68a', icon: 'fa-sun'
+      },
+      {
+        id: 'machado_de_patrulha', name: 'Machado de patrulha', category: 'Selva',
+        lanes: ['Selva'],
+        summary: 'Item intermediário de selva para limpeza de campos e controle de monstros.',
+        purpose: 'Acelerar a limpeza inicial e média da selva.',
+        howToUse: 'Equipe na rota da selva para farmar monstros com mais eficiência.',
+        whenUse: 'No início/meio do jogo na Selva.',
+        whenNotUse: 'Em rotas sem função de caçador.',
+        howToCounter: 'Acompanhe timers e proteja a visão.',
+        accent: '#10b981', icon: 'fa-axe'
+      },
+      {
+        id: 'malha_de_espinhos', name: 'Malha de espinhos', category: 'Defesa',
+        lanes: ['Rota Superior', 'Selva', 'Suporte'],
+        summary: 'Item avançado defensivo de armadura física com retaliação de dano.',
+        purpose: 'Punir ataques físicos próximos enquanto aumenta a defesa física.',
+        howToUse: 'Fique na linha de frente absorvendo dano físico.',
+        whenUse: 'Contra atiradores e lutadores de ataque físico.',
+        whenNotUse: 'Contra composições quase totalmente mágicas.',
+        howToCounter: 'Use dano mágico, penetração ou ataque à distância.',
+        accent: '#f97316', icon: 'fa-burst'
+      },
+      {
+        id: 'malha_de_metal_do_overlord', name: 'Malha de metal do Overlord', category: 'Defesa',
+        lanes: ['Rota Superior', 'Selva', 'Suporte'],
+        summary: 'Item avançado defensivo de alta resistência e vida para linha de frente.',
+        purpose: 'Garantir grande resistência em lutas tardias e disputas de objetivos.',
+        howToUse: 'Use em tanques principais da equipe.',
+        whenUse: 'Quando você precisa aguentar muito dano na linha de frente.',
+        whenNotUse: 'Em carregadores frágeis.',
+        howToCounter: 'Use dano percentual/verdadeiro e controle.',
+        accent: '#94a3b8', icon: 'fa-chess-rook'
+      },
+      {
+        id: 'manto_da_ruptura', name: 'Manto da ruptura', category: 'Defesa',
+        lanes: ['Rota Superior', 'Selva', 'Suporte'],
+        summary: 'Item avançado defensivo com foco em resistência e ruptura/pressão.',
+        purpose: 'Ajudar na linha de frente com defesa e presença.',
+        howToUse: 'Use em tanques e lutadores resistentes.',
+        whenUse: 'Quando precisar de defesa adicional.',
+        whenNotUse: 'Em carregadores de dano puro.',
+        howToCounter: 'Use penetração e foco coordenado.',
+        accent: '#64748b', icon: 'fa-shield'
+      },
+      {
+        id: 'mascara_da_agonia', name: 'Máscara da agonia', category: 'Mágico',
+        lanes: ['Meio', 'Rota Superior'],
+        summary: 'Item avançado mágico com dano adicional sobre o tempo/vida.',
+        purpose: 'Aumentar o dano mágico contínuo em lutas.',
+        howToUse: 'Combine com habilidades que atingem inimigos repetidamente ou em área.',
+        whenUse: 'Contra alvos com bastante vida ou lutas longas.',
+        whenNotUse: 'Em builds físicas.',
+        howToCounter: 'Use resistência mágica e evite trocas longas.',
+        accent: '#c084fc', icon: 'fa-mask'
+      },
+      {
+        id: 'mordida_voraz', name: 'Mordida voraz', category: 'Ataque',
+        lanes: ['Selva', 'Rota Superior', 'Atirador'],
+        summary: 'Item avançado ofensivo com foco em dano e agressividade.',
+        purpose: 'Ampliar a capacidade de eliminar alvos em duelos e lutas.',
+        howToUse: 'Use em caçadores ou lutadores ofensivos.',
+        whenUse: 'Quando você busca dano agressivo.',
+        whenNotUse: 'Em builds defensivas puras.',
+        howToCounter: 'Use defesa e controle de grupo.',
+        accent: '#ef4444', icon: 'fa-teeth'
+      },
+      {
+        id: 'poder_do_dragao', name: 'Poder do Dragão', category: 'Ataque',
+        lanes: ['Rota Superior', 'Selva', 'Atirador'],
+        summary: 'Item avançado de alto custo e grande impacto ofensivo.',
+        purpose: 'Elevar o poder de ataque em fases avançadas da partida.',
+        howToUse: 'Equipe em fases tardias para maximizar seu dano.',
+        whenUse: 'Quando você já tem itens base e busca pico tardio.',
+        whenNotUse: 'No início da partida.',
+        howToCounter: 'Use controle e defesa.',
+        accent: '#f59e0b', icon: 'fa-fire-flame-curved'
+      },
+      {
+        id: 'premonicao_sinistra', name: 'Premonição sinistra', category: 'Defesa',
+        lanes: ['Rota Superior', 'Suporte', 'Selva'],
+        summary: 'Item avançado defensivo com foco em resistência e redução de ritmo inimigo.',
+        purpose: 'Neutralizar investidas e ataques físicos contínuos.',
+        howToUse: 'Posicione-se na frente absorvendo ataques.',
+        whenUse: 'Contra times físicos agressivos.',
+        whenNotUse: 'Contra dano mágico puro.',
+        howToCounter: 'Use dano mágico e distância.',
+        accent: '#38bdf8', icon: 'fa-eye-low-vision'
+      },
+      {
+        id: 'quebra_estrelas', name: 'Quebra-estrelas', category: 'Ataque',
+        lanes: ['Rota Superior', 'Selva', 'Atirador'],
+        summary: 'Item avançado ofensivo voltado a quebrar defesas inimigas.',
+        purpose: 'Aumentar o dano contra alvos com armadura/defesa.',
+        howToUse: 'Use quando os inimigos acumularem armadura física.',
+        whenUse: 'Contra linhas de frente resistentes.',
+        whenNotUse: 'Em builds mágicas.',
+        howToCounter: 'Mantenha distância e use controle.',
+        accent: '#fbbf24', icon: 'fa-meteor'
+      },
+      {
+        id: 'raiva_sangrenta', name: 'Raiva sangrenta', category: 'Ataque',
+        lanes: ['Rota Superior', 'Selva', 'Atirador'],
+        summary: 'Item avançado ofensivo com foco em dano e sustentação/intensidade.',
+        purpose: 'Sustentar trocas e aumentar dano em lutas.',
+        howToUse: 'Use em lutadores ou carregadores agressivos.',
+        whenUse: 'Em lutas prolongadas.',
+        whenNotUse: 'Quando precisar de defesa pura.',
+        howToCounter: 'Use anti-cura e controle.',
+        accent: '#e11d48', icon: 'fa-rage'
+      },
+      {
+        id: 'ruina_demoniaca', name: 'Ruína demoníaca', category: 'Mágico',
+        lanes: ['Meio'],
+        summary: 'Item avançado mágico voltado a penetração mágica contra alvos resistentes.',
+        purpose: 'Furar alta resistência mágica em lutas médias e tardias.',
+        howToUse: 'Compre quando inimigos comprarem itens de defesa mágica.',
+        whenUse: 'Contra tanques ou lutadores com resistência mágica.',
+        whenNotUse: 'Em builds físicas.',
+        howToCounter: 'Evite ficar no alcance do mago e use iniciação.',
+        accent: '#a855f7', icon: 'fa-skull-crossbones'
+      },
+      {
+        id: 'santo_graal', name: 'Santo Graal', category: 'Mágico',
+        lanes: ['Meio', 'Suporte'],
+        summary: 'Item avançado mágico com regeneração de mana e redução de recarga.',
+        purpose: 'Manter fluxo constante de habilidades e recursos.',
+        howToUse: 'Use em magos ou suportes que conjuram muitas habilidades.',
+        whenUse: 'Quando você precisa de recarga e gestão de recursos.',
+        whenNotUse: 'Em heróis sem gasto de mana/energia.',
+        howToCounter: 'Aproveite janelas de recarga e pressione sem pausa.',
+        accent: '#38bdf8', icon: 'fa-wine-glass'
+      },
+      {
+        id: 'santuario_dos_sabios', name: 'Santuário dos sábios', category: 'Defesa',
+        lanes: ['Rota Superior', 'Suporte', 'Selva'],
+        summary: 'Item avançado defensivo com resistência e proteção.',
+        purpose: 'Aumentar a resistência geral em lutas.',
+        howToUse: 'Use na linha de frente.',
+        whenUse: 'Quando precisar de defesa sólida.',
+        whenNotUse: 'Em carregadores de dano puro.',
+        howToCounter: 'Use penetração e foco.',
+        accent: '#60a5fa', icon: 'fa-landmark'
+      },
+      {
+        id: 'sombra_carmesim', name: 'Sombra carmesim', category: 'Suporte',
+        lanes: ['Suporte'],
+        summary: 'Item de suporte com utilidade, visão e apoio ao time.',
+        purpose: 'Apoiar rotações, visão e sobrevivência do grupo.',
+        howToUse: 'Atue junto ao time controlando espaços.',
+        whenUse: 'Na função de Suporte.',
+        whenNotUse: 'Em carregadores solo.',
+        howToCounter: 'Controle a visão e puna avanços isolados.',
+        accent: '#f43f5e', icon: 'fa-gem'
+      },
+      {
+        id: 'tempestade', name: 'Tempestade', category: 'Mágico',
+        lanes: ['Meio'],
+        summary: 'Item avançado mágico com foco em dano e impacto em lutas.',
+        purpose: 'Ampliar o dano mágico em combates.',
+        howToUse: 'Use em magos ofensivos.',
+        whenUse: 'Quando buscar dano mágico.',
+        whenNotUse: 'Em builds físicas.',
+        howToCounter: 'Use resistência mágica.',
+        accent: '#818cf8', icon: 'fa-cloud-bolt'
+      },
+      {
+        id: 'tomo_do_sabio', name: 'Tomo do sábio', category: 'Mágico',
+        lanes: ['Meio'],
+        summary: 'Item avançado mágico de alto custo com forte poder mágico.',
+        purpose: 'Elevar fortemente o dano mágico tardio.',
+        howToUse: 'Use em fases avançadas em magos.',
+        whenUse: 'Quando quiser máximo poder mágico.',
+        whenNotUse: 'Em builds físicas.',
+        howToCounter: 'Use resistência mágica e iniciação.',
+        accent: '#c084fc', icon: 'fa-book-open'
+      },
+      {
+        id: 'tomo_insaciavel', name: 'Tomo insaciável', category: 'Mágico',
+        lanes: ['Meio', 'Rota Superior'],
+        summary: 'Item avançado mágico com vampirismo mágico/sustentação.',
+        purpose: 'Recuperar vida ao causar dano mágico.',
+        howToUse: 'Use em magos ou híbridos que trocam dano constantemente.',
+        whenUse: 'Quando precisar de sustentação mágica.',
+        whenNotUse: 'Em builds físicas.',
+        howToCounter: 'Use redução de cura.',
+        accent: '#e879f9', icon: 'fa-book-skull'
+      },
+      {
+        id: 'visao_do_profeta', name: 'Visão do profeta', category: 'Mágico',
+        lanes: ['Meio', 'Suporte'],
+        summary: 'Item avançado mágico com visão/utilidade e dano mágico.',
+        purpose: 'Apoiar o dano mágico e o controle de área/visão.',
+        howToUse: 'Use em magos ou suportes mágicos.',
+        whenUse: 'Em disputas de objetivos e controle de mapa.',
+        whenNotUse: 'Em builds físicas.',
+        howToCounter: 'Use resistência mágica.',
+        accent: '#22d3ee', icon: 'fa-eye'
+      },
+      {
+        id: 'botas_da_agilidade', name: 'Botas da agilidade', category: 'Mobilidade',
+        lanes: ['Rota Superior', 'Selva', 'Meio', 'Atirador', 'Suporte'],
+        summary: 'Calçado intermediário de mobilidade focado em velocidade de deslocamento.',
+        purpose: 'Facilitar rotações, perseguições e reposicionamento.',
+        howToUse: 'Compre para ganhar ritmo de mapa.',
+        whenUse: 'Quando precisar circular mais rápido pelo mapa.',
+        whenNotUse: 'Quando precisar de resistência mágica/CC ou defesa específica.',
+        howToCounter: 'Use lentidão e controle de grupo.',
+        accent: '#34d399', icon: 'fa-shoe-prints'
+      },
+      {
+        id: 'botas_da_destreza', name: 'Botas da destreza', category: 'Mobilidade',
+        lanes: ['Atirador', 'Selva'],
+        summary: 'Calçado intermediário de mobilidade com foco em velocidade de ataque.',
+        purpose: 'Acelerar ataques básicos junto da mobilidade.',
+        howToUse: 'Use em atiradores e caçadores de ataque básico.',
+        whenUse: 'Quando o foco for DPS de ataque básico.',
+        whenNotUse: 'Em magos ou tanques puros.',
+        howToCounter: 'Use redução de velocidade de ataque e armadura.',
+        accent: '#facc15', icon: 'fa-shoe-prints'
+      },
+      {
+        id: 'botas_da_fortitude', name: 'Botas da fortitude', category: 'Mobilidade',
+        lanes: ['Rota Superior', 'Suporte', 'Selva'],
+        summary: 'Calçado intermediário de mobilidade com foco em defesa física.',
+        purpose: 'Ajudar contra dano físico e ataques básicos.',
+        howToUse: 'Compre contra rotas ou caçadores físicos.',
+        whenUse: 'Quando o dano físico estiver pressionando.',
+        whenNotUse: 'Contra composições quase totalmente mágicas.',
+        howToCounter: 'Use dano mágico.',
+        accent: '#38bdf8', icon: 'fa-shoe-prints'
+      },
+      {
+        id: 'botas_da_tranquilidade', name: 'Botas da tranquilidade', category: 'Mobilidade',
+        lanes: ['Suporte', 'Meio', 'Rota Superior'],
+        summary: 'Calçado intermediário de mobilidade com foco em ritmo e recuperação/apoio.',
+        purpose: 'Manter fluxo de movimentação e suporte.',
+        howToUse: 'Use em suportes ou rotas que priorizam ritmo.',
+        whenUse: 'Em rotações frequentes.',
+        whenNotUse: 'Quando precisar de defesa específica pesada.',
+        howToCounter: 'Pressão em rota e controle.',
+        accent: '#2dd4bf', icon: 'fa-shoe-prints'
+      },
+      {
+        id: 'botas_do_arcano', name: 'Botas do arcano', category: 'Mobilidade',
+        lanes: ['Meio'],
+        summary: 'Calçado intermediário de mobilidade voltado a magos e penetração/dano mágico.',
+        purpose: 'Potencializar o dano mágico inicial e médio.',
+        howToUse: 'Use em magos de explosão ou poke.',
+        whenUse: 'Quando buscar mais dano mágico.',
+        whenNotUse: 'Em heróis físicos ou tanques.',
+        howToCounter: 'Use resistência mágica.',
+        accent: '#c084fc', icon: 'fa-shoe-prints'
       }
     ];
 
@@ -1322,13 +2299,13 @@
         summary: 'Mayene é uma guerreira versátil de combos ágeis, boa capacidade de duelo e forte adaptação em lutas médias.',
         tank: ['Botas da Resistência', 'Capa Abrasante', 'Olho da Fênix', 'Premonição', 'Machado do Tormento'],
         damage: ['Machado do Tormento', 'Botas da Resistência', 'Capa Abrasante', 'Olho da Fênix', 'Premonição'],
-        hybrid: ['Machado do Tormento', 'Botas da Resistência', 'Olho da Fênix', 'Capa Abrasante', 'Premonição']
+        hybrid: ['Machado do Tormento', 'Botas da Resistência', 'Capa Abrasante', 'Olho da Fênix', 'Premonição']
       },
       'guan yu': {
         summary: 'Guan Yu é um guerreiro montado de alta mobilidade que quebra formações inimigas com cargas e pressão constante.',
         tank: ['Botas da Resistência', 'Premonição', 'Olho da Fênix', 'Capa Abrasante', 'Machado do Tormento'],
         damage: ['Machado do Tormento', 'Botas da Resistência', 'Capa Abrasante', 'Olho da Fênix', 'Premonição'],
-        hybrid: ['Machado do Tormento', 'Botas da Resistência', 'Olho da Fênix', 'Premonição', 'Capa Abrasante']
+        hybrid: ['Machado do Tormento', 'Botas da Resistência', 'Capa Abrasante', 'Olho da Fênix', 'Premonição']
       },
       'fuzi': {
         summary: 'Fuzi é um duelista de pressão lateral e prisão de alvo único, forte para dividir o mapa e neutralizar ameaças isoladas.',
@@ -1572,33 +2549,6 @@
       }
     ];
 
-    const KOALA_GUIDE_STEPS = [
-      {
-        heading: 'Bem-vindo à HoK Academy Pro!',
-        body: 'Eu sou o Coala Gamer! Este site foi feito para treinar seu macro, micro, builds e leitura de jogo até o topo. Use o botão Voltar no topo sempre que quiser navegar sem sair da página.'
-      },
-      {
-        heading: 'Olha a aba 3. Rotas!',
-        body: 'Estou apontando para a aba 3. Rotas: lá você encontra o guia completo de Rota Superior, Selva, Meio, Atirador e Suporte — rotação, farm, callouts, foco em TF e o que fazer ou evitar.'
-      },
-      {
-        heading: 'Heróis, Tier List e Builds',
-        body: 'Na aba 1. Heróis você vê heróis aleatórios ou filtra por rota; na 2. Tier List compara o meta BR e Chinês (KPL); na 4 e 5 você estuda itens e busca builds pelo nome completo do herói.'
-      },
-      {
-        heading: 'Treino: Aquecer & Prova',
-        body: 'Na aba 6. Treino você faz o Aquecimento (15 questões A–E com nota e XP) ou a Prova (20 questões dissertativas de nível competitivo valendo 20 XP por acerto).'
-      },
-      {
-        heading: 'XP Diário, Nível 20 e Companheiro',
-        body: 'Explorar 5+ itens em uma aba libera +50 XP diário. A cada nível o XP exigido sobe +50, e ao alcançar o Nível 20 você libera o Companheiro (Pet) para cuidar, dar banho e equipar acessórios!'
-      },
-      {
-        heading: 'Anotações, Música e Papel de Parede',
-        body: 'Use Anotações para salvar ou baixar estudos, Música para ouvir pastas de áudio (com 10 min em segundo plano) e Papel de Parede para personalizar o fundo no celular ou computador.'
-      }
-    ];
-
     const PET_ACCESSORIES = [
       { id: 'fita_ouro', name: 'Fita de Campeão', cost: 15, badge: '🎗️' },
       { id: 'oculos_pro', name: 'Óculos Tático', cost: 20, badge: '🕶️' },
@@ -1608,47 +2558,88 @@
     ];
 
     // =========================================================================
-    // 4. PORTRAIT & ITEM VISUAL RENDERERS (SAFE SVG + CUSTOM URL FALLBACK)
+    // 5. SINGLE REPRESENTATIVE PHOTO PER ENTITY TYPE (HUMANO / ANIMAL / ROBÔ)
     // =========================================================================
-    function getRoutePalette(route) {
-      if (route === 'Rota Superior') return { a: '#451a03', b: '#92400e', accent: '#fbbf24', tag: 'CLASH' };
-      if (route === 'Selva') return { a: '#022c22', b: '#047857', accent: '#34d399', tag: 'JUNGLE' };
-      if (route === 'Meio') return { a: '#2e1065', b: '#6d28d9', accent: '#c084fc', tag: 'MID' };
-      if (route === 'Atirador') return { a: '#422006', b: '#b45309', accent: '#fde047', tag: 'FARM' };
-      return { a: '#082f49', b: '#0369a1', accent: '#38bdf8', tag: 'ROAM' };
-    }
+    function buildEntityPhotoDataUrl(entityType) {
+      const normalized = String(entityType || 'humano').toLowerCase();
+      if (normalized === 'robo' || normalized === 'robô') {
+        const svgRobo = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" width="240" height="150">
+            <defs>
+              <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#082f49" />
+                <stop offset="100%" stop-color="#1e1b4b" />
+              </linearGradient>
+            </defs>
+            <rect width="240" height="150" rx="14" fill="url(#rb)" />
+            <line x1="120" y1="18" x2="120" y2="38" stroke="#22d3ee" stroke-width="3" />
+            <circle cx="120" cy="15" r="5" fill="#f5d061" />
+            <rect x="82" y="38" width="76" height="56" rx="12" fill="#0f172a" stroke="#22d3ee" stroke-width="3" />
+            <circle cx="104" cy="64" r="8" fill="#22d3ee" />
+            <circle cx="136" cy="64" r="8" fill="#22d3ee" />
+            <rect x="98" y="80" width="44" height="6" rx="3" fill="#f5d061" />
+            <rect x="74" y="100" width="92" height="36" rx="10" fill="#1e293b" stroke="#f5d061" stroke-width="2" />
+            <text x="120" y="123" text-anchor="middle" fill="#fde68a" font-family="Inter, sans-serif" font-size="11" font-weight="800">TIPO: ROBÔ / MECÂNICO</text>
+          </svg>
+        `.trim();
+        return `data:image/svg+xml;utf8,${encodeURIComponent(svgRobo)}`;
+      }
 
-    function buildHeroSvgFallback(hero) {
-      const pal = getRoutePalette(hero.route);
-      const initials = String(hero.name || 'HK')
-        .split(/\s+/)
-        .map(w => w[0] || '')
-        .join('')
-        .slice(0, 2)
-        .toUpperCase();
-      const safeName = String(hero.name || 'Herói').replace(/[<>&"]/g, '');
-      const svg = `
+      if (normalized === 'animal') {
+        const svgAnimal = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" width="240" height="150">
+            <defs>
+              <linearGradient id="an" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#064e3b" />
+                <stop offset="100%" stop-color="#115e59" />
+              </linearGradient>
+            </defs>
+            <rect width="240" height="150" rx="14" fill="url(#an)" />
+            <polygon points="88,48 76,24 104,40" fill="#34d399" stroke="#06281e" stroke-width="2.5" />
+            <polygon points="152,48 164,24 136,40" fill="#34d399" stroke="#06281e" stroke-width="2.5" />
+            <ellipse cx="120" cy="68" rx="34" ry="28" fill="#a7f3d0" stroke="#06281e" stroke-width="3" />
+            <circle cx="107" cy="64" r="5" fill="#06281e" />
+            <circle cx="133" cy="64" r="5" fill="#06281e" />
+            <ellipse cx="120" cy="75" rx="6" ry="4.5" fill="#06281e" />
+            <rect x="74" y="102" width="92" height="34" rx="10" fill="#022c22" stroke="#34d399" stroke-width="2" />
+            <text x="120" y="123" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="11" font-weight="800">TIPO: ANIMAL / CRIATURA</text>
+          </svg>
+        `.trim();
+        return `data:image/svg+xml;utf8,${encodeURIComponent(svgAnimal)}`;
+      }
+
+      const svgHuman = `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" width="240" height="150">
           <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${pal.a}" />
-              <stop offset="100%" stop-color="${pal.b}" />
+            <linearGradient id="hm" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#451a03" />
+              <stop offset="100%" stop-color="#78350f" />
             </linearGradient>
           </defs>
-          <rect width="240" height="150" rx="14" fill="url(#g)" />
-          <circle cx="120" cy="60" r="34" fill="rgba(7,9,15,0.48)" stroke="${pal.accent}" stroke-width="2.5" />
-          <text x="120" y="69" text-anchor="middle" fill="#ffffff" font-family="Cinzel, Georgia, serif" font-size="25" font-weight="900">${initials}</text>
-          <text x="120" y="118" text-anchor="middle" fill="${pal.accent}" font-family="Inter, sans-serif" font-size="14" font-weight="800">${safeName}</text>
-          <text x="120" y="137" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" font-weight="700">${pal.tag} • HOK BR</text>
+          <rect width="240" height="150" rx="14" fill="url(#hm)" />
+          <circle cx="120" cy="60" r="25" fill="#fed7aa" stroke="#291206" stroke-width="3" />
+          <path d="M 95 54 Q 120 26 145 54" fill="#f5d061" stroke="#291206" stroke-width="2.5" />
+          <circle cx="111" cy="62" r="4" fill="#291206" />
+          <circle cx="129" cy="62" r="4" fill="#291206" />
+          <path d="M 113 72 Q 120 78 127 72" fill="none" stroke="#291206" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="74" y="102" width="92" height="34" rx="10" fill="#291206" stroke="#f5d061" stroke-width="2" />
+          <text x="120" y="123" text-anchor="middle" fill="#fde68a" font-family="Inter, sans-serif" font-size="11" font-weight="800">TIPO: HUMANO</text>
         </svg>
       `.trim();
-      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svgHuman)}`;
+    }
+
+    function getEntityTypeLabel(entityType) {
+      const n = String(entityType || 'humano').toLowerCase();
+      if (n === 'robo' || n === 'robô') return 'Robô';
+      if (n === 'animal') return 'Animal';
+      return 'Humano';
     }
 
     function renderHeroPortrait(hero, sizeClass = 'h-36 w-full', roundedClass = 'rounded-xl') {
       try {
         const customUrl = customPortraits[hero.id];
-        const fallbackSrc = buildHeroSvgFallback(hero);
+        const fallbackSrc = buildEntityPhotoDataUrl(hero.entityType);
         const imgSrc = customUrl || fallbackSrc;
         return `
           <div class="relative ${sizeClass} ${roundedClass} overflow-hidden border border-gold-500/35 bg-slate-950 select-none shrink-0">
@@ -1657,7 +2648,7 @@
               alt="${hero.name}"
               loading="lazy"
               onerror="this.onerror=null; this.src='${fallbackSrc}';"
-              class="w-full h-full object-cover object-top"
+              class="w-full h-full object-cover object-center"
             />
           </div>
         `;
@@ -1696,7 +2687,7 @@
     }
 
     // =========================================================================
-    // 5. XP, LEVELING, DAILY RESET & NAVIGATION
+    // 6. XP, LEVELING, DAILY RESET & NAVIGATION
     // =========================================================================
     function getXpNeededForLevel(level) {
       return 100 + Math.max(0, level - 1) * 50;
@@ -1833,20 +2824,18 @@
           closeCenterModal();
           return;
         }
-        const koala = document.getElementById('koala-modal');
-        if (koala && !koala.classList.contains('hidden')) {
-          closeKoalaModal(false);
-          return;
-        }
         if (state.history.length > 1) {
           state.history.pop();
           const prev = state.history[state.history.length - 1] || 'inicio';
           selectTab(prev, false);
-        } else if (state.activeTab !== 'inicio') {
-          selectTab('inicio', false);
-        } else {
-          showToast('Você já está na aba Início (sem sair do site).');
+          return;
         }
+        if (state.activeTab !== 'inicio') {
+          selectTab('inicio', false);
+          return;
+        }
+        // Already at root home: apply 3x back exit protection rule
+        registerBackAttemptForExitGuard();
       } catch (err) {
         selectTab('inicio', false);
       }
@@ -1888,6 +2877,10 @@
         setText('hud-total-xp', String(state.totalXp));
         setText('hud-saved-badge', String(state.savedNotes.length));
 
+        const p = state.profile || {};
+        const cInfo = COUNTRY_CATALOG[p.country] || COUNTRY_CATALOG.BR;
+        setText('hud-player-badge', p.username ? `• ${cInfo.flag} ${p.username}` : '');
+
         const fill = document.getElementById('hud-xp-fill');
         if (fill) fill.style.width = `${pct}%`;
 
@@ -1921,7 +2914,7 @@
     }
 
     // =========================================================================
-    // 6. TAB RENDERERS (ALL 10 TABS)
+    // 7. TAB RENDERERS (ALL 10 TABS — CLEAN MENU WITHOUT DUMPING TAB CONTENT)
     // =========================================================================
     function renderCurrentTab() {
       const container = document.getElementById('active-tab-container');
@@ -1983,7 +2976,8 @@
           normalizeText(h.name).includes(q) ||
           normalizeText(h.cnName).includes(q) ||
           normalizeText(h.route).includes(q) ||
-          normalizeText(h.role).includes(q)
+          normalizeText(h.role).includes(q) ||
+          normalizeText(h.entityType).includes(q)
         );
       }
       if (heroLaneFilter === 'Aleatórios') {
@@ -2056,6 +3050,9 @@
                       <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/85 border border-gold-400/35 text-[10px] font-bold text-gold-300">
                         ${h.route}
                       </span>
+                      <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-slate-950/85 border border-cyan-400/35 text-[10px] font-bold text-cyan-300">
+                        ${getEntityTypeLabel(h.entityType)}
+                      </span>
                     </div>
                     <div>
                       <div class="flex items-center justify-between gap-2">
@@ -2110,7 +3107,8 @@
             <div class="space-y-2 flex-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">${h.route}</span>
-                <span class="text-xs font-bold text-cyan-300">${h.role}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold">${getEntityTypeLabel(h.entityType)}</span>
+                <span class="text-xs font-bold text-amber-200">${h.role}</span>
               </div>
               <p class="text-xs sm:text-sm text-slate-200 leading-relaxed"><strong>Estilo:</strong> ${h.style}</p>
               <p class="text-xs sm:text-sm text-slate-300 leading-relaxed"><strong>História:</strong> ${h.lore}</p>
@@ -2191,7 +3189,7 @@
       `);
     }
 
-    // --- TAB 2: TIER LIST (S+, S, A, B, C + BR vs CN + AUGRAN IN SELVA) ---
+    // --- TAB 2: TIER LIST ---
     function renderTierRows(ranksObj, badgeStyles, filterNorm) {
       const bandLabels = {
         'S+': 'Meta Dominante',
@@ -2388,7 +3386,7 @@
           <div class="hok-panel rounded-2xl p-5">
             <h2 class="font-display font-bold text-xl sm:text-2xl gold-title">Guia Competitivo &amp; Top Servidor por Rota</h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">
-              Clique em qualquer uma das 5 rotas para abrir a tela completa com funcionamento, objetivo principal, erros comuns, comportamento em TF, comunicação, foco de alvo e evolução.
+              Clique em qualquer uma das 5 rotas para abrir a tela completa com funcionamento, objetivo principal, limpeza de wave e regras de troca/dano, erros comuns, comportamento em TF, comunicação, foco de alvo e evolução.
             </p>
           </div>
 
@@ -2425,6 +3423,11 @@
           <div class="p-4 rounded-xl bg-slate-950/90 border border-gold-500/30 space-y-2">
             <p class="text-xs font-extrabold uppercase text-gold-400">Objetivo Principal</p>
             <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${lane.objective}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-950/25 border border-amber-500/30 space-y-1.5">
+            <p class="text-xs font-extrabold uppercase text-amber-300">Limpeza de Wave &amp; Regras Ilustrativas de Troca/Dano</p>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${lane.waveAndDamageRules}</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2647,7 +3650,7 @@
 
     // --- TAB 5: PESQUISA DE BUILDS POR NOME (EXACT FULL NAME ONLY) ---
     function buildExactSearchTabHTML() {
-      const sampleNames = ['Biron', 'Dharma', 'Mayene', 'Guan Yu', 'Fuzi', 'Augran', 'Pei', 'Angela', 'Mai Shiranui', 'Loong', 'Marco Polo', 'Liu Shan'];
+      const sampleNames = ['Biron', 'Dharma', 'Mayene', 'Guan Yu', 'Fuzi', 'Umbrosa', 'Augran', 'Pei', 'Lam', 'Angela', 'Mai Shiranui', 'Loong', 'Marco Polo', 'Liu Shan', 'Dolia'];
 
       return `
         <section class="space-y-5">
@@ -2754,7 +3757,7 @@
       renderCurrentTab();
     }
 
-    // --- TAB 6: TREINO (AQUECER 15 Q A-E + PROVA 20 Q ESCRITAS) ---
+    // --- TAB 6: TREINO ---
     function prepareAquecerSet() {
       aquecerQuestions = [...AQUECER_BANK]
         .sort(() => Math.random() - 0.5)
@@ -3011,7 +4014,7 @@
       renderCurrentTab();
     }
 
-    // --- TAB 7: ANOTAÇÕES (SALVAR NO SITE OU BAIXAR .TXT) ---
+    // --- TAB 7: ANOTAÇÕES ---
     function buildAnotacoesTabHTML() {
       const lanes = ['Rota Superior', 'Selva', 'Meio', 'Atirador', 'Suporte'];
       return `
@@ -3184,7 +4187,7 @@
       openSavedNotesModal();
     }
 
-    // --- TAB 8: MÚSICA (PASTA / ATÉ 100 MÚSICAS + 10 MIN 2º PLANO) ---
+    // --- TAB 8: MÚSICA ---
     function buildMusicaTabHTML() {
       const currentTrack = audioTracks[currentTrackIndex] || null;
       const audioEl = document.getElementById('audio-engine');
@@ -3376,15 +4379,14 @@
           try {
             const audio = document.getElementById('audio-engine');
             if (!audio || audio.paused) return;
-            bgSessionRemainingSec -= 1;
+            bgSessionRemainingSec = Math.max(0, bgSessionRemainingSec - 1);
+            setText('mini-audio-bg-timer', `2º Plano: ${formatSecondsMMSS(bgSessionRemainingSec)}`);
             if (bgSessionRemainingSec <= 0) {
-              bgSessionRemainingSec = 0;
               audio.pause();
               clearInterval(bgSessionInterval);
-              bgSessionInterval = null;
-              showToast('Tempo de 10 minutos em segundo plano concluído. Retome no player quando quiser.');
+              showToast('Limite de 10 minutos de reprodução contínua em segundo plano atingido.');
+              refreshAudioBars();
             }
-            refreshAudioBars();
           } catch (e) {}
         }, 1000);
       } catch (err) {}
@@ -3396,13 +4398,17 @@
         const audio = document.getElementById('audio-engine');
         const track = audioTracks[currentTrackIndex];
 
-        if (!bar) return;
         if (!track || !audio || !audio.src) {
-          bar.classList.add('hidden');
+          if (bar) bar.classList.add('hidden');
           return;
         }
 
-        bar.classList.remove('hidden');
+        if (bar && state.activeTab !== 'musica') {
+          bar.classList.remove('hidden');
+        } else if (bar && state.activeTab === 'musica') {
+          bar.classList.add('hidden');
+        }
+
         setText('mini-audio-track', track.name);
         setText('mini-audio-bg-timer', `2º Plano: ${formatSecondsMMSS(bgSessionRemainingSec)}`);
         const miniBtn = document.getElementById('mini-audio-play-btn');
@@ -3412,70 +4418,22 @@
       } catch (err) {}
     }
 
-    // --- TAB 9: PAPEL DE PAREDE (CELULAR / COMPUTADOR + VISIBILIDADE) ---
-    function isMobileViewport() {
-      return window.innerWidth <= 768;
-    }
-
-    function applyWallpaperStyles() {
-      try {
-        const layer = document.getElementById('wallpaper-layer');
-        const mobilePref = isMobileViewport();
-        const chosenUrl = mobilePref
-          ? (state.wallpaper.mobile || state.wallpaper.desktop)
-          : (state.wallpaper.desktop || state.wallpaper.mobile);
-
-        if (layer) {
-          layer.style.backgroundImage = chosenUrl ? `url("${chosenUrl}")` : 'none';
-          layer.style.backgroundSize = mobilePref ? 'cover' : 'cover';
-          layer.style.backgroundPosition = mobilePref ? 'center center' : 'center top';
-        }
-
-        const overlayAlpha = Number(state.wallpaper.overlay ?? 0.72);
-        const panelAlpha = Number(state.wallpaper.panel ?? 0.72);
-        const cardAlpha = Math.min(0.95, panelAlpha + 0.06);
-        const blurPx = Number(state.wallpaper.blur ?? 4);
-
-        document.documentElement.style.setProperty('--bg-overlay', `rgba(7, 9, 15, ${overlayAlpha})`);
-        document.documentElement.style.setProperty('--panel-opacity', String(panelAlpha));
-        document.documentElement.style.setProperty('--card-opacity', String(cardAlpha));
-        document.documentElement.style.setProperty('--bg-blur', `${blurPx}px`);
-      } catch (err) {}
-    }
-
-    function toggleWallpaperInspection(forceState) {
-      try {
-        const next = typeof forceState === 'boolean'
-          ? forceState
-          : !document.body.classList.contains('inspect-wallpaper');
-
-        document.body.classList.toggle('inspect-wallpaper', next);
-        const label = document.getElementById('quick-wallpaper-label');
-        const icon = document.getElementById('quick-wallpaper-icon');
-        if (label) label.textContent = next ? 'Mostrar Site' : 'Ver Papel de Parede';
-        if (icon) icon.className = next ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
-      } catch (err) {}
-    }
-
+    // --- TAB 9: PAPEL DE PAREDE ---
     function buildWallpaperTabHTML() {
-      const deviceLabel = isMobileViewport() ? 'Celular (Mobile)' : 'Computador (Desktop)';
-      const activeUrl = isMobileViewport()
-        ? (state.wallpaper.mobile || state.wallpaper.desktop)
-        : (state.wallpaper.desktop || state.wallpaper.mobile);
-
+      const wp = state.wallpaper;
       return `
         <section class="space-y-5">
-          <div class="hok-panel rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="hok-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-display font-bold text-xl sm:text-2xl gold-title">Papel de Parede (Celular &amp; Computador)</h2>
+              <h2 class="font-display font-bold text-xl sm:text-2xl gold-title">Papel de Parede &amp; Nitidez da Tela</h2>
               <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                Aparelho detectado: <strong class="text-cyan-300">${deviceLabel}</strong>. Adapta automaticamente o enquadramento entre celular e computador e permite ajustar a visibilidade.
+                Defina imagens para <strong>PC/Desktop</strong> e <strong>Celular/Mobile</strong>, ajuste opacidade/desfoque e use <strong>Ver Papel de Parede</strong> para inspecionar a imagem limpa.
               </p>
             </div>
             <button
               type="button"
               onclick="toggleWallpaperInspection()"
-              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-obsidian font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-lg"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-obsidian font-extrabold text-xs sm:text-sm shadow-lg"
             >
               <i class="fa-solid fa-eye mr-1.5"></i> Ver Papel de Parede
             </button>
@@ -3483,211 +4441,294 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="hok-card rounded-2xl p-5 space-y-3">
-              <h3 class="font-bold text-sm sm:text-base text-gold-300">📱 Papel de Parede para Celular</h3>
-              <label class="inline-block px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white cursor-pointer">
-                Escolher Imagem Mobile
-                <input type="file" accept="image/*" onchange="onWallpaperFileUpload(event, 'mobile')" class="hidden" />
+              <h3 class="font-bold text-base text-gold-300"><i class="fa-solid fa-desktop mr-1.5"></i> Papel de Parede — PC / Desktop</h3>
+              <input
+                type="url"
+                value="${wp.desktop || ''}"
+                onchange="setWallpaperUrl('desktop', this.value)"
+                placeholder="Cole URL da imagem para PC..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:border-gold-400 focus:outline-none"
+              />
+              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-200 cursor-pointer">
+                <i class="fa-solid fa-upload"></i> Enviar Arquivo (PC)
+                <input type="file" accept="image/*" onchange="onWallpaperFileUpload(event, 'desktop')" class="hidden" />
               </label>
-              <p class="text-[11px] text-slate-400">${state.wallpaper.mobile ? 'Imagem mobile configurada.' : 'Nenhuma imagem mobile enviada.'}</p>
             </div>
 
             <div class="hok-card rounded-2xl p-5 space-y-3">
-              <h3 class="font-bold text-sm sm:text-base text-cyan-300">💻 Papel de Parede para Computador</h3>
-              <label class="inline-block px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white cursor-pointer">
-                Escolher Imagem Desktop
-                <input type="file" accept="image/*" onchange="onWallpaperFileUpload(event, 'desktop')" class="hidden" />
+              <h3 class="font-bold text-base text-cyan-300"><i class="fa-solid fa-mobile-screen-button mr-1.5"></i> Papel de Parede — Celular / Mobile</h3>
+              <input
+                type="url"
+                value="${wp.mobile || ''}"
+                onchange="setWallpaperUrl('mobile', this.value)"
+                placeholder="Cole URL da imagem para Celular..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:border-cyan-400 focus:outline-none"
+              />
+              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-200 cursor-pointer">
+                <i class="fa-solid fa-upload"></i> Enviar Arquivo (Celular)
+                <input type="file" accept="image/*" onchange="onWallpaperFileUpload(event, 'mobile')" class="hidden" />
               </label>
-              <p class="text-[11px] text-slate-400">${state.wallpaper.desktop ? 'Imagem desktop configurada.' : 'Nenhuma imagem desktop enviada.'}</p>
             </div>
           </div>
 
           <div class="hok-card rounded-2xl p-5 space-y-4">
-            <h3 class="font-bold text-sm sm:text-base text-white">Visibilidade &amp; Transparência do Fundo</h3>
-
+            <h3 class="font-bold text-base text-white">Ajustes Visuais &amp; Transparência</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <div class="space-y-1.5">
-                <div class="flex justify-between">
-                  <span class="text-slate-300 font-semibold">Camada Escura</span>
-                  <span class="font-mono text-gold-300">${Math.round((state.wallpaper.overlay ?? 0.72) * 100)}%</span>
-                </div>
-                <input
-                  type="range" min="0.10" max="0.92" step="0.02"
-                  value="${state.wallpaper.overlay ?? 0.72}"
-                  oninput="updateWallpaperSlider('overlay', this.value)"
-                  class="w-full accent-gold-400"
-                />
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">Escurecimento do Fundo (${Math.round(wp.overlay * 100)}%)</label>
+                <input type="range" min="0.1" max="0.95" step="0.02" value="${wp.overlay}" oninput="updateWallpaperVisual('overlay', this.value)" class="w-full accent-gold-400" />
               </div>
-
-              <div class="space-y-1.5">
-                <div class="flex justify-between">
-                  <span class="text-slate-300 font-semibold">Opacidade dos Painéis</span>
-                  <span class="font-mono text-cyan-300">${Math.round((state.wallpaper.panel ?? 0.72) * 100)}%</span>
-                </div>
-                <input
-                  type="range" min="0.25" max="0.95" step="0.02"
-                  value="${state.wallpaper.panel ?? 0.72}"
-                  oninput="updateWallpaperSlider('panel', this.value)"
-                  class="w-full accent-cyan-400"
-                />
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">Transparência dos Painéis (${Math.round(wp.panel * 100)}%)</label>
+                <input type="range" min="0.2" max="0.96" step="0.02" value="${wp.panel}" oninput="updateWallpaperVisual('panel', this.value)" class="w-full accent-cyan-400" />
               </div>
-
-              <div class="space-y-1.5">
-                <div class="flex justify-between">
-                  <span class="text-slate-300 font-semibold">Desfoque (Blur)</span>
-                  <span class="font-mono text-emerald-300">${state.wallpaper.blur ?? 4}px</span>
-                </div>
-                <input
-                  type="range" min="0" max="16" step="1"
-                  value="${state.wallpaper.blur ?? 4}"
-                  oninput="updateWallpaperSlider('blur', this.value)"
-                  class="w-full accent-emerald-400"
-                />
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">Desfoque Vidro (${wp.blur}px)</label>
+                <input type="range" min="0" max="16" step="1" value="${wp.blur}" oninput="updateWallpaperVisual('blur', this.value)" class="w-full accent-gold-400" />
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="applyWallpaperPreset('nítido')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-200">
-                  Fundo Bem Visível
-                </button>
-                <button type="button" onclick="applyWallpaperPreset('equilibrado')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-gold-200">
-                  Equilibrado
-                </button>
-                <button type="button" onclick="clearWallpaperImages()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-bold">
-                  Limpar Imagens
-                </button>
-              </div>
-              <span class="text-[11px] text-slate-400">${activeUrl ? 'Papel de parede ativo.' : 'Sem imagem carregada.'}</span>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button type="button" onclick="clearWallpapers()" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-bold">
+                Limpar Papéis de Parede
+              </button>
             </div>
           </div>
         </section>
       `;
     }
 
-    function onWallpaperFileUpload(event, targetKey) {
+    function applyWallpaperStyles() {
       try {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            state.wallpaper[targetKey] = String(reader.result || '');
-            state.wallpaper.overlay = Math.min(Number(state.wallpaper.overlay ?? 0.72), 0.56);
-            state.wallpaper.panel = Math.min(Number(state.wallpaper.panel ?? 0.72), 0.58);
-            trackTabStudy('papel_parede', `upload_${targetKey}`);
-            saveState();
-            applyWallpaperStyles();
-            renderCurrentTab();
-            showToast('Papel de parede aplicado com transparência ajustada!');
-          } catch (e) {
-            surfaceRuntimeError('aplicação de papel de parede');
+        const wp = state.wallpaper;
+        const isMobileViewport = window.innerWidth < 768;
+        const chosenUrl = isMobileViewport ? (wp.mobile || wp.desktop) : (wp.desktop || wp.mobile);
+        const layer = document.getElementById('wallpaper-layer');
+
+        if (layer) {
+          if (chosenUrl) {
+            layer.style.backgroundImage = `url("${chosenUrl}")`;
+            layer.style.backgroundPosition = isMobileViewport ? 'center center' : 'center top';
+          } else {
+            layer.style.backgroundImage = `
+              radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.16), transparent 40%),
+              radial-gradient(circle at 80% 30%, rgba(6, 182, 212, 0.16), transparent 45%),
+              linear-gradient(160deg, #07090f 0%, #0d1526 55%, #07090f 100%)
+            `;
           }
-        };
-        reader.onerror = () => surfaceRuntimeError('leitura de imagem de fundo');
-        reader.readAsDataURL(file);
+        }
+
+        const root = document.documentElement;
+        root.style.setProperty('--bg-overlay', `rgba(7, 9, 15, ${wp.overlay})`);
+        root.style.setProperty('--panel-opacity', String(wp.panel));
+        root.style.setProperty('--card-opacity', String(Math.min(0.98, Number(wp.panel) + 0.06)));
+        root.style.setProperty('--bg-blur', `${wp.blur}px`);
       } catch (err) {}
     }
 
-    function updateWallpaperSlider(key, val) {
-      state.wallpaper[key] = Number(val);
+    function setWallpaperUrl(target, url) {
+      state.wallpaper[target] = (url || '').trim();
+      trackTabStudy('papel_parede', `url_${target}`);
+      saveState();
+      applyWallpaperStyles();
+      showToast(`Papel de parede (${target === 'desktop' ? 'PC' : 'Celular'}) atualizado!`);
+    }
+
+    function onWallpaperFileUpload(event, target) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.wallpaper[target] = String(reader.result || '');
+        trackTabStudy('papel_parede', `file_${target}`);
+        saveState();
+        applyWallpaperStyles();
+        if (state.activeTab === 'papel_parede') renderCurrentTab();
+        showToast(`Imagem aplicada ao papel de parede (${target === 'desktop' ? 'PC' : 'Celular'})!`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateWallpaperVisual(prop, val) {
+      state.wallpaper[prop] = Number(val);
       saveState();
       applyWallpaperStyles();
       if (state.activeTab === 'papel_parede') renderCurrentTab();
     }
 
-    function applyWallpaperPreset(preset) {
-      if (preset === 'nítido') {
-        state.wallpaper.overlay = 0.42;
-        state.wallpaper.panel = 0.45;
-        state.wallpaper.blur = 2;
-      } else {
-        state.wallpaper.overlay = 0.72;
-        state.wallpaper.panel = 0.72;
-        state.wallpaper.blur = 4;
-      }
-      saveState();
-      applyWallpaperStyles();
-      renderCurrentTab();
-      showToast(`Ajuste "${preset}" aplicado.`);
-    }
-
-    function clearWallpaperImages() {
+    function clearWallpapers() {
       state.wallpaper.desktop = '';
       state.wallpaper.mobile = '';
       saveState();
       applyWallpaperStyles();
       renderCurrentTab();
-      showToast('Imagens de fundo removidas.');
+      showToast('Papéis de parede removidos.');
     }
 
-    // --- TAB 10: INÍCIO (CATALOG + COALA GAMER GUIDE) ---
-    function buildInicioTabHTML() {
-      const cats = ['Todos', 'Competitivo', 'Rotação', 'Luta em Equipe', 'Luta Solo', 'Ranqueada'];
-      const q = normalizeText(catalogSearchQuery);
-      const filtered = CATALOG_TOPICS.filter(c => {
-        const catOk = catalogCategoryFilter === 'Todos' || c.category === catalogCategoryFilter;
-        const qOk = !q || normalizeText(c.title).includes(q) || normalizeText(c.summary).includes(q) || normalizeText(c.detail).includes(q);
+    function toggleWallpaperInspection(forceState) {
+      try {
+        const nextInspect = typeof forceState === 'boolean'
+          ? forceState
+          : !document.body.classList.contains('inspect-wallpaper');
+        document.body.classList.toggle('inspect-wallpaper', nextInspect);
+
+        const icon = document.getElementById('quick-wallpaper-icon');
+        const label = document.getElementById('quick-wallpaper-label');
+        if (nextInspect) {
+          if (icon) icon.className = 'fa-solid fa-eye-slash';
+          if (label) label.textContent = 'Mostrar Site';
+        } else {
+          if (icon) icon.className = 'fa-solid fa-eye';
+          if (label) label.textContent = 'Ver Papel de Parede';
+        }
+      } catch (err) {}
+    }
+
+    // --- TAB 10: INÍCIO (CLEAN MENU + KOALA PIMPOLHO EXPLAINING HOW THE SITE WORKS) ---
+    function getKoalaGreetingPhrase() {
+      const g = (state.profile && state.profile.gender) || 'Não informado';
+      const prefix = g === 'Feminino'
+        ? 'Olá minha jogadora,'
+        : (g === 'Masculino' ? 'Olá meu jogador,' : 'Olá,');
+      return `${prefix} sou o Koala Pimpolho, e estou aqui para te orientar e ajudar.`;
+    }
+
+    function speakKoalaWelcome() {
+      try {
+        if (!state.koalaVoiceEnabled || typeof window.speechSynthesis === 'undefined') return;
+        const phrase = getKoalaGreetingPhrase();
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(phrase);
+        utt.lang = 'pt-BR';
+        utt.rate = 1.0;
+        window.speechSynthesis.speak(utt);
+      } catch (err) {}
+    }
+
+    function toggleKoalaVoice() {
+      state.koalaVoiceEnabled = !state.koalaVoiceEnabled;
+      saveState();
+      if (state.koalaVoiceEnabled) {
+        speakKoalaWelcome();
+        showToast('Voz do Koala Pimpolho ativada.');
+      } else {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        showToast('Voz do Koala Pimpolho silenciada.');
+      }
+      renderCurrentTab();
+    }
+
+    function getFilteredCatalogTopics() {
+      return CATALOG_TOPICS.filter(t => {
+        const catOk = catalogCategoryFilter === 'Todos' || t.category === catalogCategoryFilter;
+        const q = normalizeText(catalogSearchQuery);
+        const qOk = !q || normalizeText(t.title).includes(q) || normalizeText(t.summary).includes(q) || normalizeText(t.detail).includes(q);
         return catOk && qOk;
       });
+    }
+
+    function buildInicioTabHTML() {
+      const categories = ['Todos', 'Competitivo', 'Rotação', 'Luta em Equipe', 'Luta Solo', 'Ranqueada'];
+      const topics = getFilteredCatalogTopics();
+      const greetingPhrase = getKoalaGreetingPhrase();
+      const p = state.profile || DEFAULT_STATE.profile;
+      const cInfo = COUNTRY_CATALOG[p.country] || COUNTRY_CATALOG.BR;
 
       return `
-        <section class="space-y-5">
-          <div class="hok-panel rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div class="space-y-1.5">
-              <h2 class="font-display font-bold text-xl sm:text-2xl gold-title">Início • Catálogo Tático &amp; Evolução</h2>
-              <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
-                Explore fundamentos de Competitivo, Ranqueada, Luta Solo, Luta em Equipe e Rotação. Leia ou clique em tópicos (5+ na aba liberam <strong>+50 XP diário</strong>) e evolua até o <strong>Nível 20</strong> para liberar seu Companheiro.
-              </p>
+        <section class="space-y-6">
+          <!-- Koala Pimpolho in the Main Menu Explaining How the Site Works -->
+          <div class="hok-panel rounded-2xl p-5 sm:p-6 border border-gold-400/40 flex flex-col md:flex-row items-center gap-5">
+            <div class="koala-float shrink-0">
+              ${buildKoalaSvg(112, 112)}
             </div>
-            <button
-              type="button"
-              onclick="openKoalaModal(true)"
-              class="px-4 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-xs sm:text-sm font-bold flex items-center gap-2 self-start lg:self-auto whitespace-nowrap"
-            >
-              <i class="fa-solid fa-headphones"></i> Chamar Coala Gamer
-            </button>
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-2">
-              ${cats.map(c => `
+            <div class="flex-1 space-y-2 text-center md:text-left">
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/40 text-[11px] font-extrabold text-gold-300">
+                  Koala Pimpolho • Guia do Menu Principal
+                </span>
+                <span class="text-xs text-cyan-300 font-semibold">
+                  ${cInfo.flag} ${p.username || 'Jogador'} (${p.gender || '—'})
+                </span>
+              </div>
+              <p class="text-sm sm:text-base font-bold text-white">
+                "${greetingPhrase}"
+              </p>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <strong>Como o site funciona:</strong> use as abas no topo para estudar <strong>1. Heróis</strong>, <strong>2. Tier List</strong>, <strong>3. Rotas</strong>, <strong>4. Builds</strong> (itens), <strong>5. Pesquisa de Builds por Nome</strong>, <strong>6. Treino</strong> (Aquecer e Prova), <strong>7. Anotações</strong>, <strong>8. Música</strong> e <strong>9. Papel de Parede</strong>. Estude 5+ itens por aba para resgatar <strong>+50 XP diários</strong> e alcançar o <strong>Nível 20</strong> para liberar o <strong>Companheiro (Pet)</strong>.
+              </p>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1">
                 <button
                   type="button"
-                  onclick="setCatalogCategory('${c}')"
-                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
-                    catalogCategoryFilter === c
-                      ? 'bg-gradient-to-r from-gold-400 to-amber-500 text-obsidian border-gold-300'
-                      : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-gold-400'
-                  }"
+                  onclick="speakKoalaWelcome()"
+                  class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold"
                 >
-                  ${c}
+                  <i class="fa-solid fa-volume-high mr-1"></i> Ouvir Apresentação
                 </button>
-              `).join('')}
+                <button
+                  type="button"
+                  onclick="toggleKoalaVoice()"
+                  class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold"
+                >
+                  ${state.koalaVoiceEnabled ? 'Silenciar Voz' : 'Ativar Voz'}
+                </button>
+                <button
+                  type="button"
+                  onclick="openProfileSettingsModal()"
+                  class="px-3.5 py-1.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/40 text-gold-300 text-xs font-bold"
+                >
+                  <i class="fa-solid fa-user-gear mr-1"></i> Configurações do Perfil
+                </button>
+              </div>
             </div>
+          </div>
 
+          <!-- Competitive & Progression Guide Catalog (Kept Clean in Cards) -->
+          <div class="hok-panel rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-lg sm:text-xl gold-title">Guia Competitivo &amp; Evolução Tática</h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                Clique em qualquer cartão para ler o guia completo sem poluir o menu principal.
+              </p>
+            </div>
             <input
               type="text"
               value="${catalogSearchQuery}"
               oninput="onCatalogSearchInput(this.value)"
-              placeholder="Buscar tema (dive, freeze, call, comp...)"
-              class="px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-gold-400 text-xs sm:text-sm text-white focus:outline-none w-full sm:w-72"
+              placeholder="Filtrar guia tático..."
+              class="px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-gold-400 text-xs sm:text-sm text-white focus:outline-none w-full md:w-64"
             />
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${filtered.map((item, idx) => `
-              <article onclick="openCatalogTopicModal(${idx})" class="hok-card rounded-2xl p-5 cursor-pointer flex flex-col justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            ${categories.map(c => `
+              <button
+                type="button"
+                onclick="setCatalogCategory('${c}')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                  catalogCategoryFilter === c
+                    ? 'bg-gradient-to-r from-gold-400 to-amber-500 text-obsidian border-gold-300'
+                    : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-gold-400'
+                }"
+              >
+                ${c}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${topics.map(t => `
+              <article onclick="openCatalogTopicModal('${encodeURIComponent(t.title)}')" class="hok-card rounded-2xl p-5 cursor-pointer flex flex-col justify-between gap-3">
                 <div class="space-y-2">
-                  <div class="flex items-center justify-between text-[11px]">
-                    <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 font-bold">${item.category}</span>
-                    <span class="text-cyan-300 font-semibold">${item.level}</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 text-[10px] font-extrabold">${t.category}</span>
+                    <span class="text-[11px] text-amber-300 font-semibold">${t.level}</span>
                   </div>
-                  <h3 class="font-display font-bold text-base sm:text-lg text-white">${item.title}</h3>
-                  <p class="text-xs text-slate-300 leading-relaxed">${item.summary}</p>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">${t.title}</h3>
+                  <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${t.summary}</p>
                 </div>
-                <div class="pt-2 border-t border-slate-800 text-xs font-bold text-cyan-300 flex items-center justify-between">
-                  <span>Ler guia detalhado</span>
-                  <i class="fa-solid fa-book-open"></i>
+                <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs font-bold text-gold-300">
+                  <span>Ler guia completo</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </div>
               </article>
             `).join('')}
@@ -3707,71 +4748,63 @@
       renderCurrentTab();
     }
 
-    function openCatalogTopicModal(idx) {
-      const topic = CATALOG_TOPICS[idx];
+    function openCatalogTopicModal(encodedTitle) {
+      const title = decodeURIComponent(encodedTitle);
+      const topic = CATALOG_TOPICS.find(t => t.title === title);
       if (!topic) return;
-      trackTabStudy('inicio', `topic_${topic.title}`);
+      trackTabStudy('inicio', topic.title);
 
       openCenterModal(topic.title, `
-        <div class="space-y-3">
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">${topic.category}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold">${topic.level}</span>
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold">${topic.category}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">${topic.level}</span>
           </div>
-          <p class="text-xs sm:text-sm font-semibold text-amber-200">${topic.summary}</p>
-          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed bg-slate-950/80 p-4 rounded-xl border border-slate-800">${topic.detail}</p>
+          <p class="text-xs sm:text-sm font-semibold text-gold-200 leading-relaxed">${topic.summary}</p>
+          <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            ${topic.detail}
+          </div>
         </div>
       `);
     }
 
     // =========================================================================
-    // 7. LEVEL 20 COMPANION (PET) SYSTEM — STRICTLY LOCKED BELOW LEVEL 20
+    // 8. LEVEL 20 COMPANION PET SYSTEM
     // =========================================================================
     function onPetButtonClick() {
-      if (state.level < 20) {
-        const missing = 20 - state.level;
-        openCenterModal('Companheiro Bloqueado • Nível 20 Necessário', `
-          <div class="text-center space-y-4 py-2">
-            <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-gold-400/50 flex items-center justify-center mx-auto text-3xl">
-              🔒
-            </div>
-            <h4 class="font-display font-bold text-xl text-gold-300">Desbloqueio no Nível 20</h4>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-md mx-auto">
-              Seu nível atual é <strong>Nível ${state.level}</strong>. Faltam <strong>${missing} nível(is)</strong> para desbloquear seu Companheiro (animal, humano ou personagem), dar banho, alimentar com carne/água e equipar acessórios.
-            </p>
-            <p class="text-xs text-cyan-300">
-              Dica: explore 5+ itens nas abas para confirmar +50 XP diários e faça Aquecimento ou Prova na aba <strong>6. Treino</strong>.
-            </p>
-          </div>
-        `);
+      if (state.level < 20 && !state.pet.unlocked) {
+        showToast(`Companheiro bloqueado! Alcance o Nível 20 para desbloquear (Atual: Nível ${state.level}).`, 4200);
         return;
       }
-
       state.pet.unlocked = true;
       saveState();
-      openUnlockedPetModal();
+      openPetModal();
     }
 
-    function openUnlockedPetModal() {
-      if (!state.pet.name) {
-        openCenterModal('Escolha Seu Companheiro • Nível 20+', `
-          <div class="space-y-4">
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              Parabéns por alcançar o <strong>Nível 20</strong>! Digite o nome de um <strong>animal, humano ou personagem</strong> que você quer cuidar e confirme sua escolha.
+    function openPetModal() {
+      const pet = state.pet;
+      if (!pet.name) {
+        openCenterModal('Escolha Seu Companheiro (Nível 20)', `
+          <div class="space-y-4 text-center">
+            <div class="koala-float inline-block">${buildKoalaSvg(120, 120)}</div>
+            <h4 class="font-display font-bold text-xl gold-title">Parabéns pelo Nível 20!</h4>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+              Seu companheiro está pronto para acompanhar sua jornada. Dê um nome a ele para começar!
             </p>
-            <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="max-w-sm mx-auto flex gap-2 pt-2">
               <input
-                id="pet-choice-name-input"
+                id="pet-name-input"
                 type="text"
-                placeholder="Ex.: Leão, Dragão, Guerreiro..."
-                class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-gold-400 text-sm text-white focus:outline-none"
+                maxlength="24"
+                placeholder="Nome do companheiro..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-gold-400/50 text-sm text-white focus:outline-none"
               />
               <button
                 type="button"
-                onclick="confirmPetChoice()"
+                onclick="confirmPetName()"
                 class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 text-obsidian font-extrabold text-sm"
               >
-                Confirmar Escolha
+                Confirmar
               </button>
             </div>
           </div>
@@ -3779,68 +4812,86 @@
         return;
       }
 
-      const stageLabel = state.pet.level >= 20 ? 'Adulto' : (state.pet.level >= 10 ? 'Adolescente / Jovem' : 'Filhote');
-      const equippedObj = PET_ACCESSORIES.find(a => a.id === state.pet.equippedAccessory);
+      const equippedObj = PET_ACCESSORIES.find(a => a.id === pet.equippedAccessory);
 
-      openCenterModal(`${state.pet.name} • Fase ${stageLabel} (Nv. ${state.pet.level})`, `
-        <div class="space-y-4">
-          <div class="relative p-5 rounded-2xl bg-slate-950/90 border border-gold-500/35 text-center overflow-hidden">
-            ${petBathAnimActive ? `
-              <div class="pointer-events-none absolute inset-0 flex justify-around">
-                <span class="text-2xl text-cyan-300 water-anim">💧</span>
-                <span class="text-xl text-white soap-anim">🫧</span>
-                <span class="text-2xl text-cyan-300 water-anim" style="animation-delay:0.25s">💧</span>
-                <span class="text-xl text-cyan-200 soap-anim" style="animation-delay:0.5s">🫧</span>
-              </div>
-            ` : ''}
-
-            <div class="text-5xl mb-2">
-              ${state.pet.level >= 20 ? '🦁' : (state.pet.level >= 10 ? '🐯' : '💤')}
+      openCenterModal(`${pet.name} • Companheiro Nv.${pet.level}`, `
+        <div class="space-y-5">
+          <div class="p-4 rounded-2xl bg-slate-950/90 border border-gold-500/30 flex flex-col sm:flex-row items-center gap-5">
+            <div class="relative w-32 h-32 flex items-center justify-center rounded-2xl bg-slate-900/90 border border-cyan-500/30 overflow-hidden shrink-0">
+              <div class="${petBathAnimActive ? 'koala-float' : ''}">${buildKoalaSvg(108, 108)}</div>
+              ${petBathAnimActive ? `
+                <div class="pointer-events-none absolute inset-0">
+                  <span class="soap-anim absolute top-3 left-4 text-base">🫧</span>
+                  <span class="soap-anim absolute top-6 right-4 text-sm" style="animation-delay:0.3s">🫧</span>
+                  <span class="water-anim absolute top-1 left-1/2 text-cyan-300 text-xs">💧</span>
+                </div>
+              ` : ''}
             </div>
-            <h4 class="font-display font-bold text-xl text-white">
-              ${state.pet.name} ${equippedObj ? `<span class="text-sm text-gold-300">${equippedObj.badge} ${equippedObj.name}</span>` : ''}
-            </h4>
-            <p class="text-xs text-cyan-300 mt-1">
-              Fase: <strong>${stageLabel}</strong> • Nível do Pet: <strong>${state.pet.level}</strong> • Vida: <strong>${state.pet.hp} / 100</strong> • Higiene: <strong>${state.pet.cleanliness}%</strong>
-            </p>
-            <p class="text-xs text-amber-300 mt-1">
-              Estoque de Carne: <strong>${state.pet.meat}</strong> • Seu XP disponível: <strong>${state.xp} XP</strong>
-            </p>
+
+            <div class="flex-1 space-y-2 w-full">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-display font-bold text-lg text-white">
+                  ${pet.name} ${equippedObj ? `<span class="text-xs px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 ml-1">${equippedObj.badge} ${equippedObj.name}</span>` : ''}
+                </h4>
+                <span class="text-xs font-bold text-cyan-300">Nível do Pet: ${pet.level}</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div class="text-[10px] text-slate-400">HP do Pet</div>
+                  <div class="font-bold text-emerald-300 text-sm">${pet.hp}</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div class="text-[10px] text-slate-400">Carnes</div>
+                  <div class="font-bold text-amber-300 text-sm">🍖 ${pet.meat}</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div class="text-[10px] text-slate-400">Higiene</div>
+                  <div class="font-bold text-cyan-300 text-sm">🧼 ${pet.cleanliness}%</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button type="button" onclick="feedPetMeat()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-extrabold">
+                  🍖 Dar Carne (+25 HP)
+                </button>
+                <button type="button" onclick="bathePet()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold">
+                  🚿 Dar Banho (Água &amp; Sabão)
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <button type="button" onclick="buyPetMeatPack()" class="p-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-bold">
-              🍖 Comprar 5 Carnes + Água (10 XP)
-            </button>
-            <button type="button" onclick="feedPetOneMeat()" class="p-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
-              🥩 Alimentar (+10 Vida / Carne)
-            </button>
-            <button type="button" onclick="bathePetAction()" class="p-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-bold">
-              🛁 Dar Banho (50 XP)
-            </button>
-          </div>
-
-          <div class="space-y-2">
-            <p class="text-xs font-extrabold uppercase text-gold-300">Acessórios (Equipam Automaticamente ao Comprar)</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="space-y-2.5">
+            <h5 class="text-xs font-extrabold uppercase text-gold-300">Loja de Acessórios (Usa Seu XP Atual: ${state.xp} XP)</h5>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${PET_ACCESSORIES.map(acc => {
-                const owned = state.pet.ownedAccessories.includes(acc.id);
-                const equipped = state.pet.equippedAccessory === acc.id;
+                const owned = pet.ownedAccessories.includes(acc.id);
+                const equipped = pet.equippedAccessory === acc.id;
                 return `
-                  <button
-                    type="button"
-                    onclick="buyOrEquipAccessory('${acc.id}')"
-                    class="p-3 rounded-xl border text-left flex items-center justify-between text-xs transition ${
-                      equipped
-                        ? 'bg-gold-500/25 border-gold-400 text-gold-200 font-bold'
-                        : 'bg-slate-900/90 border-slate-700 hover:border-gold-400/60 text-slate-200'
-                    }"
-                  >
-                    <span>${acc.badge} <strong>${acc.name}</strong></span>
-                    <span class="font-mono text-[11px] ${owned ? 'text-emerald-300' : 'text-gold-300'}">
-                      ${equipped ? 'Equipado' : (owned ? 'Equipar' : `${acc.cost} XP`)}
-                    </span>
-                  </button>
+                  <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
+                    <div class="text-xs">
+                      <div class="font-bold text-white">${acc.badge} ${acc.name}</div>
+                      <div class="text-[11px] text-cyan-300">${acc.cost} XP</div>
+                    </div>
+                    ${owned ? `
+                      <button
+                        type="button"
+                        onclick="toggleEquipAccessory('${acc.id}')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-bold ${equipped ? 'bg-gold-500 text-obsidian' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'}"
+                      >
+                        ${equipped ? 'Equipado' : 'Equipar'}
+                      </button>
+                    ` : `
+                      <button
+                        type="button"
+                        onclick="buyPetAccessory('${acc.id}')"
+                        class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold"
+                      >
+                        Comprar
+                      </button>
+                    `}
+                  </div>
                 `;
               }).join('')}
             </div>
@@ -3849,216 +4900,112 @@
       `);
     }
 
-    function confirmPetChoice() {
-      const inp = document.getElementById('pet-choice-name-input');
-      const chosen = (inp ? inp.value : '').trim();
-      if (!chosen) {
-        showToast('Digite o nome do seu companheiro antes de confirmar.');
+    function confirmPetName() {
+      const inp = document.getElementById('pet-name-input');
+      const val = (inp ? inp.value : '').trim();
+      if (!val) {
+        showToast('Digite um nome para o companheiro.');
         return;
       }
-      state.pet.unlocked = true;
-      state.pet.name = chosen;
-      state.pet.level = 1;
-      state.pet.hp = 0;
-      state.pet.meat = 0;
+      state.pet.name = val;
+      state.pet.hp = Math.max(50, state.pet.hp || 100);
+      state.pet.meat = Math.max(2, state.pet.meat || 2);
       state.pet.cleanliness = 100;
       saveState();
-      showToast(`${chosen} agora é o seu companheiro!`);
-      openUnlockedPetModal();
+      showToast(`Companheiro "${val}" ativado!`);
+      openPetModal();
     }
 
-    function buyPetMeatPack() {
-      if (state.xp < 10) {
-        showToast('Você precisa de pelo menos 10 XP para comprar 5 carnes e água.');
-        return;
-      }
-      state.xp -= 10;
-      state.pet.meat += 5;
-      saveState();
-      showToast('Comprou 5 pedaços de carne + água por 10 XP!');
-      openUnlockedPetModal();
-    }
-
-    function feedPetOneMeat() {
+    function feedPetMeat() {
       if (state.pet.meat <= 0) {
-        showToast('Sem carne no estoque. Compre por 10 XP!');
+        showToast('Sem carnes no momento! Ganhe +1 carne cada vez que subir de nível.');
         return;
       }
       state.pet.meat -= 1;
-      state.pet.hp += 10;
-      while (state.pet.hp >= 100) {
-        state.pet.hp -= 100;
+      state.pet.hp += 25;
+      if (state.pet.hp >= state.pet.level * 100) {
         state.pet.level += 1;
-        state.pet.meat += 1;
+        showToast(`${state.pet.name} subiu para o Nível ${state.pet.level} do Pet!`);
+      } else {
+        showToast(`${state.pet.name} recebeu carne (+25 HP)!`);
       }
       saveState();
-      openUnlockedPetModal();
+      openPetModal();
     }
 
-    function bathePetAction() {
-      if (state.xp < 50) {
-        showToast('Você precisa de 50 XP para dar banho.');
-        return;
-      }
-      state.xp -= 50;
-      state.pet.cleanliness = 100;
+    function bathePet() {
       petBathAnimActive = true;
+      state.pet.cleanliness = 100;
+      state.pet.hp += 10;
       saveState();
-      openUnlockedPetModal();
+      openPetModal();
+      showToast(`Dando banho com água e sabão em ${state.pet.name}!`);
       setTimeout(() => {
         petBathAnimActive = false;
         const modal = document.getElementById('center-modal');
-        if (modal && !modal.classList.contains('hidden')) openUnlockedPetModal();
+        if (modal && !modal.classList.contains('hidden') && state.pet.name) {
+          openPetModal();
+        }
       }, 2200);
     }
 
-    function buyOrEquipAccessory(accId) {
+    function buyPetAccessory(accId) {
       const acc = PET_ACCESSORIES.find(a => a.id === accId);
       if (!acc) return;
-
-      if (state.pet.ownedAccessories.includes(accId)) {
-        state.pet.equippedAccessory = accId;
-        saveState();
-        showToast(`${acc.name} equipado!`);
-        openUnlockedPetModal();
-        return;
-      }
-
+      if (state.pet.ownedAccessories.includes(acc.id)) return;
       if (state.xp < acc.cost) {
-        showToast(`Você precisa de ${acc.cost} XP para adquirir ${acc.name}.`);
+        showToast(`XP insuficiente! Você tem ${state.xp} XP e precisa de ${acc.cost} XP.`);
         return;
       }
-
       state.xp -= acc.cost;
-      state.pet.ownedAccessories.push(accId);
-      state.pet.equippedAccessory = accId;
+      state.pet.ownedAccessories.push(acc.id);
+      state.pet.equippedAccessory = acc.id;
       saveState();
-      showToast(`${acc.name} comprado e equipado automaticamente!`);
-      openUnlockedPetModal();
+      showToast(`Acessório "${acc.name}" comprado e equipado!`);
+      openPetModal();
     }
 
-    // =========================================================================
-    // 8. KOALA GAMER GUIDE & PT-BR SPEECH
-    // =========================================================================
-    function openKoalaModal(autoSpeak = false) {
-      try {
-        const modal = document.getElementById('koala-modal');
-        if (!modal) return;
-        modal.classList.remove('hidden');
-        renderKoalaStep();
-        if (autoSpeak && koalaVoiceEnabled) {
-          speakKoalaCurrent();
-        }
-      } catch (err) {}
-    }
-
-    function closeKoalaModal(markDismissed = false) {
-      try {
-        stopKoalaSpeech();
-        const modal = document.getElementById('koala-modal');
-        if (modal) modal.classList.add('hidden');
-        if (markDismissed) {
-          state.koalaDismissed = true;
-          saveState();
-        }
-      } catch (err) {}
-    }
-
-    function renderKoalaStep() {
-      try {
-        const step = KOALA_GUIDE_STEPS[koalaStepIndex] || KOALA_GUIDE_STEPS[0];
-        setText('koala-step-counter', String(koalaStepIndex + 1));
-        setText('koala-step-heading', step.heading);
-        setText('koala-step-body', step.body);
-
-        const toggleBtn = document.getElementById('koala-voice-toggle');
-        if (toggleBtn) toggleBtn.textContent = koalaVoiceEnabled ? 'Voz: Ligada' : 'Voz: Silenciada';
-
-        const nextBtn = document.getElementById('koala-next-step-btn');
-        if (nextBtn) nextBtn.textContent = koalaStepIndex >= KOALA_GUIDE_STEPS.length - 1 ? 'Concluir' : 'Próximo';
-      } catch (err) {}
-    }
-
-    function nextKoalaGuideStep() {
-      if (koalaStepIndex < KOALA_GUIDE_STEPS.length - 1) {
-        koalaStepIndex += 1;
-        renderKoalaStep();
-        if (koalaVoiceEnabled) speakKoalaCurrent();
+    function toggleEquipAccessory(accId) {
+      if (state.pet.equippedAccessory === accId) {
+        state.pet.equippedAccessory = null;
       } else {
-        closeKoalaModal(true);
+        state.pet.equippedAccessory = accId;
       }
-    }
-
-    function prevKoalaGuideStep() {
-      if (koalaStepIndex > 0) {
-        koalaStepIndex -= 1;
-        renderKoalaStep();
-        if (koalaVoiceEnabled) speakKoalaCurrent();
-      }
-    }
-
-    function skipKoalaTutorial() {
-      closeKoalaModal(true);
-      showToast('Tutorial do Coala pulado. Você pode abrir o guia quando quiser.');
-    }
-
-    function jumpToRotasFromKoala() {
-      closeKoalaModal(true);
-      selectTab('rotas');
-    }
-
-    function toggleKoalaVoiceMode() {
-      koalaVoiceEnabled = !koalaVoiceEnabled;
-      if (!koalaVoiceEnabled) {
-        stopKoalaSpeech();
-      } else {
-        speakKoalaCurrent();
-      }
-      renderKoalaStep();
-    }
-
-    function speakKoalaCurrent() {
-      if (!koalaVoiceEnabled) return;
-      try {
-        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-          showToast('Narração por voz indisponível neste navegador.');
-          return;
-        }
-        window.speechSynthesis.cancel();
-        const step = KOALA_GUIDE_STEPS[koalaStepIndex] || KOALA_GUIDE_STEPS[0];
-        const utter = new SpeechSynthesisUtterance(`${step.heading}. ${step.body}`);
-        utter.lang = 'pt-BR';
-        const voices = typeof window.speechSynthesis.getVoices === 'function' ? window.speechSynthesis.getVoices() : [];
-        const ptVoice = voices.find(v => String(v.lang || '').toLowerCase().startsWith('pt'));
-        if (ptVoice) utter.voice = ptVoice;
-        window.speechSynthesis.speak(utter);
-      } catch (err) {
-        console.warn('Falha ao reproduzir voz em pt-BR:', err);
-      }
-    }
-
-    function stopKoalaSpeech() {
-      try {
-        if ('speechSynthesis' in window && typeof window.speechSynthesis.cancel === 'function') {
-          window.speechSynthesis.cancel();
-        }
-      } catch (err) {}
+      saveState();
+      openPetModal();
     }
 
     // =========================================================================
-    // 9. MODAL, TOAST & STRING HELPERS
+    // 9. KOALA PIMPOLHO SVG, MODAL, TOAST & UTILITIES
     // =========================================================================
-    function openCenterModal(title, htmlBody) {
+    function buildKoalaSvg(w = 96, h = 96) {
+      return `
+        <svg width="${w}" height="${h}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Koala Pimpolho">
+          <circle cx="24" cy="42" r="18" fill="#64748b" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="24" cy="42" r="10" fill="#cbd5e1"/>
+          <circle cx="96" cy="42" r="18" fill="#64748b" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="96" cy="42" r="10" fill="#cbd5e1"/>
+          <ellipse cx="60" cy="62" rx="34" ry="30" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="47" cy="58" r="4.5" fill="#0f172a"/>
+          <circle cx="73" cy="58" r="4.5" fill="#0f172a"/>
+          <circle cx="45.5" cy="56.5" r="1.5" fill="#ffffff"/>
+          <circle cx="71.5" cy="56.5" r="1.5" fill="#ffffff"/>
+          <ellipse cx="60" cy="67" rx="7" ry="9" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <path d="M 52 76 Q 60 83 68 76" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 34 92 Q 60 84 86 92 L 90 112 L 30 112 Z" fill="#1e293b" stroke="#d4af37" stroke-width="2.5"/>
+          <polygon points="60,92 54,102 60,111 66,102" fill="#f5d061"/>
+        </svg>
+      `;
+    }
+
+    function openCenterModal(title, htmlContent) {
       try {
-        const modal = document.getElementById('center-modal');
-        if (!modal) return;
         setText('center-modal-title', title);
         const body = document.getElementById('center-modal-body');
-        if (body) body.innerHTML = htmlBody;
-        modal.classList.remove('hidden');
-      } catch (err) {
-        surfaceRuntimeError('abertura de janela');
-      }
+        if (body) body.innerHTML = htmlContent;
+        const modal = document.getElementById('center-modal');
+        if (modal) modal.classList.remove('hidden');
+      } catch (err) {}
     }
 
     function closeCenterModal() {
@@ -4069,118 +5016,71 @@
     }
 
     let toastTimeout = null;
-    function showToast(message, durationMs = 3400) {
+    function showToast(msg, duration = 3200) {
       try {
         const el = document.getElementById('toast-banner');
         if (!el) return;
-        el.textContent = String(message || '');
+        el.textContent = msg;
         el.classList.remove('hidden');
         if (toastTimeout) clearTimeout(toastTimeout);
         toastTimeout = setTimeout(() => {
-          try { el.classList.add('hidden'); } catch (e) {}
-        }, durationMs);
+          el.classList.add('hidden');
+        }, duration);
       } catch (err) {}
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
     }
 
     function setText(id, val) {
       try {
         const el = document.getElementById(id);
-        if (el) el.textContent = String(val ?? '');
+        if (el) el.textContent = val;
       } catch (err) {}
     }
 
-    function normalizeText(str) {
-      try {
-        return String(str || '')
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .toLowerCase()
-          .trim();
-      } catch (err) {
-        return String(str || '').toLowerCase().trim();
-      }
-    }
-
-    function formatSecondsMMSS(totalSec) {
-      const sec = Math.max(0, Math.floor(Number(totalSec) || 0));
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
+    function formatSecondsMMSS(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const r = String(s % 60).padStart(2, '0');
+      return `${m}:${r}`;
     }
 
     // =========================================================================
-    // 10. GUARANTEED INITIALIZATION WITH FULL TRY/CATCH SAFETY
+    // 10. INITIALIZATION
     // =========================================================================
-    try {
-      window.addEventListener('resize', () => {
-        try {
-          applyWallpaperStyles();
-          if (state.activeTab === 'papel_parede') renderCurrentTab();
-        } catch (err) {
-          console.warn('Erro no redimensionamento:', err);
-        }
-      });
-    } catch (err) {}
-
-    function bootHoKAcademyPro() {
+    (function initApp() {
       try {
         checkDailyResetIfNeeded();
-      } catch (e) { surfaceRuntimeError('reset diário'); }
-
-      try {
+        installTripleBackExitGuard();
         applyWallpaperStyles();
-      } catch (e) { surfaceRuntimeError('estilo de fundo'); }
-
-      try {
-        refreshHUD();
-      } catch (e) { surfaceRuntimeError('atualização do painel'); }
-
-      try {
         renderTabsBar();
-      } catch (e) { surfaceRuntimeError('barra de abas'); }
-
-      try {
         renderCurrentTab();
-      } catch (e) {
-        surfaceRuntimeError('conteúdo inicial');
-        const container = document.getElementById('active-tab-container');
-        if (container) container.innerHTML = buildInicioTabHTML();
-      }
-
-      try {
+        refreshHUD();
         refreshStudyClaimBar();
         updateDailyCountdown();
-        setInterval(updateDailyCountdown, 1000);
-      } catch (e) { surfaceRuntimeError('temporizador diário'); }
 
-      try {
         const audio = document.getElementById('audio-engine');
         if (audio) {
-          audio.addEventListener('ended', nextAudioTrack);
+          audio.addEventListener('ended', () => nextAudioTrack());
+          audio.addEventListener('play', () => refreshAudioBars());
+          audio.addEventListener('pause', () => refreshAudioBars());
         }
-      } catch (e) {}
 
-      try {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.onvoiceschanged = () => {
-            try { window.speechSynthesis.getVoices(); } catch (vErr) {}
-          };
-        }
-      } catch (e) {}
+        window.addEventListener('resize', () => applyWallpaperStyles());
+        setInterval(updateDailyCountdown, 1000);
+        setInterval(refreshAudioBars, 1500);
 
-      try {
-        if (!state.koalaDismissed) {
-          setTimeout(() => openKoalaModal(false), 400);
-        }
-      } catch (e) {}
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', bootHoKAcademyPro);
-    } else {
-      bootHoKAcademyPro();
-    }
+        startStartupFlow();
+      } catch (err) {
+        surfaceRuntimeError('inicialização');
+      }
+    })();
   </script>
 </body>
 </html>
-```
